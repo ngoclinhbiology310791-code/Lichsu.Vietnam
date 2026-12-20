@@ -1374,3 +1374,158 @@ var FIG_EXTRA={
 "Võ Thị Sáu":["Tinh thần yêu nước, bất khuất của phụ nữ và thanh niên Việt Nam.","Một số chi tiết tiểu sử được kể lại qua hồi ức, cần đối chiếu tư liệu lưu trữ Pháp."],
 "Đặng Thuỳ Trâm":["Chứng tích chân thực về lý tưởng và đời sống người lính – bác sĩ thời chiến.","Nhật ký là góc nhìn cá nhân, cần đọc cùng các nguồn khác để hiểu toàn cảnh chiến tranh."],
 "Trần Văn Giàu":["Đặt nền móng nghiên cứu lịch sử cách mạng và tư tưởng Việt Nam hiện đại.","Một số kết luận của ông phản ánh quan điểm thời đại, được thế hệ sau bổ sung, điều chỉnh."]
+};
+function renderFigures(){
+  $("#figureGrid").innerHTML=FIGURES.map(function(f,i){
+    var ex=FIG_EXTRA[f.name]||["",""];
+    return "<button class='card fig-card' id='fig"+i+"'><div class='p-years'>"+f.years+"</div><h3>"+f.name+"</h3>"+
+      "<div class='role'>"+f.role+"</div><div class='fig-bio'>"+f.bio+
+      (ex[0]?"<div class='fig-sec'><h4>🏅 Công lao</h4>"+ex[0]+"</div>":"")+
+      (ex[1]?"<div class='fig-sec debate'><h4>⚖️ Tranh luận</h4>"+ex[1]+"</div>":"")+
+      "<div class='pbtns'><span class='pbtn' data-figlisten='"+i+"'>🎧 Nghe tiểu sử</span></div></div>"+
+      "<div class='meta'>Chạm để mở hồ sơ · công lao · tranh luận</div></button>";
+  }).join("");
+  document.querySelectorAll(".fig-card").forEach(function(c){
+    c.addEventListener("click",function(e){
+      var lb=e.target.closest("[data-figlisten]");
+      if(lb){e.stopPropagation();var f=FIGURES[+lb.dataset.figlisten];var ex=FIG_EXTRA[f.name]||["",""];
+        speakText(f.name+". "+f.role+". "+f.bio+" Công lao: "+ex[0]+" Tranh luận: "+ex[1],f.name);return}
+      c.classList.toggle("open")});
+  });
+}
+/* Đối chiếu sử liệu */
+function cmpCard(s){return "<div class='card' style='box-shadow:none'><span class='src-tag tag-"+s.tag+"'>"+s.tagName+"</span><h3>"+s.name+"</h3><div class='p-years'>"+s.meta+"</div><p style='margin-top:8px'>"+s.desc+"</p></div>"}
+function renderCompare(){
+  var opts=LIBRARY.map(function(s,i){return "<option value='"+i+"'>"+s.name+" ("+s.tagName+")</option>"}).join("");
+  $("#cmpA").innerHTML=opts;$("#cmpB").innerHTML=opts;
+  $("#cmpA").value="0";$("#cmpB").value="7";
+  function upd(){$("#cmpBoxA").innerHTML=cmpCard(LIBRARY[+$("#cmpA").value]);$("#cmpBoxB").innerHTML=cmpCard(LIBRARY[+$("#cmpB").value])}
+  $("#cmpA").addEventListener("change",upd);$("#cmpB").addEventListener("change",upd);upd();
+}
+/* Tìm kiếm lọc theo loại */
+var searchRes=[],searchKind="Tất cả";
+function renderSearchRes(){
+  var kinds=["Tất cả","Thời kỳ","Sự kiện","Trận đánh","Nhân vật","Sử liệu"];
+  $("#searchChips").innerHTML=kinds.map(function(k){
+    var n=k==="Tất cả"?searchRes.length:searchRes.filter(function(r){return r.kind.indexOf(k)===0}).length;
+    return "<button class='chip"+(k===searchKind?" on":"")+"' data-sk='"+k+"'>"+k+" ("+n+")</button>"}).join("");
+  document.querySelectorAll("[data-sk]").forEach(function(c){c.addEventListener("click",function(){searchKind=c.dataset.sk;renderSearchRes()})});
+  var list=searchRes.filter(function(r){return searchKind==="Tất cả"||r.kind.indexOf(searchKind)===0});
+  $("#searchResults").innerHTML=list.slice(0,40).map(function(r){
+    return "<button class='card' data-ri='"+searchRes.indexOf(r)+"'><div class='p-years'>"+r.kind+"</div><h3>"+r.title+"</h3><p>"+r.sub+"</p></button>"}).join("")
+    ||"<div class='card'><p>Không có kết quả thuộc loại này.</p></div>";
+  document.querySelectorAll("#searchResults .card[data-ri]").forEach(function(c){
+    c.addEventListener("click",function(){searchRes[+c.dataset.ri].go()})});
+}
+/* Chạy dòng thời gian theo sự kiện */
+var tlTimer=null,tlIdx=0;
+function stopTlPlay(){if(tlTimer){clearInterval(tlTimer);tlTimer=null;var b=$("#tlPlay");if(b)b.textContent="▶ Chạy thời gian"}}
+$("#tlPlay").addEventListener("click",function(){
+  if(tlTimer){stopTlPlay();return}
+  this.textContent="⏸ Dừng";
+  tlTimer=setInterval(function(){
+    if(tlIdx>=ALL_EV.length)tlIdx=0;
+    var e=ALL_EV[tlIdx++];
+    $("#scrubRange").value=Math.max(-2879,Math.min(1989,e.y));renderScrub();
+  },1400);
+});
+/* ===== Nghe kể lịch sử (TTS + playlist + màn hình khóa) ===== */
+var tts={idx:-1,playing:false,rate:1,sleepT:null,queue:[],qi:0,gen:0};
+function viVoice(){var vs=speechSynthesis.getVoices();return vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("vi")===0})[0]||null}
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=function(){};
+function chunks(text){
+  var parts=text.replace(/\s+/g," ").match(/[^.!?…]+[.!?…]+["”']?\s*/g)||[text],out=[],cur="";
+  parts.forEach(function(x){if((cur+x).length>220){if(cur)out.push(cur);cur=x}else cur+=x});
+  if(cur)out.push(cur);return out;
+}
+function setMedia(title,sub){
+  if(window.LunaNative&&window.LunaNative.setTitle){try{window.LunaNative.setTitle(title||"",sub||"")}catch(e){}}
+  if("mediaSession" in navigator){
+    try{navigator.mediaSession.metadata=new MediaMetadata({title:title,artist:"Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989",album:sub||"Nghe kể lịch sử",
+      artwork:[{src:"assets/icon-512.png",sizes:"512x512",type:"image/png"}]});
+    navigator.mediaSession.playbackState=tts.playing?"playing":"paused";
+    navigator.mediaSession.setActionHandler("play",function(){resumeTTS()});
+    navigator.mediaSession.setActionHandler("pause",function(){pauseTTS()});
+    navigator.mediaSession.setActionHandler("nexttrack",function(){nextPeriod()});
+    navigator.mediaSession.setActionHandler("previoustrack",function(){prevPeriod()});
+    navigator.mediaSession.setActionHandler("stop",function(){stopTTS()});
+    }catch(e){}
+  }
+}
+function speakQueue(onDone){
+  var gen=++tts.gen;
+  function step(){
+    if(gen!==tts.gen)return;
+    if(tts.qi>=tts.queue.length){tts.playing=false;updPlayer();if(onDone)onDone();return}
+    var u=new SpeechSynthesisUtterance(tts.queue[tts.qi]);
+    u.lang="vi-VN";u.rate=tts.rate;var v=viVoice();if(v)u.voice=v;
+    u.onend=function(){tts.qi++;step()};
+    u.onerror=function(){tts.qi++;step()};
+    speechSynthesis.speak(u);
+  }
+  speechSynthesis.cancel();tts.playing=true;updPlayer();step();
+}
+function speakText(text,title){
+  if(!("speechSynthesis" in window)){$("#nowSub").textContent="Máy này không có giọng đọc tiếng Việt.";showView("listen");return}
+  tts.idx=-1;tts.queue=chunks(text);tts.qi=0;
+  $("#nowEra").textContent="Đang nghe";$("#nowTitle").textContent=title||"Lịch sử Việt Nam";
+  $("#nowSub").textContent="Đọc thành tiếng bằng giọng máy của điện thoại.";
+  setMedia(title||"Lịch sử Việt Nam","Nghe kể lịch sử");speakQueue(null);renderPlaylist();
+}
+function playPeriod(i,startQi){
+  if(i<0)i=PERIODS.length-1;if(i>=PERIODS.length)i=0;
+  var p=PERIODS[i];tts.idx=i;
+  var text=p.name+". "+p.years+". "+p.tag+" "+p.paras.join(" ")+
+    " Sự kiện chính: "+p.events.map(function(e){return "Năm "+fmtYear(e[0])+", "+e[1]+"."}).join(" ")+
+    " Dấu ấn để lại: "+p.legacy;
+  tts.queue=chunks(text);tts.qi=Math.min(startQi||0,tts.queue.length-1);
+  $("#nowEra").textContent=p.years+" · "+p.era;
+  $("#nowTitle").textContent=(i+1)+"/"+PERIODS.length+" · "+p.name;
+  $("#nowSub").textContent=p.tag;
+  setMedia(p.name,p.years);renderPlaylist();
+  speakQueue(function(){if(tts.idx>=0&&tts.idx<PERIODS.length-1)playPeriod(tts.idx+1)});
+}
+function pauseTTS(){if("speechSynthesis" in window)speechSynthesis.pause();tts.playing=false;updPlayer();setMedia($("#nowTitle").textContent,"")}
+function resumeTTS(){
+  if(!("speechSynthesis" in window))return;
+  if(speechSynthesis.paused){speechSynthesis.resume();tts.playing=true;updPlayer()}
+  else if(tts.idx>=0)playPeriod(tts.idx);else playPeriod(0);
+}
+function stopTTS(){tts.gen++;if("speechSynthesis" in window)speechSynthesis.cancel();tts.playing=false;updPlayer()}
+function nextPeriod(){playPeriod(tts.idx+1)}
+function prevPeriod(){playPeriod(tts.idx-1)}
+function updPlayer(){$("#playBtn").textContent=tts.playing?"⏸ Tạm dừng":"▶ Nghe"}
+function renderPlaylist(){
+  $("#playlist").innerHTML=PERIODS.map(function(p,i){
+    return "<button class='pl-item"+(i===tts.idx?" on":"")+"' data-pl='"+i+"'><span class='pl-num' style='background:"+p.color+"'>"+(i+1)+"</span>"+
+      "<span style='flex:1'><b>"+p.name+"</b><span>"+p.years+" · "+p.events.length+" sự kiện</span></span><span>"+(i===tts.idx&&tts.playing?"🔊":"▶")+"</span></button>"}).join("");
+  document.querySelectorAll("[data-pl]").forEach(function(b){b.addEventListener("click",function(){playPeriod(+b.dataset.pl)})});
+}
+$("#playBtn").addEventListener("click",function(){tts.playing?pauseTTS():resumeTTS()});
+$("#nextBtn").addEventListener("click",nextPeriod);
+$("#prevBtn").addEventListener("click",prevPeriod);
+$("#stopBtn").addEventListener("click",stopTTS);
+$("#speedBtns").innerHTML="<span style='font-weight:700;color:var(--muted)'>Tốc độ</span>"+[0.85,1,1.15,1.3].map(function(r){
+  return "<button class='pbtn"+(r===1?" on":"")+"' data-rate='"+r+"'>"+r+"x</button>"}).join("");
+document.querySelectorAll("[data-rate]").forEach(function(b){b.addEventListener("click",function(){
+  tts.rate=+b.dataset.rate;
+  document.querySelectorAll("[data-rate]").forEach(function(x){x.classList.toggle("on",x===b)});
+  if(tts.playing&&tts.idx>=0){var qi=tts.qi;playPeriodKeep(tts.idx,qi)}
+})});
+function playPeriodKeep(i,qi){playPeriod(i,qi)}
+$("#sleepBtns").innerHTML="<span style='font-weight:700;color:var(--muted)'>Hẹn tắt</span>"+[0,15,30,60].map(function(m){
+  return "<button class='pbtn"+(m===0?" on":"")+"' data-sleep='"+m+"'>"+(m===0?"Tắt":m+" phút")+"</button>"}).join("");
+document.querySelectorAll("[data-sleep]").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll("[data-sleep]").forEach(function(x){x.classList.toggle("on",x===b)});
+  if(tts.sleepT)clearTimeout(tts.sleepT);
+  var m=+b.dataset.sleep;if(m>0)tts.sleepT=setTimeout(stopTTS,m*60000);
+})});
+renderPlaylist();renderCompare();
+
+/* Khởi tạo */
+renderEraChips();renderPeriods();renderStrip();renderScrub();
+renderTlFilter();renderAllEvents();renderBattles();
+renderFigures();renderLibChips();renderLibrary();renderQuiz();
+</script>
+</body>
+</html>
