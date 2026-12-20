@@ -203,7 +203,58 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);marg
 .deep-art figcaption{padding:9px 13px;background:var(--card);color:var(--muted);font-size:.9em;line-height:1.45}
 .deep-h{font-family:'Playfair Display',serif;color:var(--red);font-size:1.18em;margin:20px 0 6px}
 .card .deep-art{margin:0 0 10px;box-shadow:none}
-.ev-det summary{cursor:pointer;list-style:none}.ev-det summary em{display:block;color:#8c1d18;font-style:normal;font-size:.85em;margin-top:2px}.ev-art{margin-top:8px;line-height:1.75;background:rgba(140,29,24,.06);padding:10px 12px;border-radius:10px}</style>
+.ev-det summary{cursor:pointer;list-style:none}.ev-det summary em{display:block;color:#8c1d18;font-style:normal;font-size:.85em;margin-top:2px}.ev-art{margin-top:8px;line-height:1.75;background:rgba(140,29,24,.06);padding:10px 12px;border-radius:10px}
+/* compact phone-first v19 */
+.hero img{height:150px;min-height:150px}.hero p{display:none}.hero h1{font-size:1.55rem}.hero-in{padding:8px 14px}.stats{margin-top:6px}.stat{padding:3px 9px;font-size:.74rem}
+.toolbar{position:sticky;top:0;z-index:60}.toolbar-in{padding:6px 10px}.search input{padding:5px 0}.tool-btn{padding:4px 10px;min-height:32px}
+nav.tabs{grid-template-columns:repeat(7,1fr)!important;gap:4px;padding:0 8px 6px}.tab{padding:4px 1px;font-size:.68rem;border-radius:9px;min-height:38px}.tab .ic{font-size:.95rem;line-height:1}
+.wrap{padding:0 10px 18px}.view{padding-top:8px}.sec-head h2{font-size:1.18rem;margin:0}.sec-head p{font-size:.84rem;margin:2px 0 8px;line-height:1.35}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none}.chip{white-space:nowrap;padding:4px 11px;font-size:.8rem;min-height:30px}
+.grid{gap:8px}.card{padding:10px;border-radius:12px}.p-band{height:5px;margin:-10px -10px 7px}.card h3{font-size:1rem}.card p{font-size:.83rem;line-height:1.4}.card .meta{margin-top:5px}
+#periodGrid,#battleGrid,#figureGrid,#libraryGrid,#searchResults{max-height:calc(100dvh - 255px);overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.hero img{height:92px;min-height:92px}.hero .kicker,.stats{display:none}.hero h1{font-size:1.18rem}
+#periodGrid,#battleGrid,#figureGrid,#libraryGrid{max-height:calc(100dvh - 205px)}
+.reader-body{padding:12px}.reader-head{padding:12px}.ev-list li{padding:4px 0}}
+/* Nghe ke compact pinned player + internal playlist */
+#view-listen .sec-head p{display:none}
+.player{position:sticky;top:96px;z-index:20;padding:10px 12px;border-radius:14px}
+.player h3{font-size:1.05rem;line-height:1.25}.player .now{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtns{margin-top:7px;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pbtn{padding:6px 12px;min-height:36px;white-space:nowrap}.pbtn.main{padding:7px 18px}
+.playlist{max-height:calc(100dvh - 390px);min-height:180px;overflow-y:auto;margin-top:8px;padding-right:2px;scrollbar-width:thin}
+.pl-item{padding:7px 10px;border-radius:11px}.pl-num{flex-basis:28px;height:28px}.pl-item b{font-size:.9rem}.pl-item span{font-size:.76rem}.pl-item.on{outline:2px solid var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+@media(max-width:760px){.player{top:88px}.playlist{max-height:calc(100dvh - 335px)}}
+.scrub{padding:10px}.tl-blk{min-height:72px;padding:8px}.compare{padding:10px;margin-bottom:8px}
+footer{margin-top:14px;padding-top:10px}
+
+/* 3D map timeline */
+.map3d{position:relative;height:min(62dvh,520px);border-radius:18px;overflow:hidden;margin-bottom:10px;background:linear-gradient(160deg,#0e2a3a,#14532d 55%,#7c2d12);box-shadow:var(--shadow);perspective:700px}
+.map3d svg{position:absolute;inset:0;width:100%;height:100%;transform:rotateX(18deg) scale(1.08);transform-origin:50% 80%}
+.map-pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:var(--red);color:#fff;font-size:15px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.45);z-index:3}
+.map-pin.on{background:var(--gold);color:#241a05;transform:translate(-50%,-50%) scale(1.25)}
+.map-label{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;background:rgba(20,10,4,.82);color:#f7ecd4;border:1px solid var(--gold2);border-radius:14px;padding:10px 12px}
+.map-label b{font-family:'Playfair Display',serif;font-size:1.05rem}.map-label span{display:block;font-size:.82rem;color:#eadfc6}.map-label button{margin-top:6px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:800}
+@media(max-width:760px){.map3d{height:52dvh}.map-pin{width:29px;height:29px;font-size:13px}}
+
+/* Ban do lanh tho + truyen hay */
+.terr{background:var(--card,#fff8ec);border:1px solid var(--line,#e5d5b8);border-radius:18px;padding:10px 12px;margin:0 0 10px;box-shadow:var(--shadow)}
+.terr-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.terr-head h3{margin:0;font-size:1rem;flex:1 1 150px}
+.terr select{max-width:46vw;padding:7px 8px;border-radius:999px;border:1px solid var(--line,#d8c49a);font-weight:700;background:#fffdf6}
+.terr .navb{width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#d8c49a);background:#fffdf6;font-size:16px}
+.terr-grid{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:10px;margin-top:8px}
+.terr-map{border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#bfe3f2,#e8f4f8);min-height:300px}
+.terr-map svg{width:100%;height:100%;max-height:46dvh;display:block}
+.terr-note{font-size:.9rem;line-height:1.45}
+.terr-note b{color:var(--red,#8c1d18)}
+.terr-leg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;font-size:.78rem}
+.terr-leg span{padding:3px 8px;border-radius:999px;background:#f3e7cf}
+.terr-stories{max-height:190px;overflow:auto;border-top:1px dashed var(--line,#d8c49a);margin-top:6px;padding-top:6px}
+.terr-stories details{padding:5px 0;border-bottom:1px dotted #e8dcc0;font-size:.9rem}
+.terr-stories summary{cursor:pointer;font-weight:700}
+.terr-stories p{margin:5px 0;line-height:1.5}
+.terr .listenb{background:var(--red,#8c1d18);color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:800;margin-top:6px}
+@media(max-width:640px){.terr-grid{grid-template-columns:132px 1fr}.terr-map{min-height:250px}.terr-note{font-size:.84rem}.terr-stories{max-height:160px}}
+</style>
 </head>
 <body>
 
@@ -244,7 +295,7 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);marg
   <section id="view-periods" class="view on">
     <div class="sec-head"><h2>19 thời kỳ — đọc chi tiết từng chặng</h2>
     <p>Chạm vào một thời kỳ để đọc bài dài: bối cảnh, diễn biến, sự kiện theo năm tháng, nhân vật tiêu biểu, và mục <b>“Sử liệu nói gì — chỗ nào còn tranh luận”</b> để nhìn khách quan từ nhiều phía.</p></div>
-    <div class="chips" id="eraChips"></div>
+    <div class="map3d" id="map3d"></div><div class="chips" id="eraChips"></div>
     <div class="grid" id="periodGrid"></div>
     <div id="periodReader" class="hidden"></div>
   </section>
@@ -1207,7 +1258,7 @@ function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f
  fig("Pierre Gourou","1900 – 1999","Nhà địa lý Pháp","Khảo sát châu thổ sông Hồng 1927–1935, tác giả Người nông dân châu thổ Bắc Kỳ.");
  lib("uno","Địa chí","Gia Định Thành Thông Chí","Trịnh Hoài Đức, đầu thế kỷ XIX; bản Linh gửi: dantocking.com","Địa chí sáu quyển về Nam Bộ: núi sông, cương vực, phong tục, vật sản, thành trì năm trấn. Góc nhìn quan lại Nguyễn, cần đối chiếu sử liệu Khmer/Chăm/Hoa. Link: https://www.dantocking.com/2012/11/pdf-gia-inh-thanh-thong-chi-3-tap.html");
  lib("uno","Nghiên cứu hiện đại","Chế Độ Ruộng Đất Ở Việt Nam Thế Kỷ XI–XVIII","Trương Hữu Quýnh; Scribd 1039652033","Chuyên khảo tám thế kỷ ruộng đất: ruộng công làng xã, thái ấp, điền trang, ruộng tư và mâu thuẫn nông dân. Link: https://www.scribd.com/document/1039652033/Ch%E1%BA%BF-%C4%90%E1%BB%99-Ru%E1%BB%99ng-%C4%90%E1%BA%A5t-%E1%BB%9F-Vi%E1%BB%87t-Nam-Th%E1%BA%BB-K%E1%BB%B7-XI-XVIII");
- lib("uno","Dân tộc học","Các Dân Tộc Ít Người Ở Việt Nam — Các Tỉnh Phía Bắc","Viện Dân tộc học, NXB Khoa học Xã hội 1978, 461 trang; Scribd 847409164","Hệ thống các dân tộc thiểu số phía Bắc theo nhóm ngôn ngữ, lịch sử di cư, kinh tế, văn hoá. Thuật ngữ và khung tư tưởng đã cũ, đọc cùng nghiên cứu mới. Link: https://www.scribd.com/document/847409164/Cac-Dan-T%E1%BB%99c-It-Ng%C6%B0%E1%BB%9Di-%E1%BB%9E-Vi%E1%BB%87t-Nam-Cac-T%E1%BB%89nh-Phia-B%E1%BA%AFc-NXB-Khoa-H%E1%BB%8Dc-Xa-H%E1%BB%99i-1978-Nhi%E1%BB%81u-Tac-Gi%E1%BA%A3-461-Trang");
+ lib("uno","Dân tộc học","Các Dân Tộc Ít Người Ở Việt Nam — Các Tỉnh Phía Bắc","Viện Dân tộc học, tái bản 2014, 620 trang; Thư viện tỉnh Yên Bái xem trước tới trang 20, sau đó cần đăng nhập; bản 1978 trên Scribd 847409164","Bản tái bản 2014 (620 trang) hệ thống các dân tộc thiểu số phía Bắc theo nhóm ngôn ngữ, lịch sử di cư, kinh tế, văn hoá, xã hội và phong tục; phần xem trước tại Thư viện tỉnh Yên Bái đọc được tới trang 20 rồi yêu cầu đăng nhập. Thuật ngữ “dân tộc ít người” và khung tư tưởng đã cũ, cần đọc cùng nghiên cứu mới. Link: https://www.scribd.com/document/847409164/Cac-Dan-T%E1%BB%99c-It-Ng%C6%B0%E1%BB%9Di-%E1%BB%9E-Vi%E1%BB%87t-Nam-Cac-T%E1%BB%89nh-Phia-B%E1%BA%AFc-NXB-Khoa-H%E1%BB%8Dc-Xa-H%E1%BB%99i-1978-Nhi%E1%BB%81u-Tac-Gi%E1%BA%A3-461-Trang");
  lib("for","Sử liệu nước ngoài","Người Nông Dân Châu Thổ Bắc Kỳ","Pierre Gourou, 1936; bản Linh gửi trên Drive","Địa lý nhân văn làng quê sông Hồng thập niên 1930: luỹ tre, cổng làng, mật độ dân số, kinh tế tự cấp. Học giả Pháp thời thuộc địa, cần đọc phê phán. Link: https://drive.google.com/file/d/1AzatUohQWPEcuBlTuP_uPFk03R-XiyqQ/edit");
  lib("uno","Bách khoa thư","Vân Đài Loại Ngữ","Lê Quý Đôn, 1773; Scribd 786332612","Chín môn loại tri thức từ thiên văn, địa lý đến sản vật, thư tịch. Tinh thần thực học thế kỷ XVIII. Link: https://www.scribd.com/document/786332612/Van-%C4%90ai-Lo%E1%BA%A1i-Ng%E1%BB%AF");
  PERIODS.forEach(function(x){x.events.sort(function(u,v){return u[0]-v[0]})});
@@ -1880,6 +1931,380 @@ document.querySelector("#stats").innerHTML=
 renderEraChips();renderPeriods();renderStrip();renderScrub();
 renderTlFilter();renderAllEvents();renderBattles();
 renderFigures();renderLibChips();renderLibrary();renderQuiz();
+/* Ban do 3D thoi ky */
+(function(){var icons=["🏺","👑","⚔️","🏯","🐉","🏰","🌸","🔥","🛡️","⚜️","🌊","⭐","🏛️","🇫🇷","✊","🚩","✂️","🕊️","🌅"];
+var pos=[[46,18],[44,24],[47,30],[45,36],[48,42],[46,48],[50,54],[47,60],[52,64],[49,68],[55,72],[51,76],[57,80],[44,14],[40,20],[42,28],[58,84],[62,88],[54,92]];
+var el=document.getElementById("map3d");if(!el)return;
+el.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M38 4 L52 8 L55 22 L48 38 L54 55 L60 72 L66 96 L52 98 L46 78 L40 58 L36 38 L34 18 Z" fill="#d9a92c" opacity=".85" stroke="#fff3c4" stroke-width="1"/><path d="M20 90 Q50 70 85 88" stroke="#7dd3fc" fill="none" stroke-width="2" opacity=".7"/></svg>'+PERIODS.map(function(p,i){return '<button class="map-pin" data-i="'+i+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%" aria-label="'+p.name+'">'+icons[i]+'</button>'}).join("")+'<div class="map-label" id="mapLabel"><b>Bản đồ 19 thời kỳ</b><span>Chạm biểu tượng trên bản đồ để xem thời kỳ</span></div>';
+el.querySelectorAll(".map-pin").forEach(function(b){b.addEventListener("click",function(){var i=+b.dataset.i,p=PERIODS[i];el.querySelectorAll(".map-pin").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("mapLabel").innerHTML="<b>"+p.name+"</b><span>"+p.years+" · "+(p.tag||"")+'</span><button id="mapOpen">Đọc chi tiết →</button>';document.getElementById("mapOpen").onclick=function(){openPeriod(i)};});});
+})();
+
+</script>
+
+<script>
+/* Ban do lanh tho tung giai doan + truyen hay bo sung (loi goc) */
+(function(){
+var TERR=[["tien-su", 100, null, [78, 62, "Lưu vực sông Hồng"], "Chưa có biên giới quốc gia: cư dân Đông Sơn sống quanh sông Hồng, sông Mã, sông Cả; trống đồng lan khắp vùng này.", "Đất của các cộng đồng khác"], ["van-lang", 118, null, [74, 70, "Phong Châu"], "Văn Lang – Âu Lạc (theo truyền thuyết và khảo cổ) ở Bắc Bộ và Bắc Trung Bộ; phía nam là đất của người Chăm cổ và các cộng đồng khác.", "Phía nam: cộng đồng khác"], ["bac-thuoc-1", 132, null, [82, 72, "Luy Lâu"], "Giao Chỉ, Cửu Chân, Nhật Nam dưới ách phương Bắc, kéo tới khoảng Quảng Bình; phía nam là vương quốc Champa đang hình thành.", "Champa"], ["van-xuan", 132, null, [80, 70, "Long Biên"], "Vạn Xuân rồi Bắc thuộc lần hai, ba: vùng đất cũ tới Bắc Trung Bộ, thủ phủ quanh Hà Nội ngày nay.", "Champa"], ["tu-chu", 128, null, [80, 70, "Đại La"], "Khúc – Dương – Ngô giành quyền tự chủ ở Bắc Bộ, biên giới phía nam quanh Hà Tĩnh – Quảng Bình, giáp Champa.", "Champa"], ["dinh-tien-le", 148, null, [78, 86, "Hoa Lư"], "Đại Cồ Việt: Đinh Bộ Lĩnh thống nhất 12 sứ quân; phía nam tới Quảng Bình, nhiều lần giao tranh với Champa.", "Champa"], ["ly", 168, null, [82, 68, "Thăng Long"], "Nhà Lý dời đô Thăng Long (1010); năm 1069 Champa dâng ba châu Địa Lý, Ma Linh, Bố Chính (Quảng Bình – Quảng Trị).", "Champa"], ["tran", 188, null, [82, 68, "Thăng Long"], "Nhà Trần: năm 1306 Champa dâng châu Ô, châu Lý (Thừa Thiên Huế) làm sính lễ cưới Huyền Trân; biên giới tới đèo Hải Vân.", "Champa"], ["ho-minh", 208, null, [76, 108, "Tây Đô"], "Nhà Hồ mở đất tới Quảng Nam (1402), rồi 20 năm thuộc Minh: đất nước bị chia phủ huyện và sáp nhập vào Minh.", "Champa còn lại"], ["le-so", 238, null, [82, 68, "Thăng Long"], "Lê Thánh Tông đánh Champa 1471, lập đạo Quảng Nam tới Bình Định; phía nam còn vương quốc Champa thu hẹp và đất của người Khmer.", "Champa / Khmer"], ["phan-tranh", 338, 162, [82, 68, "Thăng Long · Phú Xuân"], "Trịnh ở Đàng Ngoài, Nguyễn ở Đàng Trong, sông Gianh chia đôi hơn 150 năm; chúa Nguyễn mở cõi tới Đồng Nai, Gia Định, Hà Tiên và đồng bằng Cửu Long.", ""], ["tay-son", 338, null, [96, 168, "Phú Xuân"], "Tây Sơn thống nhất đất nước trên thực tế từ Bắc tới Nam, kinh đô Phú Xuân; lãnh thổ gần như hình chữ S ngày nay.", ""], ["nguyen", 340, null, [96, 168, "Huế"], "Nhà Nguyễn thống nhất 1802, hoàn thiện bộ máy tới Cà Mau, đặt chủ quyền Hoàng Sa – Trường Sa; cuối kỳ mất dần vào tay Pháp.", ""], ["phap-thuoc", 340, 150, [82, 68, "Hà Nội"], "Pháp chia ba kỳ Bắc – Trung – Nam trong Liên bang Đông Dương; người Việt mất quyền tự chủ trên chính đất của mình.", ""], ["cach-mang-45", 340, null, [82, 68, "Hà Nội"], "Cách mạng Tháng Tám 1945: nước Việt Nam Dân chủ Cộng hòa tuyên bố độc lập trên toàn lãnh thổ chữ S.", ""], ["khang-phap", 340, null, [70, 52, "Việt Bắc"], "Kháng chiến chống Pháp: vùng tự do Việt Bắc và các chiến khu; Pháp chiếm đô thị và đồng bằng, bản đồ là thế da báo.", ""], ["chia-cat", 340, 178, [82, 68, "Hà Nội · Sài Gòn"], "Hiệp định Genève 1954 chia hai miền ở vĩ tuyến 17 (sông Bến Hải); hai chính quyền đối lập cùng tuyên bố chủ quyền toàn quốc.", ""], ["khang-my", 340, 178, [82, 68, "Hà Nội · Sài Gòn"], "Chia cắt kéo dài, chiến tranh lan khắp miền Nam và sang Lào, Campuchia; 1974 Trung Quốc chiếm Hoàng Sa từ tay Việt Nam Cộng hòa.", ""], ["bien-gioi", 340, null, [82, 68, "Hà Nội"], "Thống nhất 1975–1976, chiến tranh biên giới Tây Nam và phía Bắc, Gạc Ma 1988; tới 1989 rút quân Campuchia, đất nước hình chữ S như hôm nay.", ""]];
+var EXTRA={"tien-su": [["[Khảo cổ] Người thợ đúc trống đồng", "Một chiếc trống đồng lớn cần hàng tấn đồng, khuôn đất nung nhiều mảnh và cả một làng thợ phối hợp. Mặt trống khắc chim bay, thuyền chèo, người giã gạo như cuốn phim về đời sống Đông Sơn. Trống vừa là nhạc cụ lễ hội, vừa là của cải và biểu tượng quyền lực của thủ lĩnh. Khi trống được chôn theo người chết, nó mang theo cả uy tín của một dòng họ xuống thế giới bên kia."], ["[Truyền thuyết] Bánh chưng bánh dày", "Truyền thuyết kể vua Hùng kén người nối ngôi bằng lễ vật dâng tổ tiên. Lang Liêu nghèo, chỉ có gạo nếp, đậu xanh, thịt lợn, gói thành bánh vuông tượng trưng đất và bánh tròn tượng trưng trời. Câu chuyện tôn vinh hạt lúa và lòng hiếu thảo, nhắc rằng của cải quý nhất của người Việt cổ là ruộng đồng và bàn tay lao động."]], "van-lang": [["[Truyền thuyết] Lạc Long Quân và Âu Cơ", "Truyền thuyết kể Lạc Long Quân thuộc giống rồng, Âu Cơ thuộc giống tiên, sinh bọc trăm trứng nở trăm người con. Năm mươi con theo cha xuống biển, năm mươi con theo mẹ lên núi, người con trưởng ở lại Phong Châu làm vua Hùng. Câu chuyện là huyền thoại lập quốc, giải thích vì sao người Việt tự coi mình là con cháu rồng tiên và cùng một bọc trứng."], ["[Truyền thuyết] Chử Đồng Tử và Tiên Dung", "Chàng trai nghèo Chử Đồng Tử tình cờ gặp công chúa Tiên Dung bên bãi sông, hai người kết duyên bất chấp chênh lệch sang hèn. Vua cha nổi giận, hai vợ chồng bỏ đi buôn bán, rồi theo truyền thuyết được tiên truyền phép và cùng bay lên trời. Truyện ca ngợi tình yêu, sự tự lập và khát vọng thoát khỏi lễ giáo khắt khe."]], "bac-thuoc-1": [["[Sự kiện thật và truyền thuyết] Thi Sách và Hai Bà Trưng", "Thi Sách, chồng bà Trưng Trắc, bị thái thú Tô Định giết hại. Hai chị em Trưng Trắc, Trưng Nhị dựng cờ khởi nghĩa năm 40, đánh chiếm 65 thành trì, xưng vương ở Mê Linh. Ba năm sau Mã Viện đem quân sang đàn áp. Sử sách ghi ngắn, truyền thuyết dân gian bồi đắp hình ảnh hai bà cưỡi voi, mặc áo giáp, thành biểu tượng đầu tiên của ý chí độc lập."], ["[Sự kiện thật] Lý Tiến và con đường học vấn Giao Chỉ", "Dưới ách Bắc thuộc, người Giao Chỉ bị coi là dân ngoại biên, khó được làm quan lớn. Lý Tiến và một số sĩ nhân đã dâng thư, đấu tranh để người bản địa được tuyển dụng công bằng hơn. Câu chuyện cho thấy kháng cự không chỉ bằng gươm giáo mà còn bằng chữ nghĩa và đòi hỏi phẩm giá."]], "van-xuan": [["[Sự kiện thật và truyền thuyết] Triệu Quang Phục và móng rồng", "Triệu Quang Phục đóng quân ở đầm Dạ Trạch, dùng du kích đánh quân Lương. Truyền thuyết kể ông được thần Chử Đồng Tử ban móng rồng gắn vào mũ để đánh đâu thắng đó. Lớp huyền thoại che phủ một sự thật quân sự: đầm lầy, thuyền nhẹ và dân binh địa phương khiến quân xâm lược sa lầy nhiều năm."], ["[Sự kiện thật] Phùng Hưng và Bố Cái Đại Vương", "Phùng Hưng cùng em Phùng Hải khởi nghĩa ở Đường Lâm năm 776, chiếm phủ thành Tống Bình. Ông cai trị khoan hòa, được dân tôn là Bố Cái Đại Vương, nghĩa là vua cha mẹ của dân. Sau khi ông mất, con là Phùng An nối nghiệp nhưng phải hòa hoãn với nhà Đường. Dân gian lập đền thờ ông như vị anh hùng của làng quê tự chủ."]], "tu-chu": [["[Sự kiện thật] Khúc Thừa Dụ và chiếc áo của dân", "Năm 905 Khúc Thừa Dụ tự xưng Tiết độ sứ, nắm quyền ở Tĩnh Hải quân mà không cần xin phép nhà Đường suy yếu. Họ Khúc giảm thuế, bỏ lao dịch nặng, chia lại làng xã. Quyền lực của họ dựa vào lòng dân hơn là gươm giáo, mở đầu thời kỳ tự chủ lâu dài của người Việt."], ["[Sự kiện thật và truyền thuyết] Ngô Quyền và mưu kế Bạch Đằng", "Ngô Quyền cho đóng cọc gỗ đầu bịt sắt dưới lòng sông Bạch Đằng, dụ thuyền Nam Hán vào lúc triều lên rồi phản công khi nước rút năm 938. Trận thắng chấm dứt hơn nghìn năm Bắc thuộc. Truyền thuyết kể cọc còn sót lại được dân chài vớt lên nhiều thế kỷ sau, như chứng tích của một mưu kế dựa vào hiểu biết thủy triều quê hương."]], "dinh-tien-le": [["[Truyền thuyết và sự kiện thật] Đinh Bộ Lĩnh cờ lau", "Thuở nhỏ chăn trâu, Đinh Bộ Lĩnh lấy bông lau làm cờ, chia bạn chăn trâu thành quân lính tập trận. Lớn lên ông dẹp loạn 12 sứ quân, lập nhà Đinh, đặt quốc hiệu Đại Cồ Việt. Câu chuyện cờ lau là truyền thuyết về khí chất thủ lĩnh bẩm sinh, còn việc thống nhất đất nước năm 968 là sự kiện lịch sử xác thực."], ["[Sự kiện thật] Lê Hoàn và ruộng tịch điền", "Mỗi mùa xuân, vua Lê Hoàn tự xuống ruộng cày đường cày đầu tiên trong lễ tịch điền, khuyến khích nông dân sản xuất. Hình ảnh nhà vua cầm cày nhắc cả triều đình rằng lương thực và lòng dân là gốc của quốc gia vừa giành độc lập, phải vừa đánh giặc vừa lo cái ăn."]], "ly": [["[Sự kiện thật] Lý Thường Kiệt và bài thơ thần", "Trong kháng chiến chống Tống 1075–1077, Lý Thường Kiệt chủ động đánh sang đất Tống rồi rút về phòng tuyến sông Như Nguyệt. Truyền thuyết kể đêm đêm từ đền Trương Hống, Trương Hát vang bài thơ Nam quốc sơn hà như lời thần khẳng định chủ quyền. Dù bài thơ được ghi chép muộn hơn, nó trở thành bản tuyên ngôn độc lập đầu tiên trong tâm thức người Việt."], ["[Sự kiện thật] Ỷ Lan và chiếc chiếu cói", "Nguyên phi Ỷ Lan xuất thân hái dâu, được vua Lý Thánh Tông chú ý vì đứng tựa gốc lan xem hội mà không chen vào đám đông. Bà hai lần nhiếp chính, khuyến nông, chuộc con gái nhà nghèo bị bán, cấm giết trâu. Sử sách ca ngợi bà, dân gian dựng đền thờ người phụ nữ từ ruộng dâu bước lên trị quốc."]], "tran": [["[Sự kiện thật] Trần Hưng Đạo và Hịch tướng sĩ", "Trước họa Nguyên Mông, Trần Hưng Đạo viết Hịch tướng sĩ khích lệ quân sĩ, nhắc gương trung thần đời trước và nỗi nhục mất nước. Ông cũng để lại Binh thư yếu lược và lời dặn vua Trần Nhân Tông: khoan thư sức dân để làm kế sâu rễ bền gốc. Ba lần thắng Nguyên Mông là chiến công của cả một dân tộc biết đoàn kết và lui binh đúng lúc."], ["[Sự kiện thật và truyền thuyết] Huyền Trân công chúa", "Năm 1306 công chúa Huyền Trân được gả cho vua Champa Chế Mân, đổi lại Champa dâng châu Ô và châu Lý. Chế Mân mất sớm, theo tục Champa bà có nguy cơ lên giàn hỏa thiêu; Trần Khắc Chung đưa bà về nước. Câu chuyện vừa là hôn nhân chính trị mở cõi, vừa là bi kịch cá nhân được dân gian thương cảm qua ca dao, hò vè."]], "ho-minh": [["[Sự kiện thật] Hồ Quý Ly và tiền giấy", "Hồ Quý Ly cải cách táo bạo: hạn điền, hạn nô, thi cử, và phát hành tiền giấy Thông bảo hội sao thay tiền đồng. Cải cách đụng chạm quyền lợi quý tộc Trần, lại diễn ra khi nhà Minh sắp xâm lược, nên lòng dân chưa kịp theo. Bài học lịch sử: cải cách đúng hướng vẫn thất bại nếu mất đoàn kết trước ngoại xâm."], ["[Sự kiện thật] Nguyễn Trãi và Bình Ngô đại cáo", "Sau mười năm kháng chiến Lam Sơn, Nguyễn Trãi viết Bình Ngô đại cáo năm 1428, tổng kết tội ác quân Minh và khẳng định nước Đại Việt là một quốc gia văn hiến riêng. Văn kiện được coi là bản tuyên ngôn độc lập thứ hai, vừa là áng văn chính luận mẫu mực vừa là lời thề giữ nước bằng nhân nghĩa."]], "le-so": [["[Sự kiện thật] Lê Lợi và gươm thần Hồ Hoàn Kiếm", "Truyền thuyết kể Lê Lợi được thần Kim Quy cho mượn gươm thần đánh giặc Minh, thắng trận rồi trả gươm ở hồ Tả Vọng, từ đó hồ mang tên Hoàn Kiếm. Lớp huyền thoại gửi gắm ý nghĩa: vũ khí giữ nước thuộc về thần linh và nhân dân, hòa bình lập lại thì gươm phải tra vào vỏ."], ["[Sự kiện thật] Nguyễn Trãi và án Lệ Chi Viên", "Nguyễn Trãi, khai quốc công thần, bị tru di tam tộc năm 1442 sau cái chết của vua Lê Thái Tông ở Lệ Chi Viên, vợ ông là Nguyễn Thị Lộ bị buộc tội giết vua. Hơn hai mươi năm sau Lê Thánh Tông mới minh oan. Vụ án là bi kịch lớn nhất của sĩ phu Việt Nam, nhắc về oan khuất và sự mong manh của người tài trước cung đình."]], "phan-tranh": [["[Sự kiện thật] Nguyễn Hữu Cảnh mở đất Gia Định", "Năm 1698 chúa Nguyễn cử Nguyễn Hữu Cảnh vào Nam kinh lược, lập phủ Gia Định, đặt bộ máy hành chính, chiêu mộ lưu dân khai hoang. Ông được dân Nam Bộ thờ như vị tiền hiền mở cõi. Việc mở đất diễn ra trên vùng đất của người Khmer và Chăm, nên lịch sử này cần nhìn cả công lao khai phá lẫn số phận các cộng đồng bản địa."], ["[Sự kiện thật và truyền thuyết] Đào Duy Từ và lũy Thầy", "Đào Duy Từ, người bị triều Lê – Trịnh không trọng dụng, vào Đàng Trong giúp chúa Nguyễn xây lũy Trường Dục, lũy Thầy ngăn quân Trịnh. Hai lũy đất kéo dài hàng chục cây số biến sông Gianh thành biên giới quân sự. Câu chuyện về người tài không gặp thời ở quê hương mà thành công thần nơi đất mới được kể lại nhiều đời."]], "tay-son": [["[Sự kiện thật] Quang Trung và chiếu cầu hiền", "Sau khi lên ngôi, Quang Trung ban Chiếu cầu hiền mời sĩ phu ra giúp nước, mở trường dạy chữ Nôm, giảm thuế, khuyến khích buôn bán. Ông dự định cải cách lớn nhưng mất sớm năm 1792 ở tuổi khoảng bốn mươi. Cái chết của ông để lại câu hỏi lịch sử: nếu Quang Trung sống lâu, Việt Nam cận đại sẽ đi hướng nào."], ["[Sự kiện thật] Nguyễn Huệ hành quân thần tốc", "Tết Kỷ Dậu 1789, Nguyễn Huệ từ Phú Xuân tiến quân ra Bắc, vừa đi vừa tuyển quân, đánh tan quân Thanh ở Ngọc Hồi – Đống Đa chỉ trong mấy ngày đầu xuân. Tốc độ hành quân và cách dùng voi, hỏa hổ, ván chắn rơm ướt cho thấy tài quân sự xuất chúng. Thăng Long giải phóng đúng mồng năm Tết, thành dấu mốc chói lọi của Tây Sơn."]], "nguyen": [["[Sự kiện thật] Gia Long và kinh thành Huế", "Nguyễn Ánh thống nhất đất nước năm 1802, chọn Phú Xuân làm kinh đô, xây kinh thành Huế theo kiểu Vauban kết hợp phong thủy sông Hương, núi Ngự. Bộ máy nhà Nguyễn chặt chẽ nhưng bảo thủ, đóng cửa với phương Tây. Sự thống nhất lãnh thổ là thành tựu lớn, còn việc không canh tân kịp thời khiến nước mất dần vào tay Pháp."], ["[Sự kiện thật] Nguyễn Tri Phương giữ thành Hà Nội", "Năm 1873 Pháp đánh thành Hà Nội lần thứ nhất, Tổng đốc Nguyễn Tri Phương bị thương nặng, nhất quyết không hàng, nhịn ăn mà mất. Con trai ông cũng tử trận. Sử sách và dân gian tôn ông là tấm gương trung liệt, đồng thời đặt câu hỏi vì sao triều đình Huế không chuẩn bị đủ để giữ Bắc Kỳ."]], "phap-thuoc": [["[Sự kiện thật] Phan Bội Châu và Đông Du", "Phan Bội Châu lập phong trào Đông Du đưa thanh niên sang Nhật học, mong đào tạo nhân tài cứu nước. Pháp gây sức ép buộc Nhật trục xuất du học sinh, phong trào tan rã, nhưng hạt giống tư tưởng mới đã gieo. Ông viết nhiều tác phẩm khơi dậy lòng yêu nước, bị Pháp bắt và quản thúc ở Huế tới cuối đời."], ["[Sự kiện thật] Nguyễn Thái Học và Yên Bái", "Việt Nam Quốc dân Đảng của Nguyễn Thái Học khởi nghĩa Yên Bái năm 1930, thất bại nhanh, ông và nhiều đồng chí bị Pháp chém đầu. Câu nói được truyền lại: không thành công cũng thành nhân. Cuộc khởi nghĩa cho thấy giới hạn của bạo động thiếu tổ chức quần chúng, mở đường cho các khuynh hướng cứu nước khác."]], "cach-mang-45": [["[Sự kiện thật] Mùa thu 1945 và nạn đói", "Đầu năm 1945 nạn đói Ất Dậu cướp đi khoảng một đến hai triệu sinh mạng ở miền Bắc do chính sách vơ vét thóc của Nhật – Pháp và thiên tai. Cách mạng Tháng Tám bùng nổ trong bối cảnh ấy, khẩu hiệu phá kho thóc cứu đói lay động hàng triệu người. Độc lập 2 tháng 9 năm 1945 vì thế gắn liền với khát vọng sống còn của dân nghèo."], ["[Sự kiện thật] Tuyên ngôn Độc lập và chiếc micro", "Ngày 2 tháng 9 năm 1945 tại Ba Đình, Hồ Chí Minh đọc Tuyên ngôn Độc lập, trích dẫn tuyên ngôn của Mỹ và Pháp để khẳng định quyền tự do của dân tộc Việt Nam. Giữa bài đọc ông dừng lại hỏi đồng bào nghe rõ không, đám đông đáp rõ. Khoảnh khắc ấy thành ký ức lập quốc của nước Việt Nam hiện đại."]], "khang-phap": [["[Sự kiện thật] Điện Biên Phủ và bếp Hoàng Cầm", "Chiến dịch Điện Biên Phủ 1954 kéo dài 56 ngày đêm, bộ đội đào hào, kéo pháo vào trận địa, dân công hỏa tuyến gùi gạo qua đèo. Bếp Hoàng Cầm nấu ăn không khói giúp giấu vị trí. Chiến thắng buộc Pháp ký Hiệp định Genève, nhưng đất nước bị chia cắt ở vĩ tuyến 17, niềm vui chưa trọn."], ["[Sự kiện thật] Võ Nguyên Giáp và quyết định kéo pháo ra", "Ở Điện Biên Phủ, Võ Nguyên Giáp thay đổi phương án từ đánh nhanh thắng nhanh sang đánh chắc tiến chắc, cho kéo pháo ra rồi vào lại vị trí mới. Quyết định mạo hiểm ấy cứu cả chiến dịch khỏi thất bại. Nó được dạy trong nhiều trường quân sự như bài học dám sửa kế hoạch khi thực tế thay đổi."]], "chia-cat": [["[Sự kiện thật] Cầu Hiền Lương và hai màu sơn", "Cầu Hiền Lương bắc qua sông Bến Hải là ranh giới hai miền sau 1954. Mỗi bên sơn nửa cầu một màu, loa phóng thanh hai bờ đấu nhau nhiều năm. Gia đình ly tán hẹn ngày thống nhất mà chờ tới hai mươi năm. Hình ảnh cây cầu thành biểu tượng của chia cắt và khát vọng đoàn tụ."], ["[Sự kiện thật] Đồng Khởi Bến Tre", "Năm 1960 phong trào Đồng Khởi bùng lên ở Bến Tre, nông dân dùng gậy gộc, mõ tre, đội quân tóc dài đấu tranh chống chính quyền Ngô Đình Diệm. Từ Đồng Khởi, Mặt trận Dân tộc Giải phóng miền Nam ra đời. Sự kiện cho thấy sức mạnh quần chúng khi chính sách đàn áp đẩy người dân tới đường cùng."]], "khang-my": [["[Sự kiện thật] Đường Trường Sơn và xe không kính", "Đường mòn Hồ Chí Minh qua Trường Sơn là huyết mạch chi viện cho miền Nam, với bộ đội lái xe, thanh niên xung phong, công binh phá bom mở đường. Bài thơ về chiếc xe không kính của Phạm Tiến Duật ghi lại tinh thần lính lái xe giữa bom đạn. Con đường ấy là kỳ tích hậu cần trong chiến tranh hiện đại."], ["[Sự kiện thật] Mùa xuân 1975 và chiếc xe tăng 390", "Chiến dịch Hồ Chí Minh kết thúc trưa 30 tháng 4 năm 1975 khi xe tăng quân Giải phóng húc đổ cổng Dinh Độc Lập. Bức ảnh xe tăng và cờ bay trên nóc dinh thành biểu tượng thống nhất. Sau niềm vui là những năm tháng hàn gắn, hòa giải và tái thiết đầy khó khăn của cả dân tộc."]], "bien-gioi": [["[Sự kiện thật] Vị Xuyên và ngày giỗ trận 12 tháng 7", "Ở mặt trận Vị Xuyên, Hà Giang, giao tranh với Trung Quốc kéo dài nhiều năm sau 1979, ác liệt nhất ngày 12 tháng 7 năm 1984. Nhiều chiến sĩ hy sinh trên các cao điểm đá tai mèo, hài cốt còn chưa tìm hết. Ngày 12 tháng 7 được cựu binh gọi là ngày giỗ trận, nhắc cái giá của giữ biên giới."], ["[Sự kiện thật] Gạc Ma 1988", "Ngày 14 tháng 3 năm 1988, hải quân Trung Quốc nổ súng chiếm đảo Gạc Ma ở Trường Sa, 64 chiến sĩ hải quân Việt Nam hy sinh khi giữ cờ trên bãi đá. Sự kiện được tưởng niệm hằng năm, là bài học về chủ quyền biển đảo và sự chuẩn bị lực lượng để bảo vệ Tổ quốc từ sớm, từ xa."]]};
+PERIODS.forEach(function(p){
+  var st=(HEAVY.stories[p.id]=HEAVY.stories[p.id]||[]);
+  (EXTRA[p.id]||[]).forEach(function(x){
+    if(!st.some(function(y){return y.title===x[0]})){
+      st.push({title:x[0],text:x[1]});
+      p.paras.push("<span class='deep-h'>Truyền thuyết & chuyện hay: "+x[0]+"</span><br>"+x[1]);
+    }
+  });
+});
+var totalStories=PERIODS.reduce(function(n,p){return n+((HEAVY.stories[p.id]||[]).length)},0);
+var stats=document.querySelector("#stats");
+if(stats)stats.innerHTML+="<span class='stat'><b>"+totalStories+"</b> truyền thuyết & chuyện hay có giọng đọc</span>";
+
+var PATH="M62 18 L88 8 L112 16 L128 34 L118 58 L106 82 L104 108 L112 134 L126 162 L134 192 L126 222 L134 254 L150 292 L142 326 L116 338 L102 306 L94 268 L88 228 L82 188 L78 148 L72 112 L60 82 L50 52 Z";
+var sec=document.createElement("div");sec.className="terr";sec.id="terrSec";
+sec.innerHTML='<div class="terr-head"><h3>🗺️ Bản đồ lãnh thổ qua từng giai đoạn</h3>'+
+ '<button class="navb" id="terrPrev" aria-label="Giai đoạn trước">‹</button>'+
+ '<select id="terrSel" aria-label="Chọn giai đoạn"></select>'+
+ '<button class="navb" id="terrNext" aria-label="Giai đoạn sau">›</button></div>'+
+ '<div class="terr-grid"><div class="terr-map" id="terrMap"></div>'+
+ '<div><div class="terr-note" id="terrNote"></div>'+
+ '<div class="terr-leg"><span>🟥 Đất Việt / vùng tự chủ</span><span>🟦 Chia cắt – đối lập</span><span>⬜ Champa, Khmer, cộng đồng khác</span></div>'+
+ '<button class="listenb" id="terrListen">🎧 Nghe truyền thuyết & chuyện hay giai đoạn này</button>'+
+ '<div class="terr-stories" id="terrStories"></div></div></div>'+
+ '<div style="font-size:.78rem;color:var(--muted,#7a6a4d);margin-top:6px">Bản đồ sơ đồ minh hoạ theo giai đoạn, không phải bản đồ đo đạc biên giới; ranh giới cổ còn nhiều tranh luận sử liệu. Chạm từng truyện để đọc, bấm loa để nghe.</div>';
+var map3d=document.getElementById("map3d");
+if(map3d&&map3d.parentNode)map3d.parentNode.insertBefore(sec,map3d.nextSibling);
+var sel=document.getElementById("terrSel");
+sel.innerHTML=PERIODS.map(function(p,i){return '<option value="'+i+'">'+p.name+'</option>'}).join("");
+var cur=6;
+function draw(i){
+  cur=(i+PERIODS.length)%PERIODS.length;sel.value=cur;
+  var p=PERIODS[cur],t=TERR[cur],cut=t[1],split=t[2],cap=t[3];
+  var rects='<rect x="0" y="0" width="200" height="'+cut+'" fill="#c0392b" opacity=".88"/>';
+  if(split)rects='<rect x="0" y="0" width="200" height="'+split+'" fill="#c0392b" opacity=".88"/><rect x="0" y="'+split+'" width="200" height="'+(cut-split)+'" fill="#2471a3" opacity=".88"/><line x1="30" y1="'+split+'" x2="170" y2="'+split+'" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>';
+  document.getElementById("terrMap").innerHTML=
+   '<svg viewBox="0 0 200 345" role="img" aria-label="Bản đồ lãnh thổ '+p.name+'">'+
+   '<defs><clipPath id="vnclip"><path d="'+PATH+'"/></clipPath></defs>'+
+   '<rect width="200" height="345" fill="#cfe8f5"/>'+
+   '<text x="158" y="150" font-size="11" fill="#2471a3" transform="rotate(90 158 150)">Biển Đông</text>'+
+   '<g clip-path="url(#vnclip)"><rect width="200" height="345" fill="#d5d8dc"/>'+rects+'</g>'+
+   '<path d="'+PATH+'" fill="none" stroke="#7b241c" stroke-width="2"/>'+
+   (cut>=330?'<circle cx="150" cy="205" r="3" fill="#c0392b"/><circle cx="162" cy="255" r="3" fill="#c0392b"/><text x="132" y="196" font-size="8" fill="#7b241c">Hoàng Sa</text><text x="140" y="272" font-size="8" fill="#7b241c">Trường Sa</text>':'')+
+   '<circle cx="'+cap[0]+'" cy="'+cap[1]+'" r="4.5" fill="#f9e79f" stroke="#7b241c" stroke-width="2"/>'+
+   '<text x="'+(cap[0]+8)+'" y="'+(cap[1]+4)+'" font-size="10" font-weight="700" fill="#4a1f16">'+cap[2]+'</text>'+
+   (t[5]?'<text x="52" y="'+Math.min(cut+34,332)+'" font-size="10" fill="#616a6b">'+t[5]+'</text>':'')+
+   '</svg>';
+  document.getElementById("terrNote").innerHTML="<b>"+p.name+"</b> · "+p.years+"<br>"+t[4];
+  var st=HEAVY.stories[p.id]||[];
+  document.getElementById("terrStories").innerHTML="<b>Truyền thuyết & chuyện hay ("+st.length+")</b>"+
+   st.map(function(x,k){return "<details><summary>"+x.title+' <button class="terr-spk" data-k="'+k+'" aria-label="Nghe truyện">🔊</button></summary><p>'+x.text+"</p></details>"}).join("");
+  sec.querySelectorAll(".terr-spk").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var x=st[+b.dataset.k];showView("listen");speakText(x.title+". "+x.text,x.title);});});
+}
+sel.addEventListener("change",function(){draw(+sel.value)});
+document.getElementById("terrPrev").addEventListener("click",function(){draw(cur-1)});
+document.getElementById("terrNext").addEventListener("click",function(){draw(cur+1)});
+document.getElementById("terrListen").addEventListener("click",function(){
+  var p=PERIODS[cur],st=HEAVY.stories[p.id]||[];
+  showView("listen");speakText("Truyền thuyết và chuyện hay thời kỳ "+p.name+". "+st.map(function(x){return x.title+". "+x.text}).join(" "),p.name);
+});
+draw(cur);
+var reader=document.getElementById("periodReader");
+if(reader&&window.MutationObserver)new MutationObserver(function(){sec.style.display=reader.classList.contains("hidden")?"":"none";}).observe(reader,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+
+<script>
+/* Nhân vật vua/tướng + trận đánh chi tiết (2026-12-20) */
+(function(){
+var REMOVE=["Đặng Thuỳ Trâm","Đặng Thùy Trâm","Đào Duy Anh","Hà Văn Tấn","Huỳnh Thị Bảo Hòa","David G. Marr","Lý Tùng Hiếu","Nguyễn Thế Anh","William J. Duiker","Anthony Reid","Li Tana","Lê Tắc","Phan Huy Chú","Trần Văn Giàu","Philiphê Bỉnh","Trần Lệ Xuân (Madame Nhu)"];
+for(var i=FIGURES.length-1;i>=0;i--) if(REMOVE.indexOf(FIGURES[i].name)>=0) FIGURES.splice(i,1);
+var NEW=[
+{name:"Triệu Quang Phục",years:"?–571",role:"Lãnh tụ kháng Lương, vua nước Vạn Xuân",bio:"Sau khi Lý Bí thất bại trước quân Lương, Triệu Quang Phục rút vào đầm Dạ Trạch, dựa địa hình lầy lội và dân binh địa phương để duy trì kháng chiến. Ông tránh đối đầu trực diện, tổ chức phục kích, cắt đường tiếp tế, từng bước làm quân Lương kiệt sức rồi giành lại quyền kiểm soát nhiều vùng và xưng Triệu Việt Vương. Cách đánh du kích của ông cho thấy sức mạnh của chiến tranh nhân dân thời Bắc thuộc. Tuy nhiên, chi tiết về lực lượng, các trận đánh và truyền thuyết móng rồng, nỏ thần mang màu sắc huyền thoại; cần phân biệt hạt nhân lịch sử với lớp truyện dân gian bồi đắp."},
+{name:"Mai Thúc Loan",years:"670–723",role:"Lãnh tụ khởi nghĩa chống Đường",bio:"Đầu thế kỷ VIII, nhà Đường siết chặt cai trị và bắt dân cống nạp sản vật, lao dịch nặng nề, khiến bất mãn lan rộng ở Hoan Châu. Mai Thúc Loan tập hợp nông dân, thợ thủ công và các nhóm dân tộc, chiếm thành, xưng Mai Hắc Đế và mở rộng ảnh hưởng ra nhiều châu. Khởi nghĩa buộc triều Đường huy động quân lớn đàn áp, cho thấy quy mô không nhỏ. Sử cũ ghi quân số lên tới hàng chục vạn, nhưng con số này khó kiểm chứng và có thể bị phóng đại. Ông được nhớ như biểu tượng phản kháng, dù chính quyền do ông lập tồn tại ngắn ngủi."},
+{name:"Phùng Hưng",years:"761–802",role:"Lãnh tụ khởi nghĩa, Bố Cái đại vương",bio:"Cuối thế kỷ VIII, ách cai trị của nhà Đường cùng nạn quan lại tham nhũng làm đời sống ở Đường Lâm và vùng phụ cận thêm khốn khó. Phùng Hưng cùng em Phùng Hải nổi dậy, chiếm phủ thành Tống Bình, tổ chức cai trị và giữ yên một vùng trong nhiều năm trước khi mất vì bệnh. Việc người dân tôn ông là Bố Cái đại vương phản ánh uy tín và tình cảm sâu sắc đối với người che chở dân. Nguồn sử về thân thế, diễn biến khởi nghĩa còn ít, nhiều chi tiết qua truyền thuyết; đánh giá cần thận trọng, tránh biến ông thành hình tượng hoàn hảo không tì vết."},
+{name:"Dương Đình Nghệ",years:"874–937",role:"Tiết độ sứ Tĩnh Hải quân",bio:"Khi nhà Đường suy yếu và quyền lực ở Tĩnh Hải quân biến động, Dương Đình Nghệ từ Ái Châu xây dựng lực lượng riêng, đồng thời vẫn khéo léo ứng xử với phương Bắc. Năm 931, ông đánh bại quân Nam Hán, giành quyền kiểm soát, tự xưng Tiết độ sứ và đặt nền móng cho nền tự chủ trước khi bị Kiều Công Tiễn sát hại. Ông cũng là nhạc phụ của Ngô Quyền, người tiếp nối sự nghiệp. Đóng góp lớn nhất là chuyển từ chống đối sang nắm bộ máy cai trị. Tranh luận chủ yếu quanh mức độ độc lập thực tế và quan hệ của ông với các thế lực địa phương."},
+{name:"Lý Thái Tông",years:"1000–1054",role:"Hoàng đế thứ hai triều Lý",bio:"Lên ngôi năm 1028 sau biến loạn Tam vương, Lý Thái Tông phải củng cố triều đình còn non trẻ và xử lý quan hệ với Chiêm Thành, Tống cùng các châu miền núi. Ông ban hành Hình thư, bộ luật thành văn sớm của Đại Việt, tổ chức thi cử, khuyến nông và nhiều lần thân chinh ổn định biên giới. Dưới thời ông, nhà Lý chuyển từ dựng nước sang trị nước có quy củ. Đánh giá chung là vị vua quyết đoán, biết dùng người, song các cuộc chinh phạt và hình phạt thời kỳ đầu cũng cho thấy tính khắc nghiệt của một nhà nước đang khẳng định quyền lực."},
+{name:"Lý Thánh Tông",years:"1023–1072",role:"Hoàng đế triều Lý",bio:"Kế vị năm 1054, Lý Thánh Tông thừa hưởng nền tảng ổn định nhưng vẫn phải đối mặt nguy cơ từ Tống, Chiêm Thành và các vùng biên viễn. Ông đổi quốc hiệu thành Đại Việt năm 1054, xây Văn Miếu năm 1070, coi trọng Nho học, luật pháp và tuyển chọn quan lại. Về quân sự, ông trực tiếp cầm quân, mở rộng ảnh hưởng xuống phía nam và giữ thế chủ động trước phương Bắc. Ông được đánh giá là minh quân, nhân từ với dân, song chiến dịch đối với Chiêm Thành cũng đặt vấn đề về bạo lực chinh phục và cách sử sách truyền thống ca ngợi mở cõi."},
+{name:"Lý Nhân Tông",years:"1066–1128",role:"Hoàng đế triều Lý",bio:"Lên ngôi khi mới bảy tuổi, Lý Nhân Tông được Thái hậu Ỷ Lan và các đại thần phò tá trong giai đoạn Tống xâm lược. Sau chiến thắng trên sông Như Nguyệt gắn với Lý Thường Kiệt, triều đình từng bước ổn định, mở khoa thi Minh kinh bác học, lập Quốc Tử Giám và phát triển Phật giáo, văn hóa cung đình. Thời gian trị vì dài giúp thể chế Lý chín muồi, kinh tế và đô thị Thăng Long phát triển. Tuy vậy, quyền lực ngoại thích, việc chi tiêu xây dựng chùa tháp và tranh chấp kế vị cuối đời cho thấy những mầm mâu thuẫn khiến triều Lý dần suy yếu."},
+{name:"Trần Thái Tông",years:"1218–1277",role:"Hoàng đế khai sáng triều Trần",bio:"Trần Cảnh lên ngôi năm 1225 trong cuộc chuyển giao quyền lực do họ Trần sắp đặt, khi nhà Lý suy tàn và đất nước nhiều bất ổn. Ông cùng Trần Thủ Độ củng cố triều chính, tổ chức lại quân đội, hộ khẩu, đê điều và quan hệ với các vương hầu. Năm 1258, ông trực tiếp tham gia kháng chiến chống Mông Cổ, giữ được Thăng Long sau rút lui chiến lược. Sau khi nhường ngôi, ông chuyên tâm Phật học, để lại tư tưởng nhập thế sâu sắc. Đánh giá về ông gắn với tranh luận: tài trị nước là rõ, nhưng tính chính danh của việc thay Lý vẫn gây nhiều ý kiến."},
+{name:"Trần Quang Khải",years:"1241–1294",role:"Thượng tướng, thi nhân triều Trần",bio:"Là con trai Trần Thái Tông, Trần Quang Khải trưởng thành trong thời kỳ Đại Việt phải đối phó đế quốc Nguyên Mông đang bành trướng. Ông giữ chức Thượng tướng, tham gia chỉ huy kháng chiến năm 1285, nổi bật ở trận Chương Dương và Hàm Tử, góp phần khôi phục Thăng Long. Sau chiến tranh, ông phò tá triều đình, giữ hòa khí trong hoàng tộc và để lại thơ văn thể hiện khí phách, lòng yêu nước. Ông được xem mẫu mực văn võ song toàn. Tuy nhiên, công lao cần đặt trong tập thể chỉ huy nhà Trần, tránh quy mọi thắng lợi cho một cá nhân theo lối ca ngợi đơn tuyến."},
+{name:"Phạm Ngũ Lão",years:"1255–1320",role:"Danh tướng triều Trần",bio:"Xuất thân bình dân ở Phù Ủng, Phạm Ngũ Lão được Trần Hưng Đạo phát hiện tài năng và đưa vào quân ngũ khi đất nước đối mặt các cuộc xâm lược của Nguyên Mông. Ông lập công trong kháng chiến 1285 và 1288, sau đó giữ trọng trách trấn giữ biên giới, nhiều lần cầm quân đối phó Chiêm Thành và các vùng phên dậu. Sự nghiệp của ông chứng minh nhà Trần biết dùng người tài ngoài hoàng tộc. Giai thoại đan sọt bên đường thể hiện ý chí, nhưng chi tiết có thể được dân gian tô đậm; đánh giá vững chắc nhất dựa trên chức vụ và chiến công ghi trong sử sách."},
+{name:"Trần Khánh Dư",years:"1240–1340",role:"Danh tướng thủy quân triều Trần",bio:"Thuộc tông thất nhà Trần, Trần Khánh Dư từng bị kỷ luật vì quan hệ với công chúa Thiên Thụy, phải lui về Chí Linh làm nghề buôn than. Khi Nguyên Mông xâm lược lần thứ ba, ông được phục chức, chỉ huy thủy quân đánh đoàn thuyền lương của Trương Văn Hổ ở Vân Đồn năm 1288, góp phần làm quân Nguyên thiếu lương và rút chạy. Chiến công này cho thấy tài thủy chiến và khả năng nắm thời cơ. Hình ảnh ông vừa tài ba vừa phóng túng, gây tranh luận về kỷ luật triều đình: nhà Trần trọng dụng người có tài nhưng cũng dung thứ lỗi lầm của quý tộc."},
+{name:"Hồ Nguyên Trừng",years:"1374–1446",role:"Tướng, nhà kỹ thuật, quan nhà Minh",bio:"Con trưởng Hồ Quý Ly, Hồ Nguyên Trừng tham gia triều Hồ trong bối cảnh cải cách gây phản ứng và nhà Minh chuẩn bị xâm lược. Ông phụ trách quân sự, chế tạo súng thần cơ và thuyền chiến, cố gắng hiện đại hóa vũ khí, nhưng không cứu được chính quyền trước sức mạnh Minh. Bị đưa sang Trung Quốc, ông làm quan, nổi tiếng về kỹ thuật hỏa khí và viết Nam Ông mộng lục. Đánh giá về ông rất phức tạp: tài năng kỹ thuật được cả hai phía ghi nhận, song việc phục vụ nhà Minh khiến hậu thế tranh luận giữa sinh tồn cá nhân, trách nhiệm và lòng trung thành."},
+{name:"Lê Lai",years:"?–1419",role:"Tướng khởi nghĩa Lam Sơn",bio:"Khi nghĩa quân Lam Sơn bị quân Minh vây ép ở núi Chí Linh, lực lượng mỏng và lương thực cạn kiệt, Lê Lai là một trong những tướng thân cận nhất của Lê Lợi. Năm 1419, ông giả làm Lê Lợi, dẫn quân phá vây để chủ tướng thoát hiểm và hy sinh. Hành động ấy giúp phong trào không bị dập tắt từ trứng nước, trở thành biểu tượng trung nghĩa trong lịch sử Việt Nam. Chi tiết số quân, đường rút và lời thoại được truyền khẩu bồi đắp, khó xác minh từng phần. Giá trị cốt lõi nằm ở sự hy sinh có thật và vai trò giữ lửa cho khởi nghĩa."},
+{name:"Trịnh Khả",years:"1403–1451",role:"Khai quốc công thần nhà Lê",bio:"Tham gia khởi nghĩa Lam Sơn từ sớm, Trịnh Khả lập công trong nhiều trận đánh quân Minh, đặc biệt giai đoạn mở rộng xuống phía nam và vây thành. Sau khi nhà Lê thành lập, ông giữ chức vụ cao, tham gia triều chính dưới Lê Thái Tông và Lê Nhân Tông, được xem là công thần có uy tín. Năm 1451, ông bị xử tử trong vụ án liên quan âm mưu phế lập, khiến gia tộc chịu oan khuất trước khi được minh oan về sau. Trường hợp của ông phản ánh mặt trái cung đình: công thần dựng nước vẫn có thể ngã xuống vì nghi kỵ và đấu đá quyền lực."},
+{name:"Nguyễn Xí",years:"1397–1465",role:"Khai quốc công thần, tể tướng nhà Lê",bio:"Nguyễn Xí theo Lê Lợi từ những ngày đầu Lam Sơn, trải qua nhiều trận chiến chống Minh và giữ vai trò chỉ huy tin cậy. Sau thắng lợi, ông làm quan qua nhiều đời vua, nổi bật khi cùng các đại thần phế truất Lê Nghi Dân sau vụ biến năm 1459, đưa Lê Thánh Tông lên ngôi. Ông giữ chức Thái sư, góp phần ổn định triều chính và xây dựng nền hành chính Lê sơ. Đánh giá về ông là trung thần, quyết đoán trong khủng hoảng. Tuy nhiên, việc can thiệp phế lập cũng cho thấy quyền lực đại thần có thể vượt lên trên ngôi vua trong thời biến động."},
+{name:"Mạc Đăng Dung",years:"1483–1541",role:"Hoàng đế khai sáng nhà Mạc",bio:"Xuất thân võ quan, Mạc Đăng Dung nổi lên khi triều Lê sơ suy yếu, vua yếu, quyền thần tranh giành và khởi nghĩa nổ ra nhiều nơi. Ông nắm binh quyền, từng bước khống chế triều đình rồi cướp ngôi năm 1527, lập nhà Mạc, thực hiện một số cải cách hành chính, kinh tế và ngoại giao hòa hoãn với nhà Minh. Việc xin phong và nhượng đất ở biên giới gây tranh cãi lớn về chủ quyền. Sử Nho giáo truyền thống xem ông là nghịch thần, nhưng nghiên cứu hiện đại nhìn nhận thêm năng lực tổ chức, ổn định miền Bắc trong bối cảnh đất nước đã rạn nứt sâu sắc."},
+{name:"Nguyễn Kim",years:"1468–1545",role:"Thái sư, người khởi dựng thế lực Lê trung hưng",bio:"Là quan võ triều Lê, Nguyễn Kim không phục nhà Mạc, chạy vào Thanh Hóa, tập hợp lực lượng phò Lê và liên kết với các hào trưởng miền Trung. Ông đón vua Lê Trang Tông, xây dựng căn cứ, từng bước giành lại vùng đất phía nam sông Mã, đặt nền cho cục diện Nam Bắc triều. Sau khi bị đầu độc chết, quyền lực chuyển cho con rể Trịnh Kiểm. Đóng góp của ông là khôi phục danh nghĩa nhà Lê và tạo thế lực đối trọng với nhà Mạc. Tranh luận nằm ở động cơ: trung hưng chính thống hay xây dựng quyền lực dòng họ dưới ngọn cờ phò Lê."},
+{name:"Trịnh Kiểm",years:"1503–1570",role:"Chúa Trịnh đầu tiên",bio:"Là con rể Nguyễn Kim, Trịnh Kiểm nắm quân quyền sau khi nhạc phụ qua đời, đối phó nhà Mạc và kiềm chế con cháu họ Nguyễn. Ông củng cố căn cứ Thanh Hóa, tổ chức bộ máy chúa Trịnh, đặt lệ vua Lê chúa Trịnh và mở các chiến dịch ra Bắc, dù chưa diệt được nhà Mạc. Việc ông ép Nguyễn Hoàng vào trấn Thuận Hóa vừa giải quyết đối thủ, vừa vô tình mở đường cho Đàng Trong. Đánh giá về ông gồm tài tổ chức, mưu lược và sự chuyên quyền; ông góp phần giữ danh nghĩa Lê nhưng cũng khởi đầu thời kỳ quyền thần chi phối vua kéo dài nhiều thế kỷ."},
+{name:"Nguyễn Hoàng",years:"1525–1613",role:"Chúa Nguyễn đầu tiên ở Đàng Trong",bio:"Con trai Nguyễn Kim, Nguyễn Hoàng lo bị Trịnh Kiểm hãm hại nên xin vào trấn thủ Thuận Hóa năm 1558. Tại vùng đất biên viễn còn nhiều bất ổn, ông chiêu mộ dân, lập làng, tổ chức quân đội, khai thác thương cảng Hội An và mở rộng ảnh hưởng xuống phía nam. Ông đặt nền móng cho chính quyền Đàng Trong, vẫn giữ danh nghĩa phò Lê nhưng ngày càng tự chủ. Đánh giá tích cực nhấn mạnh tầm nhìn mở cõi và ổn định xã hội; mặt trái là quá trình mở rộng gắn với xung đột, đồng hóa và biến đổi đời sống của cư dân bản địa Chăm, Khmer."},
+{name:"Đào Duy Từ",years:"1572–1634",role:"Quân sư, nhà văn hóa Đàng Trong",bio:"Xuất thân con nhà hát, Đào Duy Từ bị chế độ khoa cử Đàng Ngoài khinh rẻ, nên vào Nam theo chúa Nguyễn Phúc Nguyên. Ông được trọng dụng làm quân sư, đề xuất xây lũy Thầy, tổ chức phòng thủ, cải cách quân chế và củng cố quyền lực Đàng Trong trước họ Trịnh. Ngoài quân sự, ông còn sáng tác thơ văn, ca trù, để lại dấu ấn văn hóa. Trường hợp của ông cho thấy Đàng Trong linh hoạt dùng người tài hơn lễ giáo cứng nhắc. Tuy nhiên, một số giai thoại về tài tiên tri, mưu kế cần tách khỏi đóng góp thực tế trong xây dựng phòng tuyến."},
+{name:"Nguyễn Nhạc",years:"1743–1793",role:"Hoàng đế Thái Đức nhà Tây Sơn",bio:"Là anh cả trong ba anh em Tây Sơn, Nguyễn Nhạc khởi nghĩa ở Bình Định năm 1771 trong bối cảnh chúa Nguyễn suy yếu, thuế khóa nặng và xã hội bất ổn. Ông xây dựng căn cứ, xưng Thái Đức hoàng đế, liên minh rồi xung đột với Nguyễn Huệ về quyền lực và chiến lược. Sau khi Tây Sơn thắng lớn, ông giữ miền Trung nhưng thế lực suy giảm vì chia rẽ nội bộ và sức ép của Nguyễn Ánh. Đánh giá về ông thường bị lu mờ bởi em trai; cần ghi nhận vai trò khởi xướng phong trào, đồng thời thấy hạn chế quản trị và tính địa phương trong chính quyền của ông."},
+{name:"Trần Quang Diệu",years:"1760–1802",role:"Danh tướng Tây Sơn",bio:"Trần Quang Diệu là tướng trụ cột của nhà Tây Sơn, cùng vợ Bùi Thị Xuân chỉ huy đội tượng binh và nhiều cánh quân quan trọng. Ông tham gia các chiến dịch chống chúa Nguyễn, giữ thành Quy Nhơn trong thế bị vây hãm kéo dài, cố cứu viện cho Phú Xuân khi thế Tây Sơn đã suy. Sau khi triều Tây Sơn sụp đổ, ông bị Nguyễn Ánh bắt và xử tử năm 1802. Ông được nhớ bởi lòng trung thành, tài cầm quân và khí tiết không hàng. Số quân, voi chiến trong các trận đánh thường được kể lớn; cần đối chiếu nguồn để tránh phóng đại quy mô."},
+{name:"Bùi Thị Xuân",years:"1771?–1802",role:"Nữ tướng Tây Sơn",bio:"Xuất thân ở Bình Định, Bùi Thị Xuân theo phong trào Tây Sơn từ sớm, nổi tiếng võ nghệ và khả năng chỉ huy tượng binh cùng chồng Trần Quang Diệu. Bà tham gia nhiều chiến dịch, giữ vai trò quan trọng trong quân đội Tây Sơn ở miền Trung, đặc biệt khi thế lực này chống Nguyễn Ánh. Sau thất bại cuối cùng, bà bị bắt và xử tử tàn khốc năm 1802. Hình tượng bà phá vỡ khuôn mẫu phụ nữ chỉ ở hậu phương, trở thành biểu tượng khí phách. Tuy nhiên, năm sinh và nhiều giai thoại võ công chưa thống nhất; cần phân biệt sử liệu với truyền thuyết dân gian tôn vinh."},
+{name:"Minh Mạng",years:"1791–1841",role:"Hoàng đế triều Nguyễn",bio:"Kế vị Gia Long năm 1820, Minh Mạng đối mặt yêu cầu xây dựng nhà nước tập quyền trên lãnh thổ thống nhất nhưng còn nhiều khác biệt vùng miền. Ông cải cách hành chính, lập tỉnh, hoàn thiện luật lệ, tổ chức thi cử, quản lý đê điều, thuế khóa và mở rộng ảnh hưởng sang Chân Lạp, Ai Lao. Triều đại của ông đạt đỉnh cao quyền lực Nguyễn, song chính sách cấm đạo, khép kín với phương Tây và gánh nặng lao dịch gây bất mãn. Đánh giá hiện nay vừa ghi nhận năng lực trị quốc, vừa phê phán tư duy bảo thủ khiến Việt Nam chậm thích ứng trước biến đổi thế giới."},
+{name:"Tự Đức",years:"1829–1883",role:"Hoàng đế triều Nguyễn",bio:"Lên ngôi năm 1847, Tự Đức thừa hưởng triều đình bảo thủ, tài chính khó khăn và sức ép ngày càng lớn từ Pháp. Ông giỏi văn chương, coi trọng Nho học, nhưng do dự trong cải cách, đàn áp các đề nghị canh tân và tiếp tục chính sách cấm đạo, làm quan hệ với Pháp xấu đi. Dưới thời ông, Việt Nam mất dần Nam Kỳ, rồi Bắc Kỳ và Trung Kỳ bị đặt dưới bảo hộ sau khi ông mất. Đánh giá về ông gây tranh luận: không thể quy mọi thất bại cho cá nhân, nhưng trách nhiệm của người đứng đầu trong việc bỏ lỡ cơ hội đổi mới là rõ ràng."},
+{name:"Nguyễn Tri Phương",years:"1800–1873",role:"Danh tướng, đại thần triều Nguyễn",bio:"Xuất thân quan lại, Nguyễn Tri Phương trải qua nhiều chức vụ quân sự, hành chính, từng chỉ huy chống Pháp ở Đà Nẵng, Gia Định và đối phó phiến loạn ở Bắc Kỳ. Năm 1873, khi Francis Garnier đánh Hà Nội, ông bị thương nặng, từ chối chữa trị của đối phương và qua đời. Sự nghiệp của ông thể hiện lòng trung thành, kỷ luật và kinh nghiệm trận mạc, nhưng cũng bộc lộ hạn chế của quân đội Nguyễn trước vũ khí, chiến thuật hiện đại. Đánh giá cần tránh chỉ ca ngợi khí tiết; thất bại còn do triều đình thiếu cải cách quân sự, thông tin và phối hợp chiến lược."},
+{name:"Hoàng Diệu",years:"1829–1882",role:"Tổng đốc Hà Ninh, danh thần triều Nguyễn",bio:"Là quan văn có tài, Hoàng Diệu giữ chức Tổng đốc Hà Ninh trong bối cảnh Pháp gia tăng can thiệp ở Bắc Kỳ. Ông cố củng cố thành Hà Nội, tổ chức phòng thủ, dâng sớ xin triều đình có quyết sách rõ ràng, nhưng lực lượng và vũ khí đều thua kém. Khi quân Pháp của Henri Rivière chiếm thành năm 1882, ông tự vẫn để giữ khí tiết. Hành động ấy trở thành biểu tượng trách nhiệm của quan lại trước mất nước. Tuy vậy, bi kịch không chỉ do cá nhân ông; nó phản ánh sự lúng túng, thiếu chuẩn bị và chia rẽ trong triều đình Huế thời bấy giờ."},
+{name:"Phan Đình Phùng",years:"1847–1895",role:"Lãnh tụ khởi nghĩa Hương Khê",bio:"Đỗ đình nguyên, từng làm quan triều Nguyễn, Phan Đình Phùng bị cách chức vì can gián việc phế lập vua, sau đó hưởng ứng phong trào Cần Vương. Ông xây dựng căn cứ Hương Khê ở Hà Tĩnh, tổ chức nghĩa quân, chế tạo súng trường theo mẫu Pháp và duy trì kháng chiến gần mười năm, khiến Pháp tốn nhiều công sức đàn áp. Ông mất vì bệnh năm 1895, phong trào dần tan rã. Đánh giá cao ở ý chí, tổ chức và khả năng thích ứng kỹ thuật; hạn chế là mục tiêu khôi phục quân chủ, thiếu liên kết toàn quốc và không tạo được nền tảng chính trị mới."}
+]
+.concat([
+  {
+    name: "Hàm Nghi",
+    years: "1871–1944",
+    role: "Vua nhà Nguyễn, ngọn cờ phong trào Cần Vương",
+    bio: "Lên ngôi năm 1884 khi triều Nguyễn đã mất quyền tự chủ trước Pháp, Hàm Nghi còn rất trẻ nhưng trở thành biểu tượng kháng chiến sau biến cố kinh thành Huế năm 1885. Ông theo Tôn Thất Thuyết ra Tân Sở, ban chiếu Cần Vương kêu gọi sĩ phu và nhân dân chống Pháp, rồi bị bắt năm 1888 và lưu đày sang Algeria đến cuối đời. Sử học đánh giá cao khí tiết, song cũng lưu ý vai trò thực tế của ông bị giới hạn bởi tuổi tác, triều thần và tương quan lực lượng quá chênh lệch."
+  },
+  {
+    name: "Tôn Thất Thuyết",
+    years: "1839–1913",
+    role: "Quan phụ chính triều Nguyễn, lãnh đạo phái chủ chiến",
+    bio: "Là đại thần phái chủ chiến dưới triều Tự Đức và các vua kế tiếp, Tôn Thất Thuyết chủ trương không nhượng bộ Pháp và chuẩn bị lực lượng ở Tân Sở. Năm 1885 ông phát động tấn công quân Pháp tại Huế, đưa vua Hàm Nghi rời kinh thành và phát chiếu Cần Vương, mở đầu phong trào kháng Pháp rộng khắp. Thất bại khiến ông phải sang Trung Quốc cầu viện rồi sống lưu vong. Ông được ghi nhận về lòng yêu nước, nhưng quyết định đánh trước cũng bị bàn luận vì chuẩn bị chưa đủ và gây tổn thất lớn."
+  },
+  {
+    name: "Nguyễn Thiện Thuật",
+    years: "1844–1926",
+    role: "Thủ lĩnh khởi nghĩa Bãi Sậy",
+    bio: "Xuất thân quan lại triều Nguyễn, Nguyễn Thiện Thuật hưởng ứng chiếu Cần Vương và xây dựng căn cứ Bãi Sậy ở vùng Hưng Yên, Hải Dương từ năm 1885. Dựa vào địa hình đầm lầy, lau sậy và sự ủng hộ của dân địa phương, nghĩa quân của ông nhiều năm quấy phá, chặn đánh quân Pháp, trở thành một trong những trung tâm kháng chiến bền bỉ ở Bắc Kỳ. Sau khi căn cứ bị phá, ông sang Trung Quốc hoạt động rồi mất tại đó. Ông tiêu biểu cho sĩ phu yêu nước, dù phong trào còn mang giới hạn tư tưởng phong kiến."
+  },
+  {
+    name: "Trần Phú",
+    years: "1904–1931",
+    role: "Tổng Bí thư đầu tiên của Đảng Cộng sản Đông Dương",
+    bio: "Từ phong trào yêu nước ở Nghệ Tĩnh, Trần Phú sang Quảng Châu, gia nhập Hội Việt Nam Cách mạng Thanh niên rồi được đào tạo tại Liên Xô. Năm 1930 ông soạn Luận cương chính trị, xác định cách mạng tư sản dân quyền tiến lên xã hội chủ nghĩa, và trở thành Tổng Bí thư đầu tiên của Đảng Cộng sản Đông Dương. Bị Pháp bắt năm 1931, ông mất trong tù khi mới hai mươi bảy tuổi. Luận cương được đánh giá có hệ thống lý luận, nhưng cũng từng bị phê bình vì nhấn mạnh đấu tranh giai cấp hơn vấn đề dân tộc."
+  },
+  {
+    name: "Lê Hồng Phong",
+    years: "1902–1942",
+    role: "Tổng Bí thư Đảng Cộng sản Đông Dương, nhà tổ chức cách mạng",
+    bio: "Quê Nghệ An, Lê Hồng Phong sớm hoạt động trong phong trào thanh niên cách mạng, học quân sự tại Quảng Châu và Liên Xô, từng tham gia Hồng quân. Sau thời kỳ Đảng bị khủng bố trắng, ông góp phần khôi phục tổ chức, chủ trì Đại hội lần thứ nhất năm 1935 tại Ma Cao và làm Tổng Bí thư. Bị Pháp bắt nhiều lần, ông mất tại Côn Đảo năm 1942. Ông được ghi nhận là nhà tổ chức kiên định, có tầm nhìn quốc tế; vai trò của ông nổi bật ở xây dựng Đảng hơn là lãnh đạo một phong trào quần chúng cụ thể."
+  },
+  {
+    name: "Nguyễn Văn Cừ",
+    years: "1912–1941",
+    role: "Tổng Bí thư Đảng Cộng sản Đông Dương",
+    bio: "Sinh ở Bắc Ninh, Nguyễn Văn Cừ tham gia cách mạng từ trẻ, nhiều lần bị tù đày nhưng vẫn giữ vai trò lãnh đạo khi Đảng chuyển sang đấu tranh dân chủ những năm 1936–1939. Ông làm Tổng Bí thư năm 1938, viết tác phẩm Tự chỉ trích nhằm chống khuynh hướng biệt phái, củng cố đoàn kết trong Đảng và Mặt trận Dân chủ. Bị bắt năm 1940, ông bị xử bắn tại Hóc Môn năm 1941 cùng nhiều lãnh đạo khởi nghĩa Nam Kỳ. Ông được đánh giá cao về tư duy đổi mới, dù thời gian lãnh đạo rất ngắn và đầy biến động."
+  },
+  {
+    name: "Trường Chinh",
+    years: "1907–1988",
+    role: "Tổng Bí thư Đảng, nhà lý luận và lãnh đạo nhà nước",
+    bio: "Tên thật Đặng Xuân Khu, Trường Chinh là lãnh đạo chủ chốt của Đảng từ thời tiền khởi nghĩa, Tổng Bí thư trong kháng chiến chống Pháp và giai đoạn đầu xây dựng miền Bắc. Ông gắn với đường lối kháng chiến toàn dân, toàn diện, trường kỳ, nhưng cũng chịu trách nhiệm chính trị về sai lầm cải cách ruộng đất những năm 1953–1956 và phải rời chức Tổng Bí thư. Cuối đời, với vai trò lãnh đạo cao nhất, ông ủng hộ Đổi Mới năm 1986. Đánh giá về ông vì thế vừa ghi công lý luận, tổ chức, vừa không né tránh những hệ quả nặng nề của cải cách ruộng đất."
+  },
+  {
+    name: "Phạm Hùng",
+    years: "1912–1988",
+    role: "Lãnh đạo cách mạng miền Nam, Chủ tịch Hội đồng Bộ trưởng",
+    bio: "Quê Vĩnh Long, Phạm Hùng tham gia cách mạng từ những năm 1930, bị tù Côn Đảo, sau Cách mạng Tháng Tám giữ nhiều trọng trách ở Nam Bộ. Trong kháng chiến chống Mỹ, ông là Bí thư Trung ương Cục miền Nam, chỉ đạo đấu tranh chính trị và vũ trang tại chiến trường trọng yếu. Sau năm 1975 ông làm Phó Thủ tướng, rồi Chủ tịch Hội đồng Bộ trưởng từ năm 1987 đến khi mất. Ông được ghi nhận là nhà lãnh đạo thực tiễn, am hiểu miền Nam; giai đoạn điều hành kinh tế cuối đời của ông diễn ra giữa khủng hoảng và bước đầu Đổi Mới nên còn nhiều khó khăn chưa giải quyết."
+  },
+  {
+    name: "Nguyễn Chí Thanh",
+    years: "1914–1967",
+    role: "Đại tướng, Bí thư Trung ương Cục miền Nam",
+    bio: "Xuất thân nông dân Thừa Thiên, Nguyễn Chí Thanh tham gia cách mạng, từng lãnh đạo công tác chính trị trong quân đội và được phong Đại tướng năm 1959. Từ năm 1964 ông vào miền Nam làm Bí thư Trung ương Cục kiêm Chính ủy Quân giải phóng, thúc đẩy phương châm bám thắt lưng địch mà đánh, phát triển chiến tranh nhân dân và phong trào thi đua giết giặc lập công. Ông mất năm 1967 vì bệnh tim tại Hà Nội. Ông được ca ngợi về khí thế tiến công, song một số chủ trương quân sự của thời kỳ này cũng được sử học quân sự phân tích về tổn thất và tính thực tế."
+  },
+  {
+    name: "Hoàng Văn Thái",
+    years: "1915–1986",
+    role: "Đại tướng, Tổng Tham mưu trưởng đầu tiên",
+    bio: "Hoàng Văn Thái tham gia Đội Việt Nam Tuyên truyền Giải phóng quân, trưởng thành qua kháng chiến chống Pháp và trở thành Tổng Tham mưu trưởng đầu tiên của Quân đội nhân dân Việt Nam. Ông góp phần xây dựng cơ quan tham mưu, tổ chức lực lượng và chỉ huy nhiều chiến dịch; trong kháng chiến chống Mỹ ông từng vào miền Nam, giữ trọng trách ở Bộ Chỉ huy Miền. Sau năm 1975 ông tham gia lãnh đạo quân đội và nhà nước. Ông được đánh giá là tướng tham mưu có hệ thống, điềm tĩnh, ít phô trương, để lại dấu ấn lớn trong xây dựng quân đội chính quy."
+  },
+  {
+    name: "Văn Tiến Dũng",
+    years: "1917–2002",
+    role: "Đại tướng, Tổng Tham mưu trưởng, Tư lệnh Chiến dịch Hồ Chí Minh",
+    bio: "Từ phong trào công nhân và tự vệ Hà Nội, Văn Tiến Dũng trở thành chỉ huy chủ lực trong kháng chiến chống Pháp, nổi bật ở các chiến dịch Hòa Bình, Tây Bắc và Điện Biên Phủ. Ông làm Tổng Tham mưu trưởng nhiều năm, chỉ đạo xây dựng lực lượng, hậu cần chiến lược và kế hoạch giải phóng miền Nam; năm 1975 ông trực tiếp tư lệnh Chiến dịch Hồ Chí Minh. Sau đó ông làm Bộ trưởng Quốc phòng. Ông được ghi nhận về năng lực tham mưu, tổ chức chiến dịch lớn, đồng thời là nhân chứng quan trọng qua hồi ký về những quyết định quân sự then chốt."
+  },
+  {
+    name: "Lê Trọng Tấn",
+    years: "1914–1986",
+    role: "Đại tướng, nhà chỉ huy chiến dịch",
+    bio: "Lê Trọng Tấn tham gia cách mạng ở Hà Đông, chỉ huy nhiều đơn vị chủ lực trong kháng chiến chống Pháp và được biết đến với lối đánh quyết đoán, bám sát chiến trường. Trong kháng chiến chống Mỹ ông chỉ huy các mặt trận lớn, góp phần vào chiến dịch Đường 9 – Nam Lào, Quảng Trị năm 1972 và cánh quân phía đông trong Chiến dịch Hồ Chí Minh. Sau năm 1975 ông giữ chức Thứ trưởng Quốc phòng, Tổng Tham mưu trưởng. Ông được đồng đội đánh giá là tướng trận mạc sắc sảo, nghiêm khắc, có khả năng nắm tình hình nhanh và xử lý tình huống linh hoạt."
+  },
+  {
+    name: "Đồng Sĩ Nguyên",
+    years: "1923–2019",
+    role: "Trung tướng, Tư lệnh Đoàn 559 – Bộ đội Trường Sơn",
+    bio: "Quê Quảng Bình, Đồng Sĩ Nguyên trưởng thành trong quân đội qua hai cuộc kháng chiến, nổi bật nhất với vai trò Tư lệnh Đoàn 559 từ năm 1967, tổ chức tuyến vận tải chiến lược Trường Sơn chi viện miền Nam. Dưới sự chỉ huy của ông, hệ thống đường bộ, đường ống xăng dầu, kho tàng và lực lượng bảo vệ được mở rộng bất chấp bom đạn Mỹ. Sau năm 1975 ông làm Phó Thủ tướng, phụ trách nhiều công trình giao thông, thủy điện. Ông được ghi nhận là nhà tổ chức hậu cần lớn, gắn tên tuổi với con đường mòn Hồ Chí Minh huyền thoại."
+  },
+  {
+    name: "Trần Văn Trà",
+    years: "1919–1996",
+    role: "Thượng tướng, Tư lệnh Quân giải phóng miền Nam",
+    bio: "Trần Văn Trà tham gia cách mạng ở Quảng Ngãi, chỉ huy lực lượng vũ trang Nam Bộ trong kháng chiến chống Pháp, sau hiệp định Genève tập kết ra Bắc rồi trở lại miền Nam. Ông giữ chức Tư lệnh Quân giải phóng miền Nam, Phó Bí thư Trung ương Cục, tham gia chỉ đạo nhiều chiến dịch và là một trong các chỉ huy tại mặt trận Sài Gòn năm 1975. Sau chiến tranh, hồi ký của ông về Tết Mậu Thân gây tranh luận và khiến ông gặp khó khăn trong một thời gian. Ông được ghi nhận là tướng lĩnh am hiểu chiến trường miền Nam, thẳng thắn trong nhìn nhận lịch sử."
+  },
+  {
+    name: "Lê Đức Anh",
+    years: "1920–2019",
+    role: "Đại tướng, Bộ trưởng Quốc phòng, Chủ tịch nước",
+    bio: "Lê Đức Anh tham gia cách mạng ở Thừa Thiên, chỉ huy lực lượng vũ trang miền Trung và miền Nam, từng là Phó Tư lệnh Quân giải phóng, tham gia Chiến dịch Hồ Chí Minh. Sau năm 1975 ông chỉ huy quân tình nguyện Việt Nam tại Campuchia, làm Bộ trưởng Quốc phòng, rồi Chủ tịch nước giai đoạn 1992–1997. Ông gắn với chủ trương củng cố quốc phòng, bình thường hóa quan hệ đối ngoại và giữ ổn định trong thời kỳ đầu Đổi Mới. Đánh giá về ông nhấn mạnh sự quyết đoán quân sự; chính sách Campuchia và một số quyết định thời bao cấp vẫn là chủ đề được sử học phân tích nhiều mặt."
+  },
+  {
+    name: "Nguyễn Hữu An",
+    years: "1926–1995",
+    role: "Trung tướng, Tư lệnh Binh đoàn 2",
+    bio: "Quê Ninh Bình, Nguyễn Hữu An vào quân đội từ thời kháng chiến chống Pháp, trưởng thành qua các đơn vị chủ lực và nổi tiếng với khả năng chỉ huy sư đoàn, quân đoàn trong kháng chiến chống Mỹ. Năm 1975 ông là Tư lệnh Binh đoàn 2, cánh quân phía đông tiến vào Sài Gòn, góp phần kết thúc chiến tranh. Sau đó ông giữ nhiều chức vụ trong quân đội và lãnh đạo địa phương. Ông được đồng đội nhớ đến là chỉ huy điềm tĩnh, sâu sát, giỏi tổ chức hiệp đồng binh chủng, thuộc lớp tướng trận mạc tiêu biểu của Quân đội nhân dân Việt Nam."
+  },
+  {
+    name: "Hoàng Minh Thảo",
+    years: "1921–2008",
+    role: "Thượng tướng, nhà lý luận quân sự",
+    bio: "Hoàng Minh Thảo tham gia cách mạng từ trẻ, chỉ huy lực lượng vũ trang ở Liên khu 5 trong kháng chiến chống Pháp, sau đó vào miền Nam giữ trọng trách tại Tây Nguyên và mặt trận B3. Ông tham gia chỉ đạo các chiến dịch lớn, đặc biệt ở Tây Nguyên năm 1975, rồi trở thành nhà nghiên cứu, giảng dạy lý luận quân sự, Viện trưởng Viện Chiến lược Quân sự. Ông được đánh giá cao về tư duy chiến dịch, khả năng tổng kết thực tiễn thành học thuyết; nhiều công trình của ông góp phần hệ thống hóa nghệ thuật quân sự Việt Nam hiện đại."
+  },
+  {
+    name: "Đặng Văn Việt",
+    years: "1920–2021",
+    role: "Trung tá, chỉ huy nổi tiếng trên Đường số 4",
+    bio: "Đặng Văn Việt là sĩ quan trẻ của Trung đoàn 174 trong kháng chiến chống Pháp, nổi danh Hùm xám Đường số 4 nhờ nhiều trận phục kích đoàn xe quân sự Pháp ở vùng biên giới Lạng Sơn, Cao Bằng. Ông góp phần làm suy yếu tuyến tiếp tế của Pháp trước chiến dịch Biên giới năm 1950. Dù lập nhiều chiến công, ông chỉ mang quân hàm trung tá và về sau làm công tác dân sự, điều từng gây nhiều bàn luận về ghi nhận công trạng. Ông được nhớ đến như biểu tượng của lối đánh du kích táo bạo, thông minh và gần gũi với bộ đội."
+  },
+  {
+    name: "Nguyễn Quốc Thước",
+    years: "1926–2023",
+    role: "Trung tướng, Tư lệnh Binh đoàn Hương Giang",
+    bio: "Quê Nghệ An, Nguyễn Quốc Thước tham gia quân đội từ kháng chiến chống Pháp, trưởng thành qua nhiều cương vị chỉ huy sư đoàn và quân khu. Trong kháng chiến chống Mỹ ông nổi bật ở mặt trận Trị – Thiên, chỉ huy Sư đoàn 308, rồi làm Tư lệnh Quân đoàn 2 – Binh đoàn Hương Giang, tham gia giải phóng Huế, Đà Nẵng năm 1975. Sau chiến tranh ông giữ chức Tư lệnh Quân khu 4 và tham gia Quốc hội. Ông được đánh giá là chỉ huy quyết đoán, giàu kinh nghiệm trận mạc, có tiếng nói thẳng thắn về quốc phòng và chính sách đối với cựu chiến binh."
+  },
+  {
+    name: "Nguyễn Bình",
+    years: "1908–1951",
+    role: "Trung tướng, Tư lệnh Quân khu 7",
+    bio: "Nguyễn Bình xuất thân từ phong trào quốc gia, từng hoạt động trong Việt Nam Quốc dân Đảng, bị tù Côn Đảo rồi tham gia Việt Minh. Sau Cách mạng Tháng Tám ông được cử vào Nam Bộ, tổ chức lực lượng vũ trang kháng Pháp, làm Tư lệnh Quân khu 7 và được phong Trung tướng năm 1948, thuộc lớp tướng đầu tiên. Ông nổi tiếng quyết liệt, có tài thu phục các nhóm vũ trang, nhưng cũng gây tranh cãi vì cách xử lý cứng rắn với một số giáo phái, lực lượng đối lập. Năm 1951 ông hy sinh khi đi công tác qua Campuchia."
+  },
+  {
+    name: "Nguyễn Thị Định",
+    years: "1920–1992",
+    role: "Thiếu tướng, lãnh đạo phong trào Đồng Khởi Bến Tre",
+    bio: "Sinh ở Bến Tre, Nguyễn Thị Định tham gia cách mạng từ trẻ, từng bị tù đày, chồng hy sinh trong kháng chiến chống Pháp. Năm 1960 bà là một trong những lãnh đạo phong trào Đồng Khởi ở Bến Tre, tổ chức đội quân tóc dài đấu tranh chính trị kết hợp vũ trang, góp phần mở ra giai đoạn phát triển của cách mạng miền Nam. Bà giữ chức Phó Tư lệnh Quân giải phóng miền Nam và được phong Thiếu tướng năm 1974. Sau năm 1975 bà hoạt động trong Hội Liên hiệp Phụ nữ và lãnh đạo nhà nước, tiêu biểu cho vai trò phụ nữ trong chiến tranh."
+  },
+  {
+    name: "Võ Chí Công",
+    years: "1912–2011",
+    role: "Chủ tịch Hội đồng Nhà nước",
+    bio: "Quê Quảng Nam, Võ Chí Công tham gia cách mạng từ những năm 1930, bị tù nhiều lần, lãnh đạo phong trào ở Liên khu 5 và miền Trung trong hai cuộc kháng chiến. Sau năm 1975 ông giữ nhiều chức vụ trong Đảng, Nhà nước, làm Phó Thủ tướng, rồi Chủ tịch Hội đồng Nhà nước giai đoạn 1987–1992, thời kỳ đất nước bắt đầu Đổi Mới và hội nhập. Ông được ghi nhận là nhà lãnh đạo điềm đạm, gần gũi cơ sở, có đóng góp trong nông nghiệp và xây dựng chính quyền. Vai trò của ông thiên về ổn định, đoàn kết hơn là dấu ấn cải cách cá nhân nổi bật."
+  },
+  {
+    name: "Đỗ Mười",
+    years: "1917–2018",
+    role: "Tổng Bí thư Đảng, Chủ tịch Hội đồng Bộ trưởng",
+    bio: "Đỗ Mười tham gia cách mạng ở Hà Đông, trưởng thành qua công tác Đảng, chính quyền và kinh tế, từng phụ trách cải tạo công thương nghiệp, xây dựng cơ bản và điều hành Chính phủ. Ông làm Chủ tịch Hội đồng Bộ trưởng từ năm 1988, rồi Tổng Bí thư giai đoạn 1991–1997, khi Việt Nam đẩy mạnh Đổi Mới, bình thường hóa quan hệ với Mỹ và gia nhập ASEAN. Ông được đánh giá là nhà quản lý thực tiễn, quyết liệt chống tham nhũng, lãng phí; đồng thời một số chính sách cải tạo trước đây và tốc độ cải cách thể chế thời ông vẫn còn ý kiến khác nhau."
+  },
+  {
+    name: "Nguyễn Văn Thiệu",
+    years: "1923–2001",
+    role: "Tổng thống Việt Nam Cộng hòa",
+    bio: "Nguyễn Văn Thiệu là sĩ quan Việt Nam Cộng hòa, tham gia chính biến năm 1963, rồi làm Tổng thống từ năm 1967 đến tháng 4 năm 1975. Chính quyền Sài Gòn dưới thời ông dựa mạnh vào viện trợ và quân Mỹ, tiến hành Việt Nam hóa chiến tranh sau năm 1969, nhưng đối mặt tham nhũng, bất ổn chính trị và áp lực quân sự lớn. Sau Hiệp định Paris, khi viện trợ giảm và Quân giải phóng tiến công năm 1975, ông từ chức, ra nước ngoài. Đánh giá về ông phân cực: người ủng hộ coi ông chống cộng kiên định, giới phê bình nhấn mạnh độc đoán và thất bại chiến lược."
+  }
+]);
+NEW.forEach(function(f){ if(!FIGURES.some(function(x){return x.name===f.name})) FIGURES.push(f); });
+var BD={
+  "Bạch Đằng 938": {
+    context: "Sau hơn một nghìn năm Bắc thuộc, Ngô Quyền xây dựng lực lượng ở Ái Châu rồi tiến ra bắc diệt Kiều Công Tiễn, kẻ cầu cứu nhà Nam Hán. Vua Nam Hán sai con là Hoằng Tháo đem thủy quân sang xâm lược, mưu khôi phục quyền đô hộ. Ngô Quyền chọn cửa sông Bạch Đằng làm nơi quyết chiến để chặn đường tiến vào nội địa.",
+    armies: "Quân Ngô Quyền gồm bộ binh và thủy binh địa phương, quen địa hình sông nước, số lượng không có ghi chép đáng tin cậy. Quân Nam Hán chủ yếu là thủy quân với nhiều chiến thuyền lớn, do Hoằng Tháo chỉ huy. Ước tính quân số hai bên trong sách phổ thông khác nhau nhiều, nên chỉ nên xem là con số tham khảo.",
+    course: "Ngô Quyền cho đóng cọc gỗ đầu bịt sắt dưới lòng sông, bố trí thuyền nhẹ ra khiêu chiến rồi giả vờ rút lui khi nước triều lên. Thuyền Nam Hán đuổi theo vào bãi cọc, đến khi triều rút thì mắc cạn, không quay trở được. Quân mai phục hai bờ đồng loạt tấn công, Hoằng Tháo tử trận, tàn quân tháo chạy về nước.",
+    meaning: "Chiến thắng Bạch Đằng năm 938 chấm dứt thời kỳ Bắc thuộc kéo dài, mở ra kỷ nguyên độc lập lâu dài cho dân tộc. Ngô Quyền lên ngôi, đóng đô ở Cổ Loa, đặt nền móng cho nhà nước phong kiến độc lập. Trận đánh cũng trở thành mẫu mực về nghệ thuật dùng địa hình, thủy triều và thế trận mai phục."
+  },
+  "Như Nguyệt 1077": {
+    context: "Nhà Lý đang củng cố đất nước thì nhà Tống nuôi ý đồ xâm lược để gây thanh thế và chiếm tài nguyên phương nam. Trước nguy cơ đó, Lý Thường Kiệt chủ trương đánh trước để phá thế chuẩn bị của địch ở châu Khâm, châu Liêm và Ung Châu. Năm 1076, quân Tống do Quách Quỳ chỉ huy tiến xuống, áp sát phòng tuyến sông Như Nguyệt.",
+    armies: "Quân Tống gồm bộ binh và kỵ binh đông đảo, có thêm quân các dân tộc vùng biên, nhưng quân số cụ thể được ghi khác nhau giữa sử liệu hai nước. Quân Đại Việt dựa vào thủy quân, bộ binh địa phương và phòng tuyến cọc, lũy dọc sông Cầu. Lý Thường Kiệt trực tiếp chỉ huy, còn vua Lý Nhân Tông ở hậu phương động viên.",
+    course: "Quân Tống nhiều lần tìm cách vượt sông nhưng bị chặn đánh, tổn thất và thiếu lương thực, dịch bệnh lan trong trại. Bài thơ thần vang trên sông Như Nguyệt được truyền tụng nhằm khích lệ quân dân và làm địch hoang mang. Đầu năm 1077, Lý Thường Kiệt mở cuộc tập kích lớn, quân Tống thiệt hại nặng, Quách Quỳ phải rút lui, chấp nhận nghị hòa.",
+    meaning: "Chiến thắng Như Nguyệt bảo vệ vững chắc nền độc lập của Đại Việt trước một đế chế lớn phương bắc. Nó khẳng định tư tưởng chủ động tiến công, kết hợp phòng tuyến tự nhiên với đòn phản công đúng lúc. Hòa ước sau đó giúp biên giới ổn định lâu dài, đồng thời nâng cao uy tín nhà Lý và danh tướng Lý Thường Kiệt."
+  },
+  "Đông Bộ Đầu 1258": {
+    context: "Đế quốc Mông Cổ sau khi chinh phục nhiều nước đã tiến xuống Đại Việt năm 1257, đòi triều Trần thần phục và cho mượn đường đánh Nam Tống. Vua Trần Thái Tông cùng triều đình quyết kháng cự, thực hiện vườn không nhà trống, rút khỏi Thăng Long. Quân Mông Cổ chiếm kinh thành nhưng thiếu lương thực, rơi vào thế bị động giữa vùng sông nước.",
+    armies: "Quân Mông Cổ do Ngột Lương Hợp Thai chỉ huy, nổi tiếng cơ động với kỵ binh thiện chiến, nhưng ít quen khí hậu nóng ẩm và địa hình nhiều sông. Quân Trần gồm cấm quân, quân các lộ và dân binh, mạnh về thủy quân. Quân số hai bên chỉ là ước tính khác nhau theo nguồn, không có con số thống nhất đáng tin cậy.",
+    course: "Sau thời gian tránh địch, quân Trần phản công mạnh vào Đông Bộ Đầu, bến sông gần Thăng Long, vào cuối tháng một năm 1258. Thủy quân và bộ binh phối hợp đánh thốc, khiến quân Mông Cổ bất ngờ, rối loạn và phải rút khỏi kinh thành. Trên đường rút về Vân Nam, chúng còn bị các đội quân địa phương chặn đánh, chịu thêm nhiều tổn thất.",
+    meaning: "Đông Bộ Đầu là chiến thắng quyết định của cuộc kháng chiến chống Mông Cổ lần thứ nhất, buộc địch rút khỏi Đại Việt. Nó chứng minh sách lược tránh mạnh đánh yếu, vườn không nhà trống và phản công khi địch mệt mỏi, thiếu lương. Kinh nghiệm này đặt nền tảng cho hai lần kháng chiến chống Nguyên Mông thắng lợi sau đó."
+  },
+  "Bạch Đằng 1288": {
+    context: "Sau hai lần thất bại, nhà Nguyên mở cuộc xâm lược lần thứ ba với quyết tâm lớn, kết hợp bộ binh của Thoát Hoan từ phía bắc và thủy quân chở lương của Trương Văn Hổ từ biển vào. Triều Trần do Trần Nhân Tông lãnh đạo, Trần Hưng Đạo tổng chỉ huy, chủ trương tránh địch, cắt đường lương và chờ thời cơ phản công quyết định.",
+    armies: "Quân Nguyên gồm bộ binh, kỵ binh và thủy quân đông đảo, nhưng các ước tính quân số, thuyền chiến và thương vong chênh lệch lớn giữa nguồn Việt, nguồn Nguyên và nghiên cứu hiện đại. Quân Trần có thủy quân mạnh, bộ binh các lộ và dân binh ven biển. Điểm mạnh của Đại Việt là hiểu rõ thủy triều, bãi cọc và địa hình cửa sông.",
+    course: "Quân Trần phá đoàn thuyền lương ở Vân Đồn, khiến Thoát Hoan thiếu lương, buộc phải rút lui theo đường sông Bạch Đằng. Trần Hưng Đạo bố trí bãi cọc ngầm, thuyền nhẹ nhử địch vào trận địa khi triều lên. Khi nước rút, thuyền Nguyên mắc cạn, quân mai phục tấn công dữ dội, Ô Mã Nhi bị bắt, thủy quân Nguyên gần như bị tiêu diệt.",
+    meaning: "Bạch Đằng 1288 kết thúc thắng lợi cuộc kháng chiến chống Nguyên Mông, bảo vệ độc lập và toàn vẹn lãnh thổ Đại Việt. Đây là đỉnh cao nghệ thuật quân sự Trần Hưng Đạo, kết hợp chiến tranh nhân dân, cắt lương và quyết chiến trên sông nước. Nhà Nguyên từ bỏ ý đồ xâm lược, quan hệ bang giao được khôi phục trên thế thắng của Đại Việt."
+  },
+  "Tốt Động – Chúc Động 1426": {
+    context: "Khởi nghĩa Lam Sơn do Lê Lợi lãnh đạo đã lớn mạnh, tiến ra bắc giải phóng nhiều vùng, vây hãm thành Đông Quan của quân Minh. Nhà Minh sai Vương Thông đem viện binh sang cứu nguy, mưu đánh bại nghĩa quân để giữ Giao Chỉ. Lê Lợi và Nguyễn Trãi quyết định mai phục ở vùng Tốt Động, Chúc Động, nay thuộc huyện Chương Mỹ, Hà Nội.",
+    armies: "Quân Minh gồm viện binh mới sang cùng quân trong thành Đông Quan, trang bị tốt, có kỵ binh và súng hỏa mai, quân số được ghi khác nhau theo nguồn. Nghĩa quân Lam Sơn chủ yếu là bộ binh, có thêm voi chiến và quân địa phương vừa thu phục. Dù ít hơn về trang bị, nghĩa quân thông thạo địa hình, tinh thần đang lên cao sau nhiều thắng lợi.",
+    course: "Nghĩa quân bố trí mai phục hai cánh ở Tốt Động và Chúc Động, dùng một bộ phận nhử địch tiến sâu vào vùng lầy lội, nhiều ao hồ. Khi quân Minh lọt vào trận địa, các cánh mai phục đồng loạt xông ra, voi chiến và bộ binh đánh giáp lá cà. Vương Thông bị thương, quân Minh thiệt hại nặng, phải rút về cố thủ trong thành Đông Quan.",
+    meaning: "Chiến thắng Tốt Động, Chúc Động làm thay đổi cục diện chiến tranh, từ thế bị động sang chủ động bao vây địch của nghĩa quân Lam Sơn. Viện binh Minh bị đánh bại khiến thành Đông Quan bị cô lập, tinh thần quân Minh suy sụp. Đây là bước đệm quan trọng dẫn tới thắng lợi Chi Lăng, Xương Giang và hội thề Đông Quan năm sau."
+  },
+  "Chi Lăng – Xương Giang 1427": {
+    context: "Sau thất bại ở Tốt Động, nhà Minh dồn sức mở cuộc cứu viện lớn, sai Liễu Thăng đem quân từ Quảng Tây tiến qua Lạng Sơn, còn Mộc Thạnh từ Vân Nam sang phối hợp. Mục tiêu là giải vây Đông Quan và dập tắt khởi nghĩa Lam Sơn. Lê Lợi, Nguyễn Trãi chủ trương đánh viện binh trước, chọn ải Chi Lăng làm nơi mai phục quyết định.",
+    armies: "Đạo quân Liễu Thăng gồm bộ binh và kỵ binh tinh nhuệ, quân số ước tính khác nhau lớn giữa sử liệu hai phía, thường được nêu ở mức hàng vạn. Nghĩa quân Lam Sơn bố trí nhiều cánh mai phục quanh Chi Lăng, kết hợp quân chủ lực với dân binh địa phương. Đạo Mộc Thạnh bị chặn đánh, không kịp phối hợp, khiến Liễu Thăng tiến quân trong thế đơn độc, chủ quan.",
+    course: "Ngày mười tháng mười năm 1427, quân Lam Sơn giả thua nhử Liễu Thăng vào ải Chi Lăng, rồi phục binh hai bên sườn núi đồng loạt tấn công, Liễu Thăng tử trận. Tàn quân Minh rút về Xương Giang, bị vây hãm và tiêu diệt, các tướng chỉ huy bị bắt hoặc chết. Nghe tin, Mộc Thạnh vội rút quân, Vương Thông trong Đông Quan mất hết hy vọng cứu viện.",
+    meaning: "Chi Lăng, Xương Giang là trận quyết định đánh tan đạo viện binh mạnh nhất của nhà Minh, buộc Vương Thông xin hòa và rút quân về nước. Thắng lợi mở đường cho hội thề Đông Quan, chấm dứt hai mươi năm đô hộ của nhà Minh. Lê Lợi lên ngôi lập nhà Lê sơ, đất nước bước vào thời kỳ độc lập, phát triển rực rỡ."
+  },
+  "Rạch Gầm – Xoài Mút 1785": {
+    context: "Cuối thế kỷ mười tám, Đàng Trong rối loạn, chúa Nguyễn Ánh cầu viện Xiêm La để chống Tây Sơn. Năm 1784, quân Xiêm do Chiêu Tăng, Chiêu Sương chỉ huy tiến vào Gia Định, chiếm nhiều nơi, gây nhiều tội ác khiến dân chúng căm phẫn. Nguyễn Huệ được cử vào nam, quyết định đánh một trận lớn trên sông Tiền để tiêu diệt toàn bộ đạo quân xâm lược.",
+    armies: "Quân Xiêm gồm thủy quân và bộ binh đông đảo, nhiều thuyền chiến, nhưng quân số cụ thể được ghi khác nhau, thường ước tính vài vạn người. Quân Tây Sơn do Nguyễn Huệ chỉ huy, mạnh về thủy quân, pháo binh và khả năng cơ động trên sông nước miền Tây. Địa hình Rạch Gầm, Xoài Mút nhiều cù lao, kênh rạch thuận lợi cho thế trận mai phục của Tây Sơn.",
+    course: "Nguyễn Huệ bố trí trận địa mai phục dọc sông Tiền, dùng thuyền nhẹ nhử thủy quân Xiêm tiến vào đoạn sông đã chuẩn bị sẵn. Khi địch lọt sâu, pháo binh và thủy quân hai bờ đồng loạt nổ súng, thuyền chiến Tây Sơn từ các rạch nhỏ xông ra đánh tạt sườn. Chỉ trong một ngày, thủy quân Xiêm bị đánh tan, tàn quân tháo chạy, Nguyễn Ánh phải chạy ra đảo.",
+    meaning: "Rạch Gầm, Xoài Mút là một trong những trận thủy chiến lớn nhất lịch sử dân tộc, đánh tan quân xâm lược Xiêm, bảo vệ vùng đất phương nam. Chiến thắng khẳng định tài năng quân sự kiệt xuất của Nguyễn Huệ và sức mạnh của phong trào Tây Sơn. Nó cũng khiến các thế lực ngoại bang phải dè chừng trước ý chí độc lập của người Việt."
+  },
+  "Ngọc Hồi – Đống Đa 1789": {
+    context: "Năm 1788, vua Lê Chiêu Thống cầu cứu nhà Thanh, Tôn Sĩ Nghị đem quân sang chiếm Thăng Long, mưu lập lại chế độ phong kiến cũ và đặt ách đô hộ. Nguyễn Huệ lên ngôi Hoàng đế Quang Trung, thân chinh ra bắc với tốc độ hành quân thần tốc. Ông quyết định mở tổng tấn công đúng dịp Tết Kỷ Dậu để đánh bất ngờ vào đại quân Thanh.",
+    armies: "Quân Thanh gồm bộ binh, kỵ binh từ nhiều tỉnh, quân số được ước tính khác nhau rất lớn giữa nguồn Việt và nguồn Thanh, thường nêu hàng chục vạn. Quân Tây Sơn gồm bộ binh, tượng binh, kỵ binh và pháo binh nhẹ, hành quân nhanh, tinh thần quyết chiến cao. Quang Trung chia nhiều mũi tiến công đồng loạt vào các đồn trại quanh Thăng Long trong đêm mồng bốn Tết.",
+    course: "Rạng sáng mồng năm Tết, quân Tây Sơn đánh chiếm đồn Ngọc Hồi bằng chiến thuật dùng ván gỗ che chắn tiến công, phá vỡ phòng tuyến phía nam. Cùng lúc, các mũi khác đánh vào Đống Đa, tiêu diệt đạo quân của Sầm Nghi Đống. Quân Thanh hoảng loạn tháo chạy qua cầu phao sông Hồng, Tôn Sĩ Nghị bỏ chạy về nước, Thăng Long được giải phóng hoàn toàn.",
+    meaning: "Ngọc Hồi, Đống Đa là chiến thắng hiển hách bảo vệ độc lập dân tộc trước đế chế Thanh hùng mạnh. Nó thể hiện nghệ thuật hành quân thần tốc, đánh bất ngờ, tập trung lực lượng vào mục tiêu quyết định của Quang Trung. Chiến thắng củng cố triều Tây Sơn, đồng thời để lại bài học sâu sắc về ý chí chống ngoại xâm của nhân dân."
+  },
+  "Điện Biên Phủ 1954": {
+    context: "Sau nhiều năm kháng chiến chống Pháp, thực dân Pháp xây dựng tập đoàn cứ điểm Điện Biên Phủ ở Tây Bắc, mưu thu hút và tiêu diệt chủ lực Việt Minh, giữ quyền kiểm soát Đông Dương. Bộ Chính trị quyết định mở chiến dịch lớn, giao Đại tướng Võ Nguyên Giáp chỉ huy. Phương châm đánh nhanh thắng nhanh được chuyển thành đánh chắc tiến chắc.",
+    armies: "Quân Pháp gồm nhiều tiểu đoàn bộ binh, pháo binh, không quân tiếp tế, do tướng De Castries chỉ huy, quân số ước tính khoảng mười sáu nghìn người, các nguồn có chênh lệch. Quân Việt Minh huy động nhiều đại đoàn chủ lực, pháo binh, công binh và hàng vạn dân công vận chuyển lương thực, đạn dược qua núi rừng. Đây là lần đầu pháo binh Việt Nam tham chiến quy mô lớn.",
+    course: "Chiến dịch diễn ra ba đợt từ tháng ba đến tháng năm năm 1954, lần lượt tiêu diệt các cứ điểm Him Lam, Độc Lập, Bản Kéo, rồi siết chặt vòng vây, đào hào tiến dần vào trung tâm. Đồi A1 trở thành điểm quyết chiến cuối cùng. Ngày bảy tháng năm, quân ta tổng tấn công, bắt sống De Castries cùng toàn bộ bộ tham mưu, cờ quyết thắng tung bay trên nóc hầm.",
+    meaning: "Chiến thắng Điện Biên Phủ buộc Pháp ký Hiệp định Genève, chấm dứt chiến tranh xâm lược và sự thống trị thực dân ở Đông Dương. Nó cổ vũ mạnh mẽ phong trào giải phóng dân tộc trên thế giới, chứng minh một dân tộc nhỏ có thể đánh bại đế quốc hùng mạnh. Miền Bắc được giải phóng, tạo căn cứ vững chắc cho sự nghiệp thống nhất đất nước sau này."
+  },
+  "Tết Mậu Thân – Huế 1968": {
+    context: "Đầu năm 1968, khi Mỹ tuyên bố sắp thắng lợi, Mặt trận Dân tộc Giải phóng mở cuộc Tổng tiến công và nổi dậy Tết Mậu Thân trên toàn miền Nam. Huế là cố đô, vị trí chiến lược và biểu tượng chính trị quan trọng, được chọn làm một hướng tấn công trọng điểm. Mục tiêu là đánh vào cơ quan đầu não, giành quyền làm chủ đô thị.",
+    armies: "Lực lượng giải phóng gồm bộ đội chủ lực, đặc công, biệt động và tự vệ thành phố, trang bị nhẹ, dựa vào yếu tố bất ngờ. Quân Mỹ và quân đội Sài Gòn có ưu thế vượt trội về pháo binh, không quân, xe tăng và quân số. Con số thương vong dân thường và quân sự ở Huế được các nguồn ghi rất khác nhau, cần thận trọng khi trích dẫn.",
+    course: "Đêm mồng một Tết, quân giải phóng đồng loạt tấn công các mục tiêu trong thành phố, chiếm Hoàng thành, treo cờ trên Kỳ đài, làm chủ phần lớn Huế trong nhiều ngày. Mỹ và quân Sài Gòn phản công ác liệt bằng pháo kích, không kích và bộ binh, giao tranh từng khu phố, căn nhà. Sau gần một tháng, quân giải phóng rút lui bảo toàn lực lượng.",
+    meaning: "Tết Mậu Thân ở Huế và trên toàn miền Nam làm phá sản chiến lược chiến tranh cục bộ của Mỹ, khiến dư luận Mỹ chấn động, buộc Washington xuống thang, chấp nhận đàm phán. Dù tổn thất lớn, cuộc tổng tiến công tạo bước ngoặt chính trị, quân sự quan trọng. Huế trở thành biểu tượng của ý chí tiến công và sự hy sinh trong kháng chiến chống Mỹ."
+  },
+  "Điện Biên Phủ Trên Không 1972": {
+    context: "Cuối năm 1972, sau khi đàm phán Paris bế tắc, Mỹ mở chiến dịch Linebacker II, dùng máy bay B52 ném bom rải thảm Hà Nội, Hải Phòng và nhiều nơi ở miền Bắc. Mục tiêu là gây sức ép buộc Việt Nam nhượng bộ trên bàn đàm phán. Quân dân miền Bắc đã chuẩn bị sẵn phương án đánh B52 từ nhiều năm, với hệ thống phòng không nhiều tầng, nhiều lớp.",
+    armies: "Không quân Mỹ huy động hàng trăm lượt B52 cùng máy bay tiêm kích, gây nhiễu điện tử hiện đại nhất thời bấy giờ. Lực lượng phòng không Việt Nam gồm tên lửa SAM2, pháo cao xạ, máy bay tiêm kích Mig và dân quân tự vệ. Số B52 bị bắn rơi được hai phía công bố khác nhau, phía Việt Nam nêu ba mươi bốn chiếc, cần ghi rõ nguồn khi sử dụng.",
+    course: "Trong mười hai ngày đêm từ mười tám đến ba mươi tháng mười hai, quân dân Hà Nội vừa sơ tán vừa chiến đấu, nhiều khu phố như Khâm Thiên bị tàn phá nặng nề. Tên lửa và tiêm kích phối hợp bắn rơi nhiều B52 ngay trên bầu trời thủ đô. Mỹ buộc phải ngừng ném bom, trở lại bàn đàm phán và ký Hiệp định Paris đầu năm sau.",
+    meaning: "Chiến thắng Điện Biên Phủ trên không buộc Mỹ chấm dứt ném bom miền Bắc, ký Hiệp định Paris, rút quân khỏi Việt Nam. Nó khẳng định khả năng đánh bại vũ khí chiến lược hiện đại nhất của Mỹ bằng thế trận phòng không nhân dân. Đây là thắng lợi quân sự, chính trị quyết định, tạo điều kiện cho giải phóng hoàn toàn miền Nam ba năm sau."
+  },
+  "Chiến Dịch Hồ Chí Minh 1975": {
+    context: "Sau thắng lợi Tây Nguyên và Huế, Đà Nẵng đầu năm 1975, Bộ Chính trị quyết định giải phóng miền Nam trong năm 1975, mở chiến dịch Hồ Chí Minh đánh thẳng vào Sài Gòn, sào huyệt cuối cùng của chính quyền Sài Gòn. Thời cơ đã chín muồi khi quân Sài Gòn rối loạn, Mỹ không còn khả năng can thiệp trực tiếp.",
+    armies: "Quân giải phóng huy động năm cánh quân chủ lực với xe tăng, pháo binh, không quân, tổng quân số ước tính hàng trăm nghìn người, các nguồn có chênh lệch. Quân đội Sài Gòn còn nhiều sư đoàn quanh thủ đô, trang bị Mỹ, nhưng tinh thần suy sụp, chỉ huy rối loạn. Biệt động, tự vệ nội thành phối hợp nổi dậy, đánh chiếm mục tiêu trọng yếu.",
+    course: "Ngày hai mươi sáu tháng bốn, chiến dịch bắt đầu, các cánh quân phá vỡ tuyến phòng thủ vòng ngoài, chiếm Biên Hòa, Long Bình, Tân Sơn Nhất. Trưa ngày ba mươi tháng bốn, xe tăng tiến vào Dinh Độc Lập, Tổng thống Dương Văn Minh tuyên bố đầu hàng vô điều kiện. Cờ giải phóng tung bay, chiến dịch thắng lợi hoàn toàn, ít đổ máu trong nội đô.",
+    meaning: "Chiến dịch Hồ Chí Minh kết thúc thắng lợi cuộc kháng chiến chống Mỹ cứu nước, giải phóng hoàn toàn miền Nam, thống nhất đất nước sau hơn hai mươi năm chia cắt. Đây là đỉnh cao nghệ thuật quân sự hiện đại, kết hợp tiến công với nổi dậy quần chúng. Đất nước bước vào kỷ nguyên độc lập, thống nhất, đi lên xây dựng và bảo vệ Tổ quốc."
+  },
+  "Chiến Tranh Biên Giới Phía Bắc 1979": {
+    context: "Sau khi Việt Nam giúp Campuchia thoát khỏi chế độ diệt chủng Khmer Đỏ, quan hệ Việt Trung căng thẳng nghiêm trọng. Rạng sáng ngày mười bảy tháng hai năm 1979, Trung Quốc huy động lực lượng lớn tấn công đồng loạt sáu tỉnh biên giới phía bắc Việt Nam. Mục tiêu tuyên bố là dạy cho Việt Nam một bài học, đồng thời gây sức ép buộc Việt Nam rút quân khỏi Campuchia.",
+    armies: "Quân Trung Quốc gồm nhiều quân đoàn bộ binh, pháo binh, xe tăng, quân số ước tính khác nhau lớn giữa các nguồn, thường nêu ở mức hàng trăm nghìn người. Lực lượng Việt Nam chủ yếu là bộ đội địa phương, dân quân, khi chủ lực chính ở Campuchia. Thương vong hai phía được công bố chênh lệch nhiều, cần ghi rõ là ước tính.",
+    course: "Giao tranh ác liệt ở Lạng Sơn, Cao Bằng, Lào Cai, Hà Giang, nhiều thị xã bị tàn phá. Quân dân địa phương kháng cự kiên cường, Việt Nam tổng động viên, chuẩn bị phản công. Ngày năm tháng ba, Trung Quốc tuyên bố rút quân, đến giữa tháng ba cơ bản rút hết khỏi lãnh thổ Việt Nam.",
+    meaning: "Cuộc chiến tranh biên giới phía bắc bảo vệ vững chắc chủ quyền lãnh thổ, khẳng định ý chí độc lập, tự chủ của Việt Nam trước sức ép từ nước lớn. Tuy nhiên, nó để lại tổn thất nặng nề về người và của, quan hệ hai nước đóng băng nhiều năm. Bài học về cảnh giác, xây dựng thế trận quốc phòng toàn dân ở biên giới vẫn còn nguyên giá trị."
+  },
+  "Mặt Trận Vị Xuyên 1984–1989": {
+    context: "Sau chiến tranh biên giới 1979, tình hình biên giới phía bắc vẫn căng thẳng, đặc biệt tại Vị Xuyên, Hà Giang, nơi Trung Quốc chiếm giữ một số điểm cao chiến lược từ năm 1984. Vị Xuyên thành nơi giao tranh ác liệt nhiều năm, pháo kích dữ dội hằng ngày. Quân đội Việt Nam quyết tâm giành lại các điểm cao, bảo vệ từng tấc đất biên cương.",
+    armies: "Hai phía đều huy động bộ binh, pháo binh, công binh quy mô lớn, luân phiên nhiều sư đoàn lên mặt trận. Địa hình núi đá hiểm trở, điểm cao như 1509, 772, 685 trở thành chiến trường đẫm máu. Con số thương vong của cả hai phía trong giai đoạn này được các nguồn ước tính rất khác nhau, chưa có công bố thống nhất, cần thận trọng và ghi rõ nguồn trích dẫn.",
+    course: "Từ năm 1984 đến 1989, nhiều trận đánh giành giật từng mỏm đá, từng chiến hào diễn ra ác liệt, đặc biệt các đợt tấn công năm 1984 và 1985. Pháo binh bắn phá liên tục, biến đồi núi thành bãi đá cháy, gọi là lò vôi thế kỷ. Năm 1989, khi quan hệ hai nước cải thiện, giao tranh chấm dứt, hai phía rút quân, tiến hành phân giới cắm mốc.",
+    meaning: "Mặt trận Vị Xuyên là biểu tượng của sự hy sinh thầm lặng của người lính biên cương trong thời bình chưa trọn vẹn. Hàng nghìn liệt sĩ đã ngã xuống để giữ vững chủ quyền phía bắc, nhiều hài cốt vẫn chưa được tìm thấy. Việc tri ân, quy tập liệt sĩ Vị Xuyên là trách nhiệm thiêng liêng, nhắc nhở các thế hệ về giá trị của hòa bình hôm nay."
+  },
+  "Gạc Ma 1988": {
+    context: "Trường Sa thuộc chủ quyền Việt Nam, bị nhiều nước tranh chấp; Trung Quốc tăng hoạt động quân sự cuối thập niên tám mươi. Tháng ba 1988, Trung Quốc đưa tàu chiến đến Gạc Ma, Cô Lin, Len Đao, mưu chiếm giữ trái phép. Hải quân Việt Nam cử tàu vận tải chở công binh và vật liệu ra xây dựng, bảo vệ các bãi đá thuộc chủ quyền.",
+    armies: "Phía Trung Quốc có ba tàu khu trục, hộ vệ tên lửa hiện đại, hỏa lực mạnh, quân số đông hơn hẳn. Phía Việt Nam chỉ có ba tàu vận tải, tàu đổ bộ trang bị nhẹ, chủ yếu là công binh và thủy thủ làm nhiệm vụ xây dựng. Chênh lệch lực lượng rất lớn; Việt Nam chủ trương kiềm chế, không nổ súng trước, giữ cờ trên bãi đá.",
+    course: "Sáng mười bốn tháng ba 1988, lính Trung Quốc nổ súng vào chiến sĩ giữ cờ Gạc Ma, rồi pháo kích các tàu Việt Nam. Tàu HQ604 bị đánh chìm, sáu mươi bốn cán bộ, chiến sĩ hy sinh, nhiều người bị thương, bị bắt. Việt Nam giữ được Cô Lin và Len Đao, còn Gạc Ma bị Trung Quốc chiếm giữ từ đó.",
+    meaning: "Sự kiện Gạc Ma là nỗi đau lớn trong lịch sử bảo vệ chủ quyền biển đảo, với sáu mươi bốn liệt sĩ hy sinh vì Tổ quốc. Nó nhắc nhở về tầm quan trọng của sức mạnh hải quân, sự cảnh giác và đoàn kết dân tộc trước tranh chấp biển đảo. Việt Nam kiên trì giải quyết tranh chấp bằng biện pháp hòa bình, trên cơ sở luật pháp quốc tế."
+  }
+}
+;
+BATTLES.forEach(function(b){ if(BD[b.name]) b.deep=BD[b.name]; });
+var _openBattle=openBattle;
+openBattle=function(i){ _openBattle(i); var b=BATTLES[i]; if(!b.deep) return;
+ var facts=document.querySelector('#battleReader .facts');
+ if(facts) facts.insertAdjacentHTML('beforebegin',
+  "<div class='facts'>"+
+  "<div class='fact'><h4>Hoàn cảnh</h4><p>"+b.deep.context+"</p></div>"+
+  "<div class='fact'><h4>Quân đội hai bên</h4><p>"+b.deep.armies+"</p></div>"+
+  "<div class='fact'><h4>Diễn biến</h4><p>"+b.deep.course+"</p></div>"+
+  "<div class='fact'><h4>Ý nghĩa</h4><p>"+b.deep.meaning+"</p></div></div>");
+ var lb=document.getElementById('bListen');
+ if(lb) lb.onclick=function(){speakText(b.name+". Hoàn cảnh: "+b.deep.context+" Quân đội: "+b.deep.armies+" Diễn biến: "+b.deep.course+" Ý nghĩa: "+b.deep.meaning,b.name)};
+};
+if(typeof renderFigures==='function') renderFigures();
+if(typeof renderBattles==='function') renderBattles();
+var st=document.querySelector('#stats');
+if(st) st.innerHTML=st.innerHTML.replace(/<b>\d+<\/b> nhân vật/,'<b>'+FIGURES.length+'</b> nhân vật');
+})();
 </script>
 </body>
 </html>
