@@ -1,25 +1,23 @@
-# Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989
+# Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989 (v27-fixed)
 
-App web đọc lịch sử Việt Nam từ thời tiền sử, Văn Lang – Âu Lạc tới năm 1989
-(chiến tranh biên giới 1979, Vị Xuyên, Gạc Ma, Đổi Mới, bình thường hoá).
+Ứng dụng web PWA đọc và nghe Lịch sử Việt Nam từ thời tiền sử, Văn Lang – Âu Lạc tới năm 1989. Nội dung viết lại bằng lời gốc, đối chiếu sử liệu chính thống lẫn ngoài chính thống, hồi ký, khảo cổ và nghiên cứu nước ngoài.
 
-- 19 thời kỳ đọc chi tiết, mỗi thời kỳ có mục "Sử liệu nói gì — chỗ nào còn tranh luận"
-  đối chiếu nguồn chính thống (Đại Việt Sử Ký Toàn Thư, Khâm Định Việt Sử Thông Giám
-  Cương Mục, Đại Nam Thực Lục...) với nguồn ngoài chính thống (hồi ký, sử liệu nước
-  ngoài, khảo cổ, truyền thuyết dân gian). Nội dung viết lại bằng lời gốc.
-- 🎧 Nghe kể lịch sử: playlist 19 thời kỳ đọc thành tiếng bằng giọng máy của điện thoại,
-  nghe hết một thời kỳ tự chuyển bài tiếp, chỉnh tốc độ 0.85–1.3x, hẹn giờ tắt 15/30/60 phút,
-  nghe riêng từng thời kỳ/trận đánh/nhân vật; điều khiển trên màn hình khóa nơi trình duyệt hỗ trợ.
-  Muốn tắt màn hình nghe bền nhất thì dùng bản APK (giọng đọc chạy nền).
-- Bản đồ thời gian kéo được + thanh trượt năm 2879 TCN – 1989, 336 sự kiện.
-- 15 trận đánh có sơ đồ thế trận 3 giai đoạn (Bạch Đằng, Chi Lăng, Đống Đa,
-  Điện Biên Phủ, biên giới 1979, Vị Xuyên, Gạc Ma...).
-- 103 nhân vật, thư viện 44 nguồn sử liệu, đố vui 12 câu, tìm kiếm toàn app.
-- Cài được như app (PWA), đọc offline sau lần mở đầu.
+## Số liệu bản v27-fixed
+- **19 thời kỳ** bài dài, đọc 2 tầng **Tóm tắt 2 phút / Đầy đủ**, mục lục nhảy nhanh, tranh đầu bài, chip trận đánh và sử liệu chủ chốt.
+- **481 sự kiện**, **25 trận đánh** có sơ đồ 3 giai đoạn, **200 nhân vật**, **67 nguồn sử liệu**, **92 truyền thuyết & chuyện hay** có giọng đọc, **76 mục vua/chúa – niên hiệu**, **55 câu đố** mức dễ.
+- **7 mảng chuyên sâu mới:** 1945–1946 ngàn cân treo sợi tóc; bao cấp/đêm trước Đổi Mới; miền Bắc 1954–1975 và Đệ Nhị Cộng hòa; Bắc thuộc thế kỷ II–IX; Champa hiện đại/Phù Nam–Óc Eo/Tây Nguyên; thương mại Đàng Ngoài/trị thủy/đời sống quân chủ; biên giới 1979–1989 và ngoại giao đa phương đối chiếu lưu trữ.
+- Thư viện bổ sung 8 tài liệu xương sống (Keith W. Taylor, Hoàng Anh Tuấn, Trần Kỳ Phương & Bruce Lockhart, David G. Marr, Christopher Goscha, Đặng Phong, Xiaoming Zhang, Phan Kế Bính & Henri Oger) cùng nguồn liên quan; sách chưa đọc nguyên bản được ghi rõ trong app, không trích nguyên văn.
+- Dòng thời gian, sơ đồ chuyển triều/dòng song song, bản đồ gom một khung, Ngày này năm xưa, mini-game sắp xếp dòng thời gian, tìm kiếm mở rộng, liên kết hai chiều, deep link và Back đúng màn hình.
+- Lưu trên máy: tiến độ đã đọc, bookmark, sáng/tối, cỡ chữ, vị trí nghe dở. Trình phát nghe có tiến độ đoạn, tua đoạn, chọn giọng Việt, sáng đoạn đang đọc.
+- PWA cài được, offline sau lần tải đầu; service worker cache `lich-su-viet-nam-v27-fixed`.
 
-## Chạy trên GitHub Pages
-Đẩy toàn bộ thư mục này lên repo, bật GitHub Pages ở nhánh chính, thư mục gốc.
+## Triển khai trên GitHub Pages
+1. Giải nén zip v27-fixed, ghi đè toàn bộ tệp ở thư mục gốc repo Lichsu.Vietnam.
+2. Mở trang, tải lại một lần để nhận cache v27-fixed; nếu vẫn thấy bản cũ, đóng hẳn tab rồi mở lại.
 
-Bản này để phẳng ở thư mục gốc repo: kéo thả tất cả file vào gốc repo, không cần thư mục assets.
+## Ghi chú
+- Số liệu tranh cãi (thương vong, thuyền nhân, lạm phát 1986…) ghi theo khoảng kèm nguồn dẫn, không chốt một con số.
+- Bản đồ/sơ đồ là minh họa, không phải bản đồ đo đạc biên giới. Giọng đọc phụ thuộc thiết bị.
 
-Bản v16: mỗi thời kỳ thêm 6 mục chi tiết (chính trị, kinh tế-xã hội, văn hoá, quân sự-ngoại giao, đời sống, tranh luận sử liệu), tranh minh hoạ vẽ gốc cho từng thời kỳ, bổ sung từ các sách Scribd/PDF Linh gửi (Đông Sơn, Champa, ruộng đất, Đàng Trong, thuộc địa, Diệm, biên giới...), viết lại lời gốc. File Mega là Vân Đài loại ngữ PDF; link Yên Bái chưa đọc được qua bản fetch.
+## Bản v27-fixed
+- Vá crash tab Nhân vật, nối scope v26–v27, xáo đáp án 19 câu đố mới, dựng lại thanh trượt năm, tóm tắt thời kỳ TCN, chuẩn hoá nhãn thư viện và gộp sách trùng.

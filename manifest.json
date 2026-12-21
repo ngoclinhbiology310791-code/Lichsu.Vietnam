@@ -1,7 +1,7 @@
 {
   "name": "Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989",
   "short_name": "Sử Việt",
-  "description": "Hành trình lịch sử Việt Nam từ thuở sơ khai đến năm 1989: thời kỳ, dòng thời gian, trận đánh, nhân vật và sử liệu.",
+  "description": "Hành trình lịch sử Việt Nam từ thuở sơ khai đến năm 1989: 19 thời kỳ, 25 trận đánh, nhân vật, sử liệu đối chiếu, truyện hay có giọng đọc và đố vui.",
   "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",
@@ -22,7 +22,7 @@
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
