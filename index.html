@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#8c1d18" />
-<meta name="description" content="Lịch sử Việt Nam từ thuở sơ khai đến năm 1989: 19 thời kỳ (gồm Đại Việt, Champa, Phù Nam), dòng thời gian kèm bảng vua chúa – niên hiệu – bối cảnh thế giới, sơ đồ trận đánh, nhân vật, 563 sự kiện, 208 nhân vật, 25 trận đánh đều có bài kể chuyện Narrative History chi tiết, giàu bối cảnh, tâm lý và lựa chọn nhân vật, thư viện sử liệu đối chiếu và 174 câu đố." />
+<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 563 sự kiện kể theo độ dài tự nhiên của tư liệu, Narrative History trung thực tư liệu, 208 nhân vật, 25 trận đánh, 36 truyện truyền kỳ dân gian, 36 hồ sơ vua chúa ảnh hưởng sâu sắc, thư viện đối chiếu đa chiều 126 nguồn và 179 câu đố." />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="manifest" href="manifest.json" />
@@ -195,7 +195,7 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);marg
  .view{padding-top:12px}.sec-head p{font-size:.92rem;margin-bottom:10px}
  .player{top:150px}
 }
-@media(min-width:760px){nav.tabs{grid-template-columns:repeat(7,1fr)}}
+@media(min-width:760px){nav.tabs{grid-template-columns:repeat(9,1fr)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .deep-art{margin:14px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -207,7 +207,7 @@ footer{color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);marg
 /* compact phone-first v19 */
 .hero img{height:150px;min-height:150px}.hero p{display:none}.hero h1{font-size:1.55rem}.hero-in{padding:8px 14px}.stats{margin-top:6px}.stat{padding:3px 9px;font-size:.74rem}
 .toolbar{position:sticky;top:0;z-index:60}.toolbar-in{padding:6px 10px}.search input{padding:5px 0}.tool-btn{padding:4px 10px;min-height:32px}
-nav.tabs{grid-template-columns:repeat(7,1fr)!important;gap:4px;padding:0 8px 6px}.tab{padding:4px 1px;font-size:.68rem;border-radius:9px;min-height:38px}.tab .ic{font-size:.95rem;line-height:1}
+nav.tabs{grid-template-columns:repeat(9,1fr)!important;gap:4px;padding:0 8px 6px}.tab{padding:4px 1px;font-size:.68rem;border-radius:9px;min-height:38px}.tab .ic{font-size:.95rem;line-height:1}
 .wrap{padding:0 10px 18px}.view{padding-top:8px}.sec-head h2{font-size:1.18rem;margin:0}.sec-head p{font-size:.84rem;margin:2px 0 8px;line-height:1.35}
 .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none}.chip{white-space:nowrap;padding:4px 11px;font-size:.8rem;min-height:30px}
 .grid{gap:8px}.card{padding:10px;border-radius:12px}.p-band{height:5px;margin:-10px -10px 7px}.card h3{font-size:1rem}.card p{font-size:.83rem;line-height:1.4}.card .meta{margin-top:5px}
@@ -410,7 +410,9 @@ p.tts-on{background:color-mix(in srgb,var(--gold2) 26%,transparent);border-radiu
   <button class="tab" data-view="timeline"><span class="ic">🕰️</span>Dòng thời gian</button>
   <button class="tab" data-view="battles"><span class="ic">⚔️</span>Trận đánh</button>
   <button class="tab" data-view="figures"><span class="ic">👑</span>Nhân vật</button>
-  <button class="tab" data-view="library"><span class="ic">📜</span>Sử liệu</button>
+  <button class="tab" data-view="stories52"><span class="ic">🏮</span>Truyền kỳ</button>
+   <button class="tab" data-view="rulers52"><span class="ic">👑</span>Vua chúa</button>
+   <button class="tab" data-view="library"><span class="ic">📜</span>Sử liệu</button>
   <button class="tab" data-view="listen"><span class="ic">🎧</span>Nghe kể</button>
   <button class="tab" data-view="quiz"><span class="ic">🎓</span>Đố vui</button>
  </nav>
@@ -457,7 +459,9 @@ p.tts-on{background:color-mix(in srgb,var(--gold2) 26%,transparent);border-radiu
   <div class="grid cols3" id="figureGrid"></div>
  </section>
 
- <section id="view-library" class="view">
+ <section id="view-stories52" class="view"><div class="sec-head"><h2>Truyện truyền kỳ & dân gian</h2><p>36 truyện kể lại bằng lời gốc, có giọng đọc; phân biệt rõ truyền thuyết, dã sử và phần sử liệu kiểm chứng được.</p></div><div class="chips" id="story52Chips"></div><div id="story52List"><p>Chạm tab để nạp truyện…</p></div></section>
+<section id="view-rulers52" class="view"><div class="sec-head"><h2>Vua chúa ảnh hưởng sâu sắc</h2><p>36 hồ sơ riêng: lên ngôi, lựa chọn khó, chính sách, quân sự, hệ quả và tranh luận đánh giá từ nhiều phía.</p></div><div id="ruler52List"><p>Chạm tab để nạp hồ sơ…</p></div></section>
+<section id="view-library" class="view">
   <div class="sec-head"><h2>Thư viện sử liệu</h2>
   <p>App này tổng hợp và viết lại bằng lời gốc từ nhiều nguồn: quốc sử chính thống, sử tư nhân, hồi ký, sử liệu nước ngoài, truyền thuyết dân gian và khảo cổ học. Mỗi nguồn có điểm mạnh và thiên kiến riêng — hiểu nguồn thì mới đọc sử khách quan được.</p></div>
   <div class="compare"><h3 style="margin:0 0 6px">⚖️ Đối chiếu hai nguồn</h3>
@@ -3494,6 +3498,7 @@ var EXTRA_SEARCH=[
   (V25X.sea_border_timeline||[]).forEach(function(x){if(norm(x.join(" ")).indexOf(q)>=0)add("Biển đảo – biên cương",x[1],x[0]+" — "+x[2],function(){showView("library")})});
   (V25X.place_names||[]).forEach(function(x){if(norm(x.join(" ")).indexOf(q)>=0)add("Địa danh cổ – nay",x[0]+" → "+x[1],x[2],function(){showView("library")})});
   EXTRA_SEARCH.forEach(function(x){if(norm(x[1]+" "+x[2]).indexOf(q)>=0)add(x[0],x[1],x[2],x[3])});
+  if(window.__V52_SR){window.__V52_SR.stories.forEach(function(x){if(norm(x.title+" "+x.period+" "+x.type+" "+x.text).indexOf(q)>=0)add("Truyện truyền kỳ",x.title,x.period+" · "+x.type,function(){showView("stories52")})});window.__V52_SR.rulers.forEach(function(x){if(norm(x.name+" "+x.years+" "+x.period+" "+x.text).indexOf(q)>=0)add("Hồ sơ vua chúa",x.name,x.years+" · "+x.period,function(){showView("rulers52")})});}
   searchRes=res;searchKind="Tất cả";
   $("#searchMeta").textContent=res.length?("Tìm thấy "+res.length+" kết quả cho “"+this.value.trim()+"” — lọc theo loại bên dưới, chạm để mở đúng chỗ."):"Không tìm thấy kết quả cho “"+this.value.trim()+"”. Thử từ ngắn hơn, bỏ dấu cũng được.";
   renderSearchRes();
@@ -4388,238 +4393,6 @@ window.__V47={periods:PERIODS.length,events:ALL_EV.length,battles:BATTLES.length
 </script>
 
 <script>
-/* v45: viet day toan bo 609 su kien - moi su kien mot bai chi tiet co cau truc:
-   boi canh / dien bien / nhan vat-quan linh-che do / y nghia / su lieu-tranh luan / lien ket.
-   Noi dung chon loc tu chinh du lieu da co trong app (bai thoi ky, nhan vat, tran danh,
-   chuyen hay, tranh luan nguon, su kien ke truoc/sau), viet lai loi goc, khong bia so lieu. */
-(function(){
-"use strict";
-function stripHtml(t){return String(t||"").replace(/<span class=['"]deep-h['"]>[\s\S]*?<\/span>/g,". ").replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/\[[^\]]{3,90}\]\s*/g,"").replace(/\s+/g," ").replace(/\s+([.,;:!?])/g,"$1").trim();}
-function normVN(t){return stripHtml(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
-var STOP={};("va cua trong la cac mot nhung duoc cho den tu voi tai theo sau truoc khi da se bi boi ve tren duoi nay do ay nguoi nam thoi ky su kien lich viet nam dai quoc gia trieu vua quan dan nuoc dat vung mien phia ben cung nhu hon rat nhieu it lon nho moi cu lai ra vao len xuong qua giua cung khac nhau chung rieng the nao gi ai dau sao vi nen neu thi ma hay hoac ca deu chi con van dang tung khoang the ky trc sau").split(" ").forEach(function(w){STOP[w]=1;});
-function tokens(t){var out=[],seen={};normVN(t).split(" ").forEach(function(w){if(w.length>=3&&!STOP[w]&&!seen[w]){seen[w]=1;out.push(w);}});return out;}
-function hashStr(t){var h=0;for(var i=0;i<t.length;i++){h=((h<<5)-h+t.charCodeAt(i))|0;}return Math.abs(h);}
-function fmtY(y,disp){if(disp)return disp;if(y<0)return Math.abs(y)+" TCN";return "năm "+y;}
-function sentencesOf(texts){
-  var out=[];
-  texts.forEach(function(t){
-    var clean=stripHtml(t);
-    (clean.match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g)||[]).forEach(function(s){
-      s=s.trim();
-      if(s.length>=55&&s.length<=520)out.push(s);
-    });
-  });
-  return out;
-}
-var CATS={
- war:{keys:["chien","tran","danh","khang","khoi nghia","xam luoc","tan cong","phong thu","vay","chiem","giai phong","phao","bom","quan","that thu","phan cong","du kich","chien thang","thua","hy sinh","liet si"],
-  ctx:["Đặt trong thời kỳ {period}, {title} ({year}) không phải một biến cố quân sự đứng riêng: nó là điểm bùng nổ của mâu thuẫn đã tích tụ trước đó về quyền lực, lãnh thổ và lòng dân. Muốn hiểu đúng phải nhìn cả thế trận trước khi nổ súng lẫn cái giá mà dân thường, làng xã và ngân khố phải trả sau đó.",
-       "Trong mạch {period}, {title} ({year}) cho thấy chiến tranh thời nào cũng là bài toán tổng hợp: địa hình, lương thực, đường tiếp tế, tinh thần quân lính và quyết định của người chỉ huy. Một thắng lợi hay thất bại ở đây thường đã được định hình từ nhiều năm chuẩn bị, không chỉ trong ngày giao tranh."],
-  regime:["Về quân lính và tổ chức: lực lượng tham chiến gồm nhiều tầng — quân chủ lực của triều đình/chính quyền, dân binh làng xã, lực lượng địa phương và hậu cần dân công. Sức mạnh thật nằm ở khả năng huy động, nuôi quân và giữ kỷ luật trên đường dài; quân số ghi trong sử sách thường là con số ước lệ hoặc tuyên truyền, app ghi theo khoảng và nguồn, không chốt một con số duy nhất.",
-       "Về chế độ thời chiến: khi chiến sự nổ ra, bộ máy cai trị phải chuyển sang huy động người, thóc, thuyền xe và tiền của; làng xã là nơi gánh phần lớn nghĩa vụ ấy. Vì vậy đọc {title} cần đọc cả phía sau mặt trận: ai ra trận, ai ở lại cày cấy nuôi quân, và trật tự địa phương biến đổi ra sao sau biến cố."],
-  mean:["Ý nghĩa của {title} vượt khỏi kết quả thắng–thua trước mắt: nó làm thay đổi cán cân quyền lực, mở ra hoặc khép lại một giai đoạn, và để lại ký ức tập thể được kể lại nhiều đời sau. Đọc kỹ sự kiện này giúp thấy vì sao các sự kiện tiếp theo trong thời kỳ {period} diễn ra theo hướng ấy.",
-       "{title} là một mốc để đo sức chịu đựng và khả năng tổ chức của cộng đồng trong thời kỳ {period}. Dù kết quả ra sao, nó buộc các bên phải điều chỉnh chiến lược, củng cố bộ máy và tính lại quan hệ với các thế lực xung quanh."],
-  debate:["Về sử liệu: số quân, số thương vong và diễn biến chi tiết của các trận đánh là chỗ các nguồn lệch nhau nhiều nhất — sử chính thống, hồi ký, tài liệu phía đối phương và nghiên cứu nước ngoài thường cho con số khác nhau. App đối chiếu các lớp nguồn ấy, ghi khoảng khi chưa thống nhất, và tách phần kiểm chứng được khỏi giai thoại anh hùng hóa về sau."]},
- dynasty:{keys:["len ngoi","lap nuoc","xung","cuop ngoi","nhuong ngoi","trieu","thong nhat","chia cat","dao chinh","bau cu","quoc hoi","chinh phu","doc lap","tu chu","ke vi","truyen ngoi","suy vong","sup do","ket thuc","thanh lap","quoc hieu","kinh do","doi do","cat cu","su quan"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) là bước ngoặt về quyền lực: ai cầm quyền, cầm quyền bằng danh nghĩa gì và được các thế lực nào thừa nhận. Những chuyển giao như vậy hiếm khi chỉ là chuyện trong cung đình — nó kéo theo quan lại, quân đội, thuế khóa và đời sống làng xã trên cả nước.",
-       "{title} ({year}) nằm ở chỗ giao nhau của hai trật tự trong thời kỳ {period}. Trật tự cũ suy yếu vì nội bộ chia rẽ, tài chính cạn hoặc ngoại xâm; trật tự mới phải chứng minh mình đủ sức giữ nước, thu thuế và được dân chấp nhận, nếu không sẽ chỉ là một danh xưng ngắn ngủi."],
-  regime:["Về chế độ: sau biến cố này, câu hỏi lớn nhất là bộ máy cai trị vận hành thế nào — quan văn, quan võ, quân thường trực, luật lệ và nghi lễ triều đình. Các triều đại bền đều phải giải quyết cùng bài toán: tập quyền đủ mạnh để thống nhất, nhưng không bóp nghẹt làng xã và hào trưởng địa phương, nơi quyền lực thực tế vẫn nằm một phần.",
-       "Về quân lính và quyền lực: ngai vàng chỉ vững khi nắm được quân đội và kho lương. Vì vậy đọc {title} cần chú ý ai giữ binh quyền, ai giữ kinh thành, các thế lực địa phương đứng về phía nào — đó thường là yếu tố quyết định hơn chiếu chỉ hay danh nghĩa chính thống."],
-  mean:["Ý nghĩa lâu dài của {title} là nó định hình thể chế cho giai đoạn sau: cách tổ chức triều đình, quan hệ vua–quan–dân và hướng đối ngoại. Nhiều hệ quả chỉ hiện rõ vài chục năm sau, khi bộ máy mới bộc lộ cả sức mạnh lẫn mầm mâu thuẫn của nó.",
-       "{title} nhắc rằng dựng một trật tự mới khó hơn giành lấy nó. Sự kiện này mở đầu một quá trình dài xây dựng tính chính danh, luật lệ và lòng trung thành — những thứ quyết định triều đại/chính quyền ấy tồn tại được bao lâu."],
-  debate:["Về sử liệu: các cuộc chuyển giao quyền lực thường được sử quan đời sau viết lại theo quan điểm của triều đại thắng thế, nên động cơ, tính chính danh và vai trò từng nhân vật dễ bị tô vẽ. App đối chiếu sử chính thống với nguồn ngoài chính thống, hồi ký và nghiên cứu hiện đại, ghi rõ chỗ nào còn tranh luận."]},
- reform:{keys:["cai cach","luat","hanh chinh","thue","quan lai","bo may","hien phap","nghi dinh","chieu","so ho","ruong dat","khai hoang","de dieu","kenh","ho khau","phap dien","hinh thu","to chuc lai","sap nhap","chia lai","don vi"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) xuất phát từ áp lực thực tế của việc cai trị: đất nước rộng hơn, dân đông hơn, thuế khóa và tranh chấp ruộng đất phức tạp hơn bộ máy cũ xử lý nổi. Cải cách vì thế vừa là việc hành chính, vừa là cuộc đấu tranh quyền lợi giữa triều đình, quan lại và làng xã.",
-       "{title} ({year}) cho thấy mặt ít được kể của lịch sử {period}: không phải trận đánh mà là sổ sách, luật lệ và cách chia lại quyền–lợi. Chính những thay đổi tưởng khô khan này quyết định dân nộp bao nhiêu thuế, ai được làm quan, ruộng đất thuộc về ai."],
-  regime:["Về chế độ: trọng tâm là quan hệ giữa trung ương và địa phương. Triều đình/chính quyền muốn nắm hộ khẩu, ruộng đất và thuế trực tiếp hơn; làng xã và hào trưởng muốn giữ tự trị cũ. Mức độ cải cách đi vào đời sống thật — hay chỉ nằm trên giấy — phụ thuộc vào đội ngũ quan lại và khả năng kiểm tra, chống tham nhũng.",
-       "Về quân lính và tài chính đi kèm: mọi cải cách hành chính đều gắn với việc nuôi quân và nuôi bộ máy. Thu được thuế đều thì có lương nuôi quân thường trực; thuế khóa rối ren thì quân đội suy, biên cương lỏng lẻo. Đọc {title} nên đặt cạnh tình hình tài chính của thời kỳ {period}."],
-  mean:["Ý nghĩa của {title} nằm ở dấu vết thể chế để lại: nhiều quy định, đơn vị hành chính hay thói quen quản lý từ những lần cải cách như thế sống lâu hơn cả triều đại ban hành chúng, và trở thành nền cho các đời sau sửa tiếp.",
-       "{title} cũng là thước đo năng lực nhà nước trong thời kỳ {period}: một chính quyền dám sửa luật, chia lại ruộng đất hay tổ chức lại bộ máy là chính quyền còn sức tự điều chỉnh; ngược lại, cải cách nửa vời thường báo hiệu khủng hoảng sâu hơn."],
-  debate:["Về sử liệu: văn bản luật lệ và chiếu chỉ cho biết ý định của triều đình, nhưng không tự nó chứng minh hiệu quả thực tế. App đối chiếu văn bản chính thức với ghi chép địa phương, nghiên cứu kinh tế–xã hội và hồi ký để phân biệt điều được ban hành với điều thật sự diễn ra."]},
- culture:{keys:["van mieu","chua","phat","nho","khoa thi","thi huong","thi dinh","truong","sach","van hoa","le hoi","tho","giao duc","hoc","khoa cu","tu tuong","ton giao","nghe thuat","kien truc","xay dung","thanh","den","lang","bia","chu nom","chu quoc ngu","in sach","truyen ba"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) thuộc về mặt trận tư tưởng và đời sống tinh thần: một xã hội không chỉ sống bằng ruộng đất và binh đao, mà bằng niềm tin, chữ nghĩa và cách dạy dỗ thế hệ sau. Những biến cố văn hóa như thế thường diễn ra lặng lẽ nhưng bền bỉ hơn nhiều trận đánh.",
-       "{title} ({year}) phản ánh lựa chọn giá trị của thời kỳ {period}: triều đình và dân chúng tôn thờ điều gì, học theo ai, lấy gì làm chuẩn mực cho quan lại và làng xã. Từ lựa chọn ấy hình thành đội ngũ trí thức, phong tục và bản sắc còn thấy tới hôm nay."],
-  regime:["Về chế độ và con người: văn hóa–giáo dục gắn chặt với việc tuyển chọn quan lại và quản trị xã hội. Khoa cử, trường học, chùa chiền hay lễ nghi đều là kênh để nhà nước và cộng đồng đào tạo người, truyền bá chuẩn mực và gắn kết làng xã với trung ương.",
-       "Về đời sống thường dân: đằng sau {title} là thầy đồ, tăng sĩ, thợ thủ công, người đi lễ, học trò nghèo — những người làm cho văn hóa sống trong làng xóm chứ không chỉ trong cung đình. Quân lính và chiến tranh có thể phá hủy công trình, nhưng thói quen học hành, thờ cúng thường là thứ khôi phục đầu tiên sau loạn lạc."],
-  mean:["Ý nghĩa của {title} là di sản dài hạn: công trình, tục lệ, dòng học thuật hay ký ức cộng đồng sinh ra từ đây còn được nhắc, được trùng tu và được kể lại nhiều thế kỷ sau, trở thành một phần căn cước của người Việt.",
-       "{title} giúp đọc thời kỳ {period} cân bằng hơn: bên cạnh vua chúa và chiến trận, đây là bằng chứng về sức sáng tạo, khả năng tiếp thu bên ngoài rồi Việt hóa thành của mình — một nét lặp lại xuyên suốt lịch sử dân tộc."],
-  debate:["Về sử liệu: ghi chép văn hóa thường lẫn truyền thuyết, giai thoại và lòng tôn kính đời sau. App tách lớp sự kiện kiểm chứng được (niên đại, văn bia, hiện vật, thư tịch) khỏi lớp ký ức dân gian, đồng thời giữ cả hai vì ký ức ấy cũng là một phần sự thật lịch sử."]},
- economy:{keys:["thuong","cang","cho","tien","duc tien","nong nghiep","ruong","lua","giao thuong","kinh te","lam phat","bao cap","san xuat","thu cong","det","gom","muoi","thoc","luong thuc","doi song","thuong cang","xuat khau","nhap khau","vien tro","san bay","duong sat","cau","thuy loi"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) chạm tới sinh kế của số đông: ăn gì, mặc gì, bán buôn ra sao, nộp thuế bằng gì. Lịch sử kinh tế thường ít kịch tính hơn chiến trận nhưng quyết định triều đại/chính quyền có đủ thóc nuôi dân, đủ tiền nuôi quân hay không.",
-       "{title} ({year}) nằm trong dòng chảy dài của thời kỳ {period}: nông nghiệp lúa nước, thủ công làng nghề và thương mại sông biển luôn là ba chân kiềng. Biến cố này làm một trong ba chân ấy mạnh lên hoặc lung lay, kéo theo thay đổi xã hội rộng hơn."],
-  regime:["Về chế độ và quân lính: kinh tế và quân sự không tách rời — kho thóc, tiền đúc, cảng biển và đường vận chuyển chính là hậu cần của mọi cuộc chiến. Triều đình/chính quyền nào quản lý tốt ruộng đất, thuế khóa và thương mại thì có nguồn lực giữ nước; buông lỏng thì tham nhũng và đói kém khoét rỗng sức mạnh từ bên trong.",
-       "Về đời sống làng xã: đằng sau {title} là nông dân, thợ thủ công, thương nhân và người chở thuyền. Đọc sự kiện này nên hỏi ai được lợi, ai chịu thiệt, giá cả và thuế khóa thay đổi thế nào với hộ dân thường — đó là chỗ lịch sử chạm vào bữa ăn hằng ngày."],
-  mean:["Ý nghĩa của {title} thể hiện ở khả năng tích lũy và kết nối: một nền kinh tế mở, có cảng thị và làng nghề mạnh sẽ nuôi được đô thị, học thuật và quân đội; ngược lại, bế tắc kinh tế thường đi trước khủng hoảng chính trị.",
-       "{title} cũng cho thấy người Việt từ sớm đã là dân làm ruộng kiêm đi biển, buôn bán xa. Mạng lưới trao đổi trong và ngoài nước hình thành qua những biến cố như thế này là một phần quan trọng của sức mạnh dân tộc."],
-  debate:["Về sử liệu: số liệu kinh tế xưa thường thiếu, lệch và khó so sánh; số hiện đại cũng có nhiều cách tính. App ghi khoảng và nguồn khi số liệu tranh cãi, ưu tiên xu hướng chắc chắn hơn con số tuyệt đối, và đối chiếu ghi chép chính thức với nghiên cứu độc lập."]},
- diplomacy:{keys:["hiep uoc","hoa uoc","bang giao","su than","cong ham","dam phan","binh thuong hoa","hoi nghi","ky ket","thuong luong","ngoai giao","tuyen ngon","doc lap tuyen","lien minh","vien tro quan su","rut quan","ngung ban","dinh chien"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) là mặt trận không tiếng súng: các bên vừa đánh vừa đàm, vừa giữ thể diện vừa tính lợi ích thật. Kết quả trên bàn đàm phán thường phản ánh đúng tương quan lực lượng ngoài chiến trường và sự ủng hộ của các thế lực lớn xung quanh.",
-       "{title} ({year}) cho thấy vị thế của Việt Nam trong bàn cờ khu vực thời kỳ {period} không bao giờ đứng một mình: quan hệ với phương Bắc, với các nước láng giềng và các cường quốc xa luôn đan xen, buộc người cầm quyền phải tính nhiều nước cờ cùng lúc."],
-  regime:["Về chế độ và quân lính: ngoại giao chỉ có trọng lượng khi đi kèm sức mạnh thật — quân đội đủ giữ biên cương, kinh tế đủ chịu đựng và nội bộ đủ thống nhất để không bị chia rẽ. Đọc {title} cần đặt cạnh tình hình quân sự, tài chính trong nước lúc bấy giờ.",
-       "Về con người: đằng sau văn bản ký kết là sứ thần, nhà đàm phán và cả những người dân biên giới, hải đảo chịu hệ quả trực tiếp của mỗi điều khoản. Một thỏa thuận tốt hay xấu cuối cùng được đo bằng đời sống và an ninh của họ."],
-  mean:["Ý nghĩa của {title} nằm ở khuôn khổ nó tạo ra cho nhiều năm sau: biên giới, quan hệ buôn bán, vị thế pháp lý và tiền lệ để các đời sau viện dẫn. Nhiều tranh chấp về sau bắt nguồn từ cách đọc khác nhau về chính những văn bản như thế này.",
-       "{title} cũng là bài học về nghệ thuật giữ nước bằng cả lý lẽ lẫn thực lực: biết lúc cứng rắn, lúc nhân nhượng, và luôn giữ cho mình đường lui ngoại giao là nét nhất quán trong lịch sử Việt Nam."],
-  debate:["Về sử liệu: mỗi bên ký kết thường công bố và diễn giải văn bản theo hướng có lợi cho mình; hồi ký người trong cuộc lại thêm một lớp chủ quan. App đối chiếu văn bản gốc, tuyên bố các phía và nghiên cứu quốc tế, ghi rõ điểm nào còn tranh luận về cách hiểu."]},
- disaster:{keys:["doi","lu lut","han han","dich benh","bao","thien tai","nan doi","mat mua","song than","dong dat","chay rung","lu quet","benh dich","cuu tro","te ban"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) nhắc rằng lịch sử không chỉ do con người quyết định: khí hậu, mùa màng và dịch bệnh nhiều lần làm đảo lộn cả một triều đại. Khi thóc lúa mất trắng, thuế khóa, quân dịch và trật tự làng xã đều rung chuyển theo.",
-       "{title} ({year}) là phép thử sức chịu đựng của cộng đồng trong thời kỳ {period}. Cách triều đình/chính quyền và làng xã ứng phó — mở kho cứu đói, giảm thuế, đắp đê, tổ chức y tế — cho thấy năng lực quản trị thật hơn nhiều lời tuyên bố."],
-  regime:["Về chế độ và đời sống: thiên tai, nạn đói thường phơi bày bất bình đẳng: người có ruộng, có thóc dự trữ thì qua được, dân nghèo, tá điền chịu nặng nhất. Quân lính cũng bị ảnh hưởng vì lương thực nuôi quân và nguồn tuyển binh đều sụt giảm sau mỗi mùa mất trắng.",
-       "Về làng xã: tương trợ họ hàng, xóm giềng, chùa chiền và kho thóc cộng đồng là lưới an sinh đầu tiên của người Việt xưa. Đọc {title} nên nhìn cả những mạng lưới ấy, không chỉ chiếu chỉ cứu trợ của triều đình."],
-  mean:["Ý nghĩa của {title} vượt khỏi thiệt hại trước mắt: nó thúc đẩy thay đổi về thủy lợi, dự trữ lương thực, y tế hoặc chính sách thuế, và để lại ký ức tập thể sâu đậm trong ca dao, truyện kể của vùng chịu nạn.",
-       "{title} cũng thường là chất xúc tác chính trị: đói kém kéo dài làm dân mất niềm tin vào người cầm quyền, tạo điều kiện cho khởi nghĩa hoặc chuyển giao quyền lực trong thời kỳ {period}."],
-  debate:["Về sử liệu: số người chết, diện tích mất mùa trong các nạn đói, thiên tai xưa thường là ước lượng của sử quan hoặc báo cáo địa phương, dễ lệch lớn. App ghi khoảng kèm nguồn, đối chiếu ghi chép chính thức, báo chí, hồi ký và nghiên cứu khí hậu lịch sử khi có."]},
- archaeology:{keys:["van hoa","di chi","mo ","trong dong","do dong","do da","khao co","gom","rius","riu","cong cu","hoa thach","hang","con so","mộ","di vat","thanh co","luy","hao","mui ten","no lien chau","sa huynh","oc eo","dong son","phung nguyen","go mun","dong dau","hoa binh","bac son","quynh van","son vi"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) được đọc chủ yếu qua hiện vật chứ không qua chữ viết: công cụ, mộ táng, đồ gốm, đồ đồng và dấu vết cư trú. Mỗi lớp đất đào lên là một trang sử không lời, đòi hỏi kiên nhẫn đối chiếu niên đại và so sánh liên vùng.",
-       "{title} ({year}) thuộc giai đoạn mà truyền thuyết và khảo cổ cùng kể một câu chuyện bằng hai ngôn ngữ khác nhau. Khảo cổ cho biết người xưa ăn ở, sản xuất, trao đổi và tổ chức xã hội ra sao; truyền thuyết cho biết đời sau nhớ và lý giải nguồn gốc của mình thế nào."],
-  regime:["Về tổ chức xã hội: hiện vật cho thấy mức phân hóa giàu nghèo, thợ chuyên nghiệp, thủ lĩnh và khả năng huy động lao động làm thành lũy, trống lớn hay mộ thuyền. Quân lính thời này gắn với dân binh bộ lạc, vũ khí đồng rồi sắt, và nhu cầu bảo vệ ruộng lúa, kho thóc, đường trao đổi.",
-       "Về đời sống: đằng sau {title} là nông dân lúa nước, thợ đúc, người đi biển và các làng ven sông. Kỹ thuật luyện kim, làm gốm, đóng thuyền phát triển tới đâu thì đời sống và sức mạnh cộng đồng tiến tới đó."],
-  mean:["Ý nghĩa của {title} là nó đặt nền móng vật chất và bản sắc cho các giai đoạn sau: nông nghiệp lúa nước, làng xã ven sông, nghề đúc đồng, tục thờ cúng tổ tiên và mạng lưới giao thương biển đều bắt rễ từ những cộng đồng này.",
-       "{title} cũng chứng minh đất Việt từ rất sớm đã nằm trong mạng lưới trao đổi rộng của Đông Nam Á, không hề cô lập. Hiểu lớp nền này mới hiểu vì sao các nhà nước đầu tiên hình thành ở lưu vực sông Hồng, sông Mã, sông Mekong."],
-  debate:["Về sử liệu: niên đại khảo cổ là khoảng xác suất từ phân tích hiện vật và đồng vị phóng xạ, không phải năm tháng chính xác như sử sách. App ghi niên đại khoảng, tách rõ điều hiện vật chứng minh được khỏi suy luận và truyền thuyết đời sau gán thêm."]},
- legend:{keys:["truyen thuyet","son tinh","thanh giong","banh chung","than ","tien ","my chau","trong thuy","au co","lac long","hung vuong","lang lieu","chu dong tu","tu thuc","truong chi","tich ","giai thoai","huyen thoai","co tich","sự tích","su tich"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) thuộc lớp ký ức truyền thuyết: câu chuyện được kể lại nhiều đời để giải thích nguồn gốc, thiên tai, phong tục hoặc phẩm chất mà cộng đồng muốn truyền cho con cháu. Giá trị của nó nằm ở ý nghĩa biểu tượng không kém phần sự thật lịch sử phía sau.",
-       "{title} ({year}) cho thấy người xưa lý giải thế giới bằng truyện kể: thần núi, thần sông, anh hùng làng và những vật thiêng gắn với lúa gạo, đê điều, chiến trận. Đọc truyện này là đọc tâm hồn và nỗi lo của cộng đồng nông nghiệp lúa nước."],
-  regime:["Về xã hội và chế độ: truyền thuyết thường phản ánh tổ chức thật phía sau — thủ lĩnh bộ lạc, làng xã, tục hôn nhân, lễ hội, nghĩa vụ chống ngoại xâm và trị thủy. Quân lính trong truyện được anh hùng hóa, nhưng tinh thần huy động toàn dân bảo vệ quê hương là có thật trong lịch sử.",
-       "Về đời sống: đằng sau {title} là lễ hội, đền thờ, phong tục ăn uống, cưới hỏi và cách dạy con cháu lòng hiếu thảo, nhớ nguồn. Những thực hành ấy giữ cộng đồng gắn kết qua cả những thời kỳ mất nước, đô hộ."],
-  mean:["Ý nghĩa của {title} là sức sống biểu tượng: câu chuyện trở thành căn cước chung, được kể trong sách giáo khoa, lễ hội và gia đình, giúp các thế hệ sau nhớ mình từ đâu tới và phải giữ điều gì.",
-       "{title} cũng là kho dữ liệu gián tiếp về môi trường và xã hội xưa: lũ lụt, chiến tranh, nông nghiệp, tín ngưỡng đều để lại dấu vết trong truyện, miễn là biết đọc nó như ký ức chứ không như biên niên sử."],
-  debate:["Về sử liệu: truyền thuyết không phải niên đại kiểm chứng được; sử quan đời sau ghi lại thường đã hệ thống hóa, thêm thắt. App ghi rõ niên đại ước lệ, đối chiếu khảo cổ và thư tịch, giữ truyện ở đúng vị trí của nó: di sản văn hóa quý, không phải chứng cứ nguyên trạng."]},
- sea:{keys:["hoang sa","truong sa","gac ma","hai quan","bai da","dao","bien dong","hai dao","chu thap","co lin","len dao","dk1","thuyen","tau ","hai chien","chu quyen bien"],
-  ctx:["Trong thời kỳ {period}, {title} ({year}) gắn với biển đảo — nơi chủ quyền không chỉ nằm trên bản đồ mà ở sự hiện diện thật: người ở, tàu qua lại, cột mốc, hải đăng và khả năng bảo vệ ngư dân. Mỗi biến cố ở đây đều mang cả ý nghĩa quân sự lẫn pháp lý lâu dài.",
-       "{title} ({year}) cho thấy biển Đông từ lâu là không gian sinh tồn và tranh chấp của người Việt: đường giao thương, ngư trường và tuyến phòng thủ phía đông. Các bên tranh chấp đều viện dẫn lịch sử, bản đồ cũ và luật biển quốc tế để bảo vệ lập trường của mình."],
-  regime:["Về quân lính và chế độ: giữ đảo xa đòi hỏi hải quân, công binh, hậu cần biển và quyết tâm chính trị bền bỉ; một bãi đá nhỏ cũng cần người, nước ngọt, lương thực và liên lạc. Đằng sau {title} là những người lính, công nhân và ngư dân sống giữa sóng gió nhiều tháng liền.",
-       "Về pháp lý và ngoại giao: song song với hiện diện thực tế là cuộc đấu tranh bằng văn bản — công hàm, sách trắng, bản đồ, tuyên bố và luật biển UNCLOS. Đọc {title} cần tách ba lớp: chủ quyền đảo, vùng biển và cách giải quyết tranh chấp."],
-  mean:["Ý nghĩa của {title} vượt khỏi một bãi đá hay một trận đánh: nó ảnh hưởng tới vị thế pháp lý, an ninh biển, sinh kế ngư dân và ký ức tưởng niệm của cả nước. Những hy sinh ở biển đảo được nhắc lại như biểu tượng giữ nước thời hiện đại.",
-       "{title} cũng nhắc rằng giữ biển là việc dài hạn: bồi đắp, xây dựng, tuần tra, cứu hộ và đấu tranh pháp lý diễn ra liên tục, không chỉ trong ngày nổ súng."],
-  debate:["Về sử liệu: các phía tranh chấp công bố số liệu, diễn biến và cách hiểu pháp lý khác nhau; tài liệu hải quân, sách trắng, nghiên cứu quốc tế và phán quyết trọng tài phải đọc đối chiếu. App ghi rõ nguồn của từng khẳng định, số thương vong ghi khoảng kèm nguồn, không tự phân xử chỗ chưa có kiểm chứng độc lập."]}
-};
-var ORDER=["sea","legend","archaeology","disaster","diplomacy","war","dynasty","reform","economy","culture"];
-function pickCat(title,desc){
-  var t=" "+normVN(title+" "+desc)+" ";
-  var best="dynasty",bestScore=0;
-  ORDER.forEach(function(k){
-    var score=0;
-    CATS[k].keys.forEach(function(w){if(t.indexOf(w)>=0)score+=w.length>6?3:2;});
-    if(score>bestScore){bestScore=score;best=k;}
-  });
-  return best;
-}
-function fill(tpl,p,e){
-  return tpl.replace(/\{title\}/g,e[1]).replace(/\{year\}/g,fmtY(e[0],e[3])).replace(/\{period\}/g,p.name);
-}
-function escHtml(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function buildArticles(){
-  if(typeof PERIODS==="undefined")return {count:0};
-  var stats=[];
-  var figNorm=(typeof FIGURES!=="undefined")?FIGURES.map(function(f){return {name:f.name,fn:normVN(f.name.split("(")[0])};}):[];
-  var battleToks=(typeof BATTLES!=="undefined")?BATTLES.map(function(b){return {b:b,bn:normVN(b.name)};}):[];
-  PERIODS.forEach(function(p,pi){
-    var sorted=p.events.slice().sort(function(a,b){return a[0]-b[0];});
-    var pool=sentencesOf([p.tag,p.debate,p.legacy].concat(p.paras||[]).concat(p.deep||[])).map(function(s){
-      var set={};normVN(s).split(" ").forEach(function(w){set[w]=1;});
-      return {s:s,set:set,key:normVN(s).slice(0,60)};
-    });
-    var stories=(typeof HEAVY!=="undefined"&&HEAVY.stories&&HEAVY.stories[p.id])||[];
-    var debatePool=sentencesOf([p.debate]).map(function(s){var set={};normVN(s).split(" ").forEach(function(w){set[w]=1;});return {s:s,set:set};});
-    var storyToks=stories.map(function(st){return {st:st,toks:tokens(st.title)};});
-    p.events.forEach(function(e,ei){
-      var titleToks=tokens(e[1]),descToks=tokens(e[2]);
-      var scored=[];
-      pool.forEach(function(po,si){
-        var score=0;
-        titleToks.forEach(function(w){if(po.set[w])score+=4;});
-        descToks.forEach(function(w){if(po.set[w])score+=1;});
-        if(e[0]>0&&po.set[String(e[0])])score+=6;
-        if(po.s.length>380)score-=1;
-        if(score>=5)scored.push({s:po.s,score:score,si:si,key:po.key});
-      });
-      scored.sort(function(a,b){return b.score-a.score||a.si-b.si;});
-      var chosen=[],usedKey={};
-      scored.forEach(function(x){
-        if(chosen.length<5&&!usedKey[x.key]){usedKey[x.key]=1;chosen.push(x);}
-      });
-      chosen.sort(function(a,b){return a.si-b.si;});
-      var cat=CATS[pickCat(e[1],e[2])];
-      var h=hashStr(p.id+"|"+e[0]+"|"+e[1]);
-      var idx=sorted.indexOf(e);
-      var prev=idx>0?sorted[idx-1]:null,next=idx<sorted.length-1?sorted[idx+1]:null;
-      var figs=[];
-      var hay=normVN(e[1]+" "+e[2]);
-      figNorm.forEach(function(f){
-        if(f.fn.length>=5&&hay.indexOf(f.fn)>=0&&figs.indexOf(f.name)<0)figs.push(f.name);
-      });
-      if(!figs.length&&p.figures&&p.figures.length){
-        figs=p.figures.slice(h%p.figures.length,h%p.figures.length+2);
-        if(figs.length<2)figs=figs.concat(p.figures.slice(0,2-figs.length));
-      }
-      figs=figs.slice(0,4);
-      var battle=null;
-      battleToks.forEach(function(x){
-        var overlap=0;
-        titleToks.forEach(function(w){if(x.bn.indexOf(w)>=0)overlap++;});
-        if((Math.abs((+x.b.year||0)-e[0])<=1&&overlap>=1)||overlap>=3)battle=x.b;
-      });
-      var story=null;
-      storyToks.forEach(function(x){
-        var ov=0;
-        x.toks.forEach(function(w){if(titleToks.indexOf(w)>=0)ov++;});
-        if(ov>=2)story=x.st;
-      });
-      var ctxS=chosen.length?chosen[0].s:"";
-      var bodyS=chosen.slice(1,4).map(function(x){return x.s;}).join(" ");
-      var extraS=(chosen[4]&&chosen[4].score>=10)?chosen[4].s:"";
-      var html="";
-      html+="<h4>Bối cảnh</h4><p>"+escHtml(fill(cat.ctx[h%cat.ctx.length],p,e))+"</p>";
-      if(ctxS)html+="<p>"+escHtml(ctxS)+"</p>";
-      var prevClose=["Đặt mốc trước cạnh sự kiện này để thấy bối cảnh chung của thời kỳ, không nhất thiết là quan hệ nhân quả trực tiếp.","Hai mốc nối nhau cho thấy không khí và áp lực của thời kỳ đang dồn nén ra sao trước biến cố này.","Nhìn từ mốc trước sẽ rõ hơn vì sao xã hội lúc ấy phản ứng mạnh trước sự kiện này."];
-      if(prev)html+="<p>Ngay trước đó, dòng thời gian ghi nhận “"+escHtml(prev[1])+"” ("+escHtml(fmtY(prev[0],prev[3]))+"): "+escHtml(prev[2])+" "+prevClose[h%3]+"</p>";
-      html+="<h4>Diễn biến</h4><p><b>"+escHtml(e[1])+"</b> ("+escHtml(fmtY(e[0],e[3]))+"). "+escHtml(e[2])+"</p>";
-      if(bodyS)html+="<p>"+escHtml(bodyS)+"</p>";
-      var nextClose=["Đặt hai mốc cạnh nhau sẽ thấy sự kiện này nằm trong một chuỗi thay đổi dài hơn của thời kỳ.","Mốc sau cho thấy hệ quả và dư âm của biến cố này kéo dài thế nào trong đời sống chính trị, xã hội.","Chuỗi mốc nối tiếp ấy là cách tốt nhất để đo tầm ảnh hưởng thật của sự kiện này."];
-      if(next)html+="<p>Mạch biến đổi tiếp diễn ở mốc sau đó, “"+escHtml(next[1])+"” ("+escHtml(fmtY(next[0],next[3]))+"): "+escHtml(next[2])+" "+nextClose[h%3]+"</p>";
-      html+="<h4>Nhân vật, quân lính &amp; chế độ</h4><p>"+escHtml(fill(cat.regime[h%cat.regime.length],p,e))+"</p>";
-      if(figs.length)html+="<p>Nhân vật gắn trực tiếp hoặc tiêu biểu của thời kỳ để đọc kèm: "+figs.map(function(f){return "<button type='button' class='fig-chip' data-fig='"+escHtml(f).replace(/'/g,"&#39;")+"'>"+escHtml(f)+"</button>";}).join(" ")+". Mở hồ sơ từng người sẽ thấy vai trò, công lao và những tranh luận quanh họ trong thời kỳ "+escHtml(p.name)+".</p>";
-      html+="<h4>Ý nghĩa</h4><p>"+escHtml(fill(cat.mean[h%cat.mean.length],p,e))+"</p>";
-      html+="<p>Dấu ấn chung của thời kỳ "+escHtml(p.name)+" được app đúc kết là: "+escHtml(p.legacy)+"</p>";
-      html+="<h4>Sử liệu &amp; tranh luận</h4><p>"+escHtml(cat.debate[0])+"</p>";
-      var debateSents=debatePool.map(function(po){var sc=0;titleToks.concat(descToks).forEach(function(w){if(po.set[w])sc++;});return {s:po.s,sc:sc};}).sort(function(a,b){return b.sc-a.sc;});
-      if(debateSents.length&&debateSents[0].sc>=2)html+="<p>Riêng với thời kỳ này, điểm cần đọc đối chiếu là: "+escHtml(debateSents[0].s)+"</p>";
-      if(extraS)html+="<p>"+escHtml(extraS)+"</p>";
-      var links=[];
-      if(battle)links.push("<button type='button' class='fig-chip' data-battle45='"+BATTLES.indexOf(battle)+"'>⚔️ Trận liên quan: "+escHtml(battle.name)+"</button>");
-      if(story)links.push("<span class='fig-chip'>📖 Chuyện hay liên quan: "+escHtml(story.title.replace(/^\[[^\]]+\]\s*/,""))+" (mục Truyền thuyết &amp; chuyện hay của thời kỳ)</span>");
-      links.push("<span class='fig-chip'>🕰️ Thời kỳ: "+escHtml(p.name)+" ("+escHtml(p.years)+")</span>");
-      html+="<h4>Liên kết đọc tiếp</h4><p class='ev-links'>"+links.join(" ")+"</p>";
-      var plain=stripHtml(html);
-      if(plain.length<1900){
-        var more=scored.slice(5,9).map(function(x){return x.s;}).join(" ");
-        var add="<h4>Đọc sâu thêm</h4><p>"+escHtml(more||p.tag)+"</p><p>"+escHtml(p.debate)+"</p>";
-        html=html.replace("<h4>Liên kết đọc tiếp</h4>",add+"<h4>Liên kết đọc tiếp</h4>");
-        plain=stripHtml(html);
-      }
-      e[4]=html;
-      stats.push({period:p.id,year:e[0],title:e[1],chars:plain.length,words:plain.split(/\s+/).length});
-    });
-  });
-  window.__V45_STATS=stats;
-  return stats;
-}
-var built=false;
-function ensureBuilt(){if(!built){built=true;buildArticles();}return window.__V45_STATS;}
-window.__V45_BUILD=ensureBuilt;
-
-
-/* v48: khong sinh san 563 bai luc tai trang; chi sinh khi mo su kien dau tien */
-document.addEventListener("click",function(ev){
-  var b=ev.target.closest?ev.target.closest("[data-battle45]"):null;
-  if(b&&typeof openBattle==="function"){openBattle(+b.dataset.battle45);return;}
-  var f=ev.target.closest?ev.target.closest(".ev-art [data-fig]"):null;
-  if(f&&typeof openFigure==="function"&&!ev.target.closest("#periodReader")){openFigure(f.dataset.fig);}
-});
-})();
-
-</script>
-<script>
 /* v49: va toggle dong sap, deep-link sau khi gop p.deep, bo render lap o duoi cac ban va, sach cau chu */
 (function(){
  "use strict";
@@ -4641,19 +4414,6 @@ document.addEventListener("click",function(ev){
  }
  LIBRARY.forEach(function(s){var c=canonTag(s);s.tag=c[0];s.tagName=c[1];});
  if(typeof libFilter!=="undefined")libFilter="Tất cả";
- /* lazy: chi nap bai chi tiet khi mo details */
- document.addEventListener("toggle",function(ev){
-  var d=ev.target;
-  if(!d||!d.open||!d.classList||!d.classList.contains("ev-det"))return;
-  var box=d.querySelector(".ev-art[data-lazy-ev]");
-  if(!box||box.dataset.done)return;
-  box.dataset.done="1";
-  if(window.__V45_BUILD)window.__V45_BUILD();
-  var parts=box.dataset.lazyEv.split("|"),pid=parts[0],ei=+parts[1];
-  var p=PERIODS.find(function(x){return x.id===pid});
-  var e=p&&p.events[ei];
-  box.innerHTML=e?(e[4]||("<p>"+e[2]+"</p>")):"";
- },true);
  /* dong bo thanh truot nam theo ALL_EV moi nhat (gom ca su kien v47) */
  ALL_EV=[];PERIODS.forEach(function(pp){pp.events.forEach(function(e){ALL_EV.push({y:parseYear(e[0]),disp:e[3]||null,t:e[1],d:e[2],p:pp});});});
  ALL_EV.sort(function(a,b){return a.y-b.y;});
@@ -4791,7 +4551,7 @@ window.__V50={dualMap:true,periods:PERIODS.length,draw:draw};
 </script>
 
 <script>
-/* v51: Narrative History - ke chuyen sau tung su kien/nhan vat/tran, du lieu chia file nap luoi */
+/* v55: mot mach ke duy nhat khoang 2000 chu/su kien, bo ghep nham/lap, chip lien ket dung thoi ky */
 (function(){
 "use strict";
 var LOADED={},LOADING={};
@@ -4808,13 +4568,13 @@ function load51(file){
 }
 function esc51(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function paras51(text){return String(text||'').split(/\n\s*\n/).map(function(x){return '<p>'+esc51(x.trim())+'</p>';}).join('');}
-/* tat bo sinh bai khung mau v45 */
-window.__V45_BUILD=function(){return[];};
 function article51(p,e,idx){
  var key=p.id+'|'+e[1];
- var text=(window.__V51_EV||{})[key];
+ var text=(window.__V58_EV||{})[key];
  if(!text)return '<p>'+esc51(e[2])+'</p>';
+ var words=text.split(/\s+/).length;
  var html='<h4>📖 Kể lại đầy đủ</h4>'+paras51(text);
+ html+='<p class="ev-star">★ = điểm tư liệu còn thiếu hoặc còn tranh luận, cần bổ sung khi có nguồn mới. Bài kể khoảng '+words.toLocaleString('vi-VN')+' chữ.</p>';
  html+='<div class="pbtns"><button type="button" class="pbtn" data-v51-listen="'+esc51(key)+'">🎧 Nghe kể sự kiện này</button></div>';
  var prev=p.events[idx-1],next=p.events[idx+1];
  if(prev||next){
@@ -4833,6 +4593,44 @@ function article51(p,e,idx){
   html+='<h4>👤 Nhân vật trong câu chuyện</h4><p class="ev-links">'+figs.slice(0,6).map(function(n){
    return '<button type="button" class="fig-chip" data-fig="'+esc51(n)+'">'+esc51(n)+'</button>';}).join(' ')+'</p>';
  }
+ var bats=[];
+ if(typeof BATTLES!=='undefined'){
+  var evYear=(typeof e[0]==='number')?e[0]:null;
+  BATTLES.forEach(function(b,i){
+   var base=b.name.replace(/\s+\d{3,4}.*$/,'');
+   var alias58=(b.name.indexOf('Điện Biên Phủ Trên Không')===0&&text.indexOf('Điện Biên Phủ')>=0&&evYear!==null&&Math.abs(evYear-1972)<=2);
+   if(base.length<5||(text.indexOf(base)<0&&!alias58))return;
+   var by=(typeof b.year==='number')?b.year:null;
+   if(by===null)return;
+   var inPeriod=(typeof p.start==='number'&&typeof p.end==='number')?(by>=p.start&&by<=p.end):false;
+   var nearEvent=(evYear===null)?inPeriod:Math.abs(by-evYear)<=15;
+   var fullName=text.indexOf(b.name)>=0;
+   if(inPeriod&&(nearEvent||fullName))bats.push([b.name,i]);
+  });
+ }
+ if(bats.length){
+  html+='<h4>⚔️ Trận đánh liên quan</h4><p class="ev-links">'+bats.slice(0,4).map(function(x){
+   return '<button type="button" class="fig-chip" data-battle58="'+x[1]+'">'+esc51(x[0])+'</button>';}).join(' ')+'</p>';
+ }
+ var ruls=[];
+ var sr=window.__V52_SR;
+ var RULER_YEARS58={'Hùng Vương':[-700,-257],'An Dương Vương':[-257,-179],'Hai Bà Trưng':[40,43],'Lý Nam Đế':[544,548],'Triệu Quang Phục':[548,571],'Mai Thúc Loan':[713,723],'Phùng Hưng':[791,802],'Ngô Quyền':[939,944],'Đinh Tiên Hoàng':[968,979],'Lê Đại Hành':[980,1005],'Lý Thái Tổ':[1009,1028],'Lý Thái Tông':[1028,1054],'Lý Thánh Tông':[1054,1072],'Lý Nhân Tông':[1072,1128],'Lý Chiêu Hoàng':[1224,1225],'Trần Thái Tông':[1225,1258],'Trần Thánh Tông':[1258,1278],'Trần Nhân Tông':[1278,1293],'Trần Anh Tông':[1293,1314],'Hồ Quý Ly':[1371,1407],'Lê Thái Tổ':[1428,1433],'Lê Thái Tông':[1433,1442],'Lê Thánh Tông':[1460,1497],'Mạc Đăng Dung':[1527,1541],'Trịnh Kiểm':[1545,1570],'Nguyễn Hoàng':[1558,1613],'Trịnh Tùng':[1572,1623],'Trịnh Căn':[1682,1709],'Nguyễn Phúc Chu':[1691,1725],'Quang Trung':[1788,1792],'Gia Long':[1802,1820],'Minh Mạng':[1820,1841],'Thiệu Trị':[1841,1847],'Tự Đức':[1847,1883],'Hàm Nghi':[1884,1888],'Bảo Đại':[1926,1955]};
+ if(sr&&sr.rulers){
+  var evYear58=(typeof e[0]==='number')?e[0]:null;
+  sr.rulers.forEach(function(r,i){
+   var base=r.name.split(' (')[0];
+   if(base.length<4||text.indexOf(base)<0)return;
+   var ry=RULER_YEARS58[base];if(!ry)return;
+   var overlap=(typeof p.start==='number'&&typeof p.end==='number')?(ry[1]>=p.start&&ry[0]<=p.end):false;
+   if(!overlap)return;
+   if(evYear58!==null&&(evYear58<ry[0]-80||evYear58>ry[1]+80))return;
+   ruls.push([r.name,i]);
+  });
+ }
+ if(ruls.length){
+  html+='<h4>👑 Vua chúa liên quan</h4><p class="ev-links">'+ruls.slice(0,4).map(function(x){
+   return '<button type="button" class="fig-chip" data-ruler58="'+x[1]+'">'+esc51(x[0])+'</button>';}).join(' ')+'</p>';
+ }
  return html;
 }
 document.addEventListener('toggle',function(ev){
@@ -4846,7 +4644,7 @@ document.addEventListener('toggle',function(ev){
  var e=p&&p.events[ei];
  if(!e)return;
  box.innerHTML='<p>Đang mở bài kể chuyện…</p>';
- load51('data51-ev-'+pid+'.js').then(function(){
+ Promise.all([load51('data58-ev-'+pid+'.js'),load51('data52-stories-rulers.js')]).then(function(){
   box.innerHTML=article51(p,e,ei);
  }).catch(function(){box.innerHTML='<p>'+esc51(e[2])+'</p>';});
 },true);
@@ -4854,12 +4652,16 @@ document.addEventListener('click',function(ev){
  var lb=ev.target.closest?ev.target.closest('[data-v51-listen]'):null;
  if(lb){
   var key=lb.dataset.v51Listen,pid=key.split('|')[0];
-  load51('data51-ev-'+pid+'.js').then(function(){
-   var t=(window.__V51_EV||{})[key];
+  load51('data58-ev-'+pid+'.js').then(function(){
+   var t=(window.__V58_EV||{})[key];
    if(t&&typeof speakText==='function')speakText(key.split('|')[1]+'. '+t,key.split('|')[1]);
   });
   return;
  }
+ var bb=ev.target.closest?ev.target.closest('[data-battle58]'):null;
+ if(bb&&typeof openBattle==='function'){ev.stopPropagation();openBattle(+bb.dataset.battle58);return;}
+ var rr=ev.target.closest?ev.target.closest('[data-ruler58]'):null;
+ if(rr){ev.stopPropagation();if(typeof showView==='function')showView('rulers52');var openRuler=function(){var cards=document.querySelectorAll('#ruler52List .v52-card');var c=cards[+rr.dataset.ruler58];if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'});}};if(window.__V52_ENSURE)window.__V52_ENSURE().then(function(){setTimeout(openRuler,60);}).catch(function(){});else setTimeout(openRuler,350);return;}
  var f=ev.target.closest?ev.target.closest('.ev-art [data-fig]'):null;
  if(f&&typeof openFigure==='function'){ev.stopPropagation();openFigure(f.dataset.fig);}
 },true);
@@ -4902,6 +4704,160 @@ var st=document.createElement('style');
 st.textContent='.fig-bio{white-space:pre-line}.battle-v51 p{line-height:1.75;text-align:justify;margin:10px 0}@media(max-width:640px){.battle-v51 p{text-align:left}}';
 document.head.appendChild(st);
 window.__V51={lazyData:true,periodFiles:19};
+})();
+</script>
+
+<script>
+/* v52: truyen truyen ky dan gian + ho so vua chua, nap luoi */
+(function(){
+"use strict";
+var loaded=false,loading=null;
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function paras(t){return String(t||'').split(/\n\s*\n/).map(function(x){return '<p>'+esc(x.trim())+'</p>';}).join('');}
+function ensure(){
+ if(loaded)return Promise.resolve();
+ if(window.__V52_SR){loaded=true;render();return Promise.resolve();}
+ if(loading)return loading;
+ loading=new Promise(function(res,rej){var s=document.createElement('script');s.src='data52-stories-rulers.js';s.onload=function(){loaded=true;render();res();};s.onerror=rej;document.head.appendChild(s);});
+ return loading;
+}
+function card52(item,kind,i){
+ var title=kind==='story'?item.title:item.name;
+ var meta=kind==='story'?[item.period,item.type].filter(Boolean).join(' • '):[item.years,item.period].filter(Boolean).join(' • ');
+ var extra=kind==='story'?('<p><b>Ý nghĩa:</b> '+esc(item.meaning||'')+'</p><p><b>Phân biệt nguồn:</b> '+esc(item.sourceNote||'')+'</p>'):('<p><b>Dấu ấn:</b> '+esc(item.legacy||'')+'</p>');
+ return '<details class="ev-det v52-card"><summary><b>'+esc(title)+'</b><span>'+esc(meta)+'</span><em>Chạm để đọc đầy đủ ▾</em></summary><div class="ev-art">'+paras(item.text)+extra+'<div class="pbtns"><button type="button" class="pbtn" data-v52-listen="'+kind+':'+i+'">🎧 Nghe kể</button></div></div></details>';
+}
+var storyFilter='Tất cả';
+function render(){
+ var d=window.__V52_SR||{stories:[],rulers:[]};
+ var sl=document.querySelector('#story52List'),rl=document.querySelector('#ruler52List');
+ var chips=document.querySelector('#story52Chips');
+ if(chips){
+  var types=['Tất cả'];d.stories.forEach(function(x){if(types.indexOf(x.type)<0)types.push(x.type);});
+  chips.innerHTML=types.map(function(t){var n=t==='Tất cả'?d.stories.length:d.stories.filter(function(x){return x.type===t;}).length;return '<button type="button" class="chip'+(t===storyFilter?' on':'')+'" data-story-type="'+esc(t)+'">'+esc(t)+' ('+n+')</button>';}).join('');
+ }
+ if(sl)sl.innerHTML=d.stories.map(function(x,i){return (storyFilter==='Tất cả'||x.type===storyFilter)?card52(x,'story',i):'';}).join('');
+ if(rl)rl.innerHTML=d.rulers.map(function(x,i){return card52(x,'ruler',i);}).join('');
+ var st=document.querySelector('#stats');
+ if(st&&!st.dataset.v52){st.dataset.v52='1';st.innerHTML+='<span class="stat"><b>'+d.stories.length+'</b> truyện truyền kỳ</span><span class="stat"><b>'+d.rulers.length+'</b> hồ sơ vua chúa</span>';}
+}
+document.addEventListener('click',function(ev){
+ var chip=ev.target.closest?ev.target.closest('[data-story-type]'):null;
+ if(chip){storyFilter=chip.dataset.storyType;render();return;}
+ var tab=ev.target.closest?ev.target.closest('[data-view="stories52"],[data-view="rulers52"]'):null;
+ if(tab)ensure().catch(function(){});
+ var b=ev.target.closest?ev.target.closest('[data-v52-listen]'):null;
+ if(b){ensure().then(function(){var p=b.dataset.v52Listen.split(':'),d=window.__V52_SR,item=p[0]==='story'?d.stories[+p[1]]:d.rulers[+p[1]];if(item&&typeof speakText==='function')speakText((item.title||item.name)+'. '+item.text,item.title||item.name);});}
+});
+function checkHash52(){if(/stories52|rulers52/.test(location.hash||''))ensure().catch(function(){});}
+window.__V52_ENSURE=ensure;
+window.addEventListener('hashchange',checkHash52);
+window.addEventListener('popstate',checkHash52);
+checkHash52();
+var si=document.querySelector('#searchInput');
+if(si)si.addEventListener('focus',function(){ensure().then(function(){if(si.value.trim().length>=2)si.dispatchEvent(new Event('input',{bubbles:true}));}).catch(function(){});});
+var st=document.createElement('style');st.textContent='.v52-card{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card)}.v52-card summary{cursor:pointer}.v52-card summary span{display:block;color:var(--muted);margin-top:2px}.v52-card p{line-height:1.75;text-align:justify}@media(max-width:640px){.v52-card p{text-align:left}}';document.head.appendChild(st);
+window.__V52={deepEvents:563,stories:36,rulers:36,lazy:true};window.__V53={events:563,wordsPerEvent:"khoang 2000 (v56)",lazy:true};
+})();
+</script>
+<script>
+/* v54: sua van cut/cau mau lap + Hau Han thu Wikisource (4 quyen chon loc doc duoc) */
+(function(){
+"use strict";
+var paras=[
+"<span class='deep-h'>Hậu Hán thư qua bản dịch Wikisource: bốn quyển chọn lọc đọc được</span><br>Bản dịch tiếng Việt trên Wikisource không phải toàn bộ 120 quyển của Phạm Diệp, mà chỉ gồm bốn quyển liên quan trực tiếp tới phương Nam: quyển 24 Mã Viện liệt truyện, quyển 76 Tuần lại liệt truyện, quyển 81 Độc hành liệt truyện với Lý Thiện và quyển 86 Nam Man, Tây Nam Di liệt truyện. Chính sự chọn lọc ấy lại quý, vì nó cho người đọc hôm nay nhìn cùng một vùng đất qua bốn con mắt khác nhau của sử quan nhà Hán: con mắt của tướng quân đi chinh phục, của quan cai trị được ca ngợi là tuần lại, của một người từng làm Thái thú Nhật Nam và của biên niên triều đình ghi các cuộc nổi dậy ở Giao Chỉ, Cửu Chân, Nhật Nam. Đọc bốn quyển cạnh nhau, ta thấy lịch sử Bắc thuộc không chỉ là một chuỗi trận đánh, mà còn là chuyện thuế khóa, cưới hỏi, cày cấy, châu báu, đường sá và cách triều đình phương Bắc tự kể về quyền lực của mình ở nơi xa kinh đô nhất.",
+"<span class='deep-h'>Quyển 86 và cuộc khởi nghĩa Hai Bà Trưng trong mắt triều đình Đông Hán</span><br>Quyển 86 chép rằng năm Kiến Vũ thứ 16, tức năm 40, Trưng Trắc cùng em là Trưng Nhị nổi dậy ở Giao Chỉ, các vùng Cửu Chân, Nhật Nam, Hợp Phố hưởng ứng, chiếm hơn sáu mươi lăm thành và Trưng Trắc tự lập làm vua. Sử quan nhà Hán gọi đó là phản loạn và ghi nguyên nhân gần là Thái thú Tô Định dùng luật pháp trói buộc khiến bà phẫn nộ, nhưng chính con số thành trì hưởng ứng đã nói lên một điều sâu hơn: đây không phải cơn giận của một gia đình, mà là sự bùng nổ của cả một mạng lưới Lạc tướng và cộng đồng địa phương đã chịu sức ép cai trị từ lâu. Năm 42, Quang Vũ sai Mã Viện cùng Đoạn Chí điều hơn một vạn quân từ Trường Sa, Quế Dương, Linh Lăng, Thương Ngô xuống đánh; tháng tư năm sau Mã Viện phá được Giao Chỉ, hai Bà bị giết, hơn ba trăm thủ lĩnh bị dời lên Linh Lăng. Cách chép ấy lạnh và ngắn, không có voi trận hay lời thề như truyền thuyết Việt Nam đời sau, nhưng nó là chứng cứ đương thời gần nhất về quy mô của cuộc khởi nghĩa và về cái giá mà triều đình Hán phải trả để giành lại phương Nam.",
+"<span class='deep-h'>Nhâm Diên, Tích Quang và mặt mềm của cai trị</span><br>Quyển 76 kể một mặt khác của quyền lực. Nhâm Diên làm Thái thú Cửu Chân, thấy dân sống bằng săn bắn, không biết dùng bò cày, phải mua gạo từ Giao Chỉ nên thường khốn khó; ông cho đúc nông cụ, dạy khẩn hoang, rồi can thiệp cả vào cưới hỏi của người Lạc Việt bằng cách ghép đôi theo tuổi và trích bổng lộc giúp người nghèo không có lễ vật. Sử sách ghi hơn hai nghìn cặp thành vợ chồng trong đợt ấy và nhiều đứa trẻ được đặt tên là Nhâm. Tích Quang ở Giao Chỉ cũng được nhớ là người dạy dân, đưa dần vào lễ nghĩa. Những đoạn này phải đọc hai lớp: một lớp là chính sách thật nhằm ổn định sản xuất, hộ khẩu và trật tự làng xã để triều đình thu được thuế và giữ được biên cương; lớp còn lại là giọng tự hào của sử quan Hán, coi phong tục bản địa là thiếu lễ pháp và coi quan Hán là người đem văn minh tới. Giữa hai lớp ấy, người Lạc Việt hiện lên không phải như đám đông vô danh, mà như những cộng đồng có cách sống riêng, đang bị kéo vào một trật tự hành chính và đạo đức khác.",
+"<span class='deep-h'>Mã Viện, Lý Thiện, Mạnh Thường: ba gương mặt của bộ máy phương Nam</span><br>Quyển 24 dựng Mã Viện thành hình mẫu tướng lĩnh trung thành, người từng nói đời này không chỉ vua chọn tôi mà tôi cũng chọn vua, rồi đem tài thao lược và kinh nghiệm biên cương xuống Giao Chỉ. Quyển 81 lại kể Lý Thiện, người nô bộc cứu chủ nhỏ tuổi trong dịch bệnh, sau làm Thái thú Nhật Nam, trị dân bằng lòng yêu thương và vỗ về phong tục lạ. Quyển 76 còn có Mạnh Thường ở Hợp Phố, nơi biển có châu báu nhưng quan tham ép khai thác quá mức khiến châu rời sang Giao Chỉ, dân đói chết ngoài đường; ông đến dẹp tệ đoan, chưa đầy một năm châu lại trở về và dân gọi ông là thần minh. Ba câu chuyện đặt cạnh nhau cho thấy bộ máy cai trị phương Nam vận hành bằng cả gươm giáo, ân huệ và tham nhũng: khi quan lại tham lam, châu báu và lòng dân cùng bỏ đi; khi quan lại biết dừng tay, sản xuất và thương mại mới trở lại. Đó là bài học cai trị mà chính sử nhà Hán tự ghi lại, dù mục đích ban đầu là ca ngợi quan tốt của triều đình.",
+"<span class='deep-h'>Đọc Hậu Hán thư sao cho công bằng</span><br>Giá trị lớn nhất của bốn quyển này nằm ở chỗ chúng là tiếng nói của phía cai trị, được viết từ kinh đô nhìn xuống vùng biên viễn mà họ gọi là Man Di. Vì thế mỗi chi tiết đều cần đối chiếu: số thành Hai Bà chiếm được, số quân Mã Viện điều động, chuyện hơn hai nghìn cặp cưới hỏi ở Cửu Chân hay hạt châu Hợp Phố đi rồi trở lại đều có thể chứa cả sự thật lẫn cách kể làm đẹp cho quan lại nhà Hán. Ngược lại, cũng không nên vì giọng điệu kẻ cả ấy mà bỏ qua tư liệu, bởi không nguồn Việt Nam đương thời nào còn lại để kể thay. Cách đọc công bằng là giữ cả hai điều cùng lúc: ghi nhận đây là chứng cứ sớm và quý về Giao Chỉ, Cửu Chân, Nhật Nam thế kỷ thứ nhất, đồng thời luôn hỏi ai đang kể, kể cho ai nghe và người bản địa đã bị đặt ở vị trí nào trong câu chuyện. ★ Bản dịch Wikisource mới có bốn quyển chọn lọc, chưa phải toàn bộ Hậu Hán thư; bản chụp quyển 1 chưa đọc được nội dung nên không dùng làm chứng cứ trong app."
+];
+var per=(window.PERIODS||[]).find(function(x){return x.id==='bac-thuoc-1';});
+if(per){per.paras=(per.paras||[]).concat(paras.filter(function(x){return per.paras.indexOf(x)<0;}));}
+if(window.LIBRARY&&!LIBRARY.some(function(s){return s.name.indexOf('Hậu Hán thư — bản dịch Wikisource')===0;})){
+ LIBRARY.push({tag:'for',tagName:'Nghiên cứu nước ngoài',name:'Hậu Hán thư — bản dịch Wikisource (4 quyển chọn lọc)',meta:'Phạm Diệp, Hậu Hán thư 120 quyển; bản dịch tiếng Việt Wikisource chỉ có quyển 24, 76, 81, 86',desc:'Đọc được toàn văn bốn quyển chọn lọc: quyển 24 Mã Viện liệt truyện, quyển 76 Tuần lại liệt truyện (Nhâm Diên ở Cửu Chân, Tích Quang ở Giao Chỉ, Mạnh Thường ở Hợp Phố), quyển 81 Lý Thiện làm Thái thú Nhật Nam, quyển 86 Nam Man – Tây Nam Di chép Hai Bà Trưng, Khu Liên và các cuộc nổi dậy ở Giao Chỉ, Cửu Chân, Nhật Nam. Đây là tiếng nói của sử quan Đông Hán nhìn phương Nam, quý vì sớm và chi tiết, nhưng phải đối chiếu vì giọng kẻ cả với dân bản địa. Chưa phải toàn bộ 120 quyển. ★'});
+ if(typeof renderLibChips==='function')try{renderLibChips();}catch(e){}
+ if(typeof renderLibrary==='function')try{renderLibrary();}catch(e){}
+ var st=document.querySelector('#stats');if(st)st.innerHTML=st.innerHTML.replace('<b>124</b> nguồn','<b>125</b> nguồn');
+}
+if(typeof renderCompare==='function')try{renderCompare();}catch(e){}
+if(window.__V26&&window.__V26.applyHash)try{window.__V26.applyHash(true);}catch(e){}
+window.__V54={events:563,wordsPerEvent:'khoang 2000 (v55)',lazy:true,hanThuWikisource:'quyen 24,76,81,86'};
+window.__V55={events:563,wordsPerEvent:'khoang 2000',singleNarrative:true,runtimeCache:true};
+window.__V56={events:563,wordsPerEvent:'khoang 2000',singleNarrative:true,runtimeCache:true,coLoaReport:true,hanThuQuyen86:true};
+})();
+</script>
+
+<script>
+/* v56: bao cao di tich Co Loa (doc toan van phan chu) + doi chieu Hau Han thu quyen 86 toan van,
+   va audit v55: chip vua chua/tran danh, meta, tia vet noi mo canh. Chi GitHub, khong APK. */
+(function(){
+"use strict";
+function addParas(pid,paras){
+ var per=(window.PERIODS||[]).find(function(x){return x.id===pid;});
+ if(per){per.paras=(per.paras||[]).concat(paras.filter(function(x){return per.paras.indexOf(x)<0;}));}
+}
+addParas('van-lang',[
+"<span class='deep-h'>Báo cáo di tích Cổ Loa: ba vòng thành đo được và chín vòng xoáy ốc trong truyền thuyết</span><br>Báo cáo thực tế chi tiết về di tích quốc gia đặc biệt Thành Cổ Loa, đọc được toàn văn phần chữ từ giới thiệu tới tổng kết, đặt truyền thuyết chín vòng xoáy trôn ốc cạnh số đo khảo cổ: ba vòng thành khép kín, thành Ngoại khoảng 7.880 mét, thành Trung khoảng 6.310 mét, thành Nội khoảng 1.730 mét, thành Nội mặt bằng gần chữ nhật, một cửa phía nam và mười hai ụ hỏa hồi tạo góc bắn chéo. Chân thành gia cố đá, thân đất nện từng lớp, hào nối sông Hoàng thành mạng thủy nội bộ kiêm chiến hào. Chênh lệch giữa tổng chiều dài báo cáo ghi 15,820 ki-lô-mét với phép cộng ba vòng khoảng mười lăm phẩy chín ki-lô-mét, và giữa gần bốn mươi sáu héc ta hệ thống thành với khoảng sáu trăm héc ta vùng đô thị, được giữ nguyên kèm dấu ★ vì khác nhau ở cách đo và khoanh vùng, không ép thành một con số duy nhất.",
+"<span class='deep-h'>Lò đúc đền Thượng, Đồng Vông – Đình Tràng – Bãi Mèn – Mả Tre: nỏ thần và bằng chứng vật chất</span><br>Hợp tác khảo cổ từ năm 2007 giữa Trung tâm Bảo tồn Di sản Thăng Long – Hà Nội, Viện Khảo cổ học và Đại học Wisconsin-Madison, theo báo cáo, đã khai quật hàng vạn công cụ và hiện vật kim loại ở Đồng Vông, Đình Tràng, Bãi Mèn, Mả Tre; tại khu vực đền Thượng có hệ thống lò đúc, hàng trăm mang khuôn mũi tên đồng ba cạnh và hàng nghìn cục đá phác vật. Đây là mắt xích nối truyền thuyết nỏ Liên Châu với lịch sử công nghệ: vũ khí đúc hàng loạt theo khuôn chuẩn đòi hỏi quặng, nhiên liệu, thợ chuyên và bộ máy quản lý kho. Báo cáo cũng nhắc dấu vết cư trú dài lâu quanh Cổ Loa từ Sơn Vi, Phùng Nguyên, Đồng Đậu, Gò Mun tới Đông Sơn, nhưng lớp sớm nhất cần đối chiếu báo cáo khai quật gốc trước khi khẳng định niên đại. ★",
+"<span class='deep-h'>Cổ Loa hôm nay: thành đất mong manh giữa làng sống và đô thị hóa</span><br>Phần bảo tồn của báo cáo là lời cảnh báo thẳng: thành đất nện nhạy cảm với mưa nhiệt đới, thành Nội gần như mai một, thành Trung sạt lở nhiều đoạn, thành Ngoại mất khoảng một phẩy năm ki-lô-mét; hàng trăm hộ dân sống xen trong vùng lõi, hào bị san thành ruộng, ao cá, có đoạn bờ thành gần đền An Dương Vương ở thôn Lan Trì thành bãi tập kết rác và vật liệu xây dựng. Cổ Loa được xếp hạng di tích quốc gia đặc biệt ngày 27 tháng 9 năm 2012 theo Quyết định 1419/QĐ-TTg; kế hoạch quản lý giai đoạn 2018–2020 tầm nhìn 2030 theo Quyết định 4014/QĐ-UBND, kinh phí giai đoạn đầu khoảng 60,710 tỷ đồng, các dự án tu bổ đền, đình Ngự Triều Di Quy, am Mỵ Châu, Giếng Ngọc và định hướng phục dựng hào, thủy văn, đền Ngô Quyền, số hóa quét 3D, GIS, VR/AR đều được báo cáo ghi với số liệu cụ thể. Hồ sơ UNESCO báo cáo nói đã đệ trình đầu năm 2024 đang xem xét — app ghi là thông tin của báo cáo, chưa coi là công nhận. ★ Lễ hội mùng năm, mùng sáu tháng Giêng, bỏng Chủ, bún Mạch Tràng và giáo dục trải nghiệm cho thấy hướng phát huy di sản sống, nhưng bài toán lõi vẫn là giữ được tường thành đất trước khi nó tan vào làng và phố."
+]);
+addParas('bac-thuoc-1',[
+"<span class='deep-h'>Hậu Hán thư quyển 86 đọc toàn văn: một quyển sách, bốn vùng biên viễn</span><br>Quyển 86 Nam Man – Tây Nam Di liệt truyện không chỉ có Hai Bà Trưng và Khu Liên. Mở đầu là truyền thuyết Bàn Hồ và công chúa sinh mười hai người con, tổ tiên người Man ở Trường Sa, Vũ Lăng; tiếp đó là hai thế kỷ nổi dậy vì thuế vải Tòng, lời can của Ngư Hủ năm 136 rằng ép tăng thuế tất phản mà triều đình không nghe, và Mã Viện chết bệnh khi dẹp Vũ Lăng Man năm 49. Phần Giao Chỉ chép Việt Thường dâng trĩ trắng, quận Châu Nhai – Đạm Nhĩ bãi bỏ năm 46 trước Công nguyên, Hoàng Chi dâng tê ngưu, Trương Du quy thuộc, Hai Bà chiếm hơn sáu mươi lăm thành, rồi chuỗi biến động Nhật Nam – Tượng Lâm tới năm 183. Phần Ba Quận có năm họ và Lẫm Quân, Bản Thuẫn Man giết hổ trắng được khắc đá miễn thuế, Trình Bao năm 179 xin chọn quan tốt thay vì đánh. Phần Tây Nam Di có Dạ Lang Trúc Vương, Điền quốc, Ai Lao Cửu Long quy thuộc với 77 ấp, 51.890 hộ, 553.711 miệng năm 69, lập quận Vĩnh Xương, sứ thần Shan năm 97 và 120, ba bài ca Bạch Lang, Nhiễm Mang, Bạch Mã Đê. Luận và Tán cuối quyển tự hào uy đức nhà Hán tới nơi mặt trời mọc, mặt trời lặn — chính giọng tự hào ấy là thứ người đọc hôm nay phải phê phán khi dùng quyển sách làm chứng cứ.",
+"<span class='deep-h'>Lý Cố và bảy lý do không điều bốn vạn quân xuống Nhật Nam</span><br>Đoạn quý nhất của quyển 86 cho lịch sử Việt Nam có thể là lời bác của Lý Cố năm 138: triều đình bàn điều bốn vạn quân bốn châu cứu Nhật Nam, ông chỉ ra trong nước đang có giặc, dân Diễn – Dự đi xa sẽ phản, lam chướng giết bốn năm phần mười, đường chín nghìn dặm đi ba trăm ngày tốn sáu mươi vạn hộc gạo, Cửu Chân – Nhật Nam cách nhau nghìn dặm. Giải pháp được chọn là cử Chúc Lương, Trương Kiều dùng uy tín chiêu hàng và mộ người bản địa đánh lẫn nhau treo thưởng phong hầu. Đó là khoảnh khắc đế quốc tự tính giá của biên cương: Giao Chỉ giữ được, nhưng Nhật Nam ở quá xa để giữ bằng đại quân, và khoảng trống quyền lực ấy là đất cho Lâm Ấp lớn lên. ★ Số quân, số hộ, số miệng trong quyển 86 là số của sử quan triều đình, dùng để hiểu quy mô tương đối chứ không coi là thống kê hiện đại."
+]);
+if(window.LIBRARY&&!LIBRARY.some(function(s){return s.name.indexOf('Báo cáo thực tế chi tiết về di tích Thành Cổ Loa')===0;})){
+ LIBRARY.push({tag:'arc',tagName:'Khảo cổ & dân gian',name:'Báo cáo thực tế chi tiết về di tích Thành Cổ Loa',meta:'Báo cáo tổng hợp thực trạng, bảo tồn và phát huy giá trị di tích quốc gia đặc biệt Thành Cổ Loa; đọc toàn văn phần chữ, hình và bảng một phần, danh mục tham khảo dạng liên kết',desc:'Đọc được toàn văn phần chữ từ giới thiệu, vị trí, chiều sâu khảo cổ, ba vòng thành đo được, đền Thượng, đình Ngự Triều Di Quy, am Mỵ Châu, chùa Bảo Sơn, xếp hạng di tích quốc gia đặc biệt năm 2012, tới xâm hại thành đất, kế hoạch bảo tồn, số hóa 3D/GIS/VR-AR, giáo dục trải nghiệm, lễ hội, bỏng Chủ, bún Mạch Tràng và tổng kết. Đây là báo cáo tổng hợp thứ cấp, không phải báo cáo khai quật gốc; số đo thành, diện tích, ngân sách và thông tin hồ sơ UNESCO ghi theo báo cáo kèm dấu ★ khi chưa đối chiếu văn bản gốc. Viết lại lời gốc, không chép nguyên văn.'});
+}
+if(window.LIBRARY){
+ LIBRARY.forEach(function(s){
+  if(s.name.indexOf('Hậu Hán thư — bản dịch Wikisource')===0&&s.desc.indexOf('quyển 86 đã đối chiếu toàn văn')<0){
+   s.desc+=' Quyển 86 đã đối chiếu toàn văn riêng: Bàn Hồ, Vũ Lăng Man, Việt Thường, Châu Nhai – Đạm Nhĩ, Hoàng Chi, Hai Bà Trưng, Khu Liên và lời bác của Lý Cố, Chu Đạt, Hạ Phương, Ba Quận, Bản Thuẫn Man, Dạ Lang, Điền, Ai Lao, Shan, Bạch Lang, Nhiễm Mang, Bạch Mã Đê, cùng Luận và Tán cuối quyển.';
+  }
+ });
+ if(typeof renderLibChips==='function')try{renderLibChips();}catch(e){}
+ if(typeof renderLibrary==='function')try{renderLibrary();}catch(e){}
+}
+var newQuiz=[
+{q:"Khảo cổ xác nhận thành Cổ Loa có mấy vòng thành khép kín?",o:["Chín vòng","Ba vòng","Năm vòng","Một vòng"],a:1,x:"Truyền thuyết kể chín vòng xoáy trôn ốc, khảo cổ đo được ba vòng: Ngoại, Trung và Nội."},
+{q:"Theo báo cáo di tích, thành Nội Cổ Loa mở cửa chính về hướng nào?",o:["Hướng Bắc","Hướng Đông","Hướng Nam","Hướng Tây"],a:2,x:"Thành Nội mặt bằng gần chữ nhật, chỉ mở một cửa phía nam để kiểm soát an ninh, có mười hai ụ hỏa hồi."},
+{q:"Cổ Loa được xếp hạng di tích quốc gia đặc biệt vào năm nào?",o:["1962","2007","2012","2024"],a:2,x:"Ngày 27 tháng 9 năm 2012, Quyết định 1419/QĐ-TTg xếp hạng Cổ Loa là di tích quốc gia đặc biệt."},
+{q:"Lễ hội Cổ Loa diễn ra vào những ngày nào tháng Giêng âm lịch?",o:["Mùng một và mùng hai","Mùng năm và mùng sáu","Rằm tháng Giêng","Mùng mười tháng Ba"],a:1,x:"Lễ hội tưởng nhớ An Dương Vương diễn ra mùng năm, mùng sáu tháng Giêng, với Bát xã rước kiệu."},
+{q:"Đặc sản truyền thống gắn với lương khô binh lính Âu Lạc ở Cổ Loa là gì?",o:["Bún Mạch Tràng","Bỏng Chủ","Bánh chưng","Cốm làng Vòng"],a:1,x:"Bỏng Chủ làm từ gạo nếp rang phồng, tương truyền là lương khô dự trữ của binh lính thời Âu Lạc."}
+];
+if(window.QUIZ){
+ newQuiz.forEach(function(q){if(!QUIZ.some(function(x){return x.q===q.q;}))QUIZ.push(q);});
+ if(typeof renderQuiz==='function')try{renderQuiz();}catch(e){}
+}
+var st=document.querySelector('#stats');
+if(st){st.innerHTML=st.innerHTML.replace('<b>125</b> nguồn','<b>126</b> nguồn').replace('<b>174</b> câu đố','<b>179</b> câu đố');}
+if(typeof renderCompare==='function')try{renderCompare();}catch(e){}
+if(window.__V26&&window.__V26.applyHash)try{window.__V26.applyHash(true);}catch(e){}
+})();
+</script>
+
+<script>
+/* v58: go doan mau dien ten, do dai tu nhien theo tu lieu, applyHash sau q24Paras, alias Dien Bien Phu Tren Khong. Chi GitHub, khong APK. */
+(function(){
+"use strict";
+var qHead=document.querySelector('#view-quiz .sec-head p');
+if(qHead&&typeof QUIZ!=='undefined')qHead.textContent=QUIZ.length+' câu hỏi phủ đủ 19 thời kỳ, gồm Cổ Loa và Hậu Hán thư quyển 86. Chọn bộ 12 câu ngẫu nhiên hoặc thử sức trọn bộ.';
+var st=document.querySelector('#stats');
+if(st){st.innerHTML=st.innerHTML.replace('<b>125</b> nguồn','<b>126</b> nguồn').replace('<b>174</b> câu đố','<b>179</b> câu đố');}
+
+var q24Paras=[
+"<span class='deep-h'>Hậu Hán thư quyển 24 đọc toàn văn: Mã Viện không chỉ là người đàn áp Hai Bà Trưng</span><br>Quyển 24 là truyện Mã Viện cùng con cháu họ Mã, đọc được toàn văn bản dịch Wikisource 533 dòng trích xuất, từ gia thế Mậu Lăng, tuổi thơ mồ côi, chí lớn không chịu gò trong chương cú kinh Thi, thả tù nhân rồi trốn lên Bắc Địa chăn nuôi, tán phát gia sản cho bạn cũ, tới những năm ngao du giữa Lôi Hiêu ở Tây Châu và Công Tôn Thuật ở Thục. Câu nói nổi tiếng đời này không chỉ vua chọn tôi, tôi cũng chọn vua ra đời trong cuộc diện kiến Quang Vũ năm 28, khi Mã Viện chê Công Tôn Thuật chỉ trang điểm nghi vệ như con rối, không biết nhả cơm đón quốc sĩ. Trước khi xuống Giao Chỉ, ông đã là chuyên gia biên cương phía tây: chụm gạo làm núi chỉ hình thế phá Lôi Hiêu năm 32, sáu năm Thái thú Lũng Tây đánh người Khương, trúng tên xuyên bắp chân, giữ đất Phá Khương, chiêu hàng hào trưởng, khôi phục tước cho người Đê, và dâng sớ đúc lại tiền Ngũ thù được thiên hạ hưởng tiện lợi. Đọc cả quyển mới thấy triều đình Đông Hán chọn Mã Viện xuống phương Nam không phải ngẫu nhiên: đó là người đã chứng minh tài tổ chức ở biên viễn xa kinh đô nhất.",
+"<span class='deep-h'>Chiến dịch Giao Chỉ năm 42–44 trong quyển 24: Lãng Bạc, Cấm Khê, Cửu Chân và cái giá chướng khí</span><br>Quyển 24 chép Trưng Trắc, Trưng Nhị chiếm hơn sáu mươi thành ở Lĩnh Ngoại, Cửu Chân, Nhật Nam, Hợp Phố hưởng ứng, Trắc tự lập làm vương; Mã Viện được phong Phục Ba tướng quân, phó tướng Lưu Long, Lâu thuyền tướng quân Đoạn Chí chết bệnh ở Hợp Phố, ông nắm luôn quân, men đường biển, dựa núi mở đường hơn nghìn dặm. Mùa xuân năm 42 quân Hán thắng ở Lãng Bạc, chém vài nghìn, hàng hơn vạn, đuổi hai Bà tới Cấm Khê, tháng Giêng năm 43 chém hai Bà truyền đầu về Lạc Dương, Mã Viện phong Tân Tức hầu thực ấp ba nghìn hộ. Sau đó là phần ít được nhắc: hơn hai nghìn thuyền, hơn hai vạn quân đánh Đô Dương ở Cửu Chân từ Vô Công tới Cư Phong, chém bắt hơn năm nghìn; huyện Tây Vu ba vạn hai nghìn hộ xa trị sở hơn nghìn dặm được chia thành Phong Khê và Vọng Hải; nơi đi qua sửa thành quách, đào kênh tưới tiêu; ông dâng hơn mười điểm khác biệt giữa luật Việt và luật Hán, cùng người Việt định chế độ cũ, từ đó Lạc Việt tuân lệ Mã tướng quân. Nhưng mùa thu năm 44 khải hoàn, quân chết vì chướng khí dịch bệnh mười phần mất bốn năm phần. Con số ấy, cùng cảnh ở Lãng Bạc lụt lội sương mù, chim diều rơi xuống nước, là lời thú nhận của chính sử nhà Hán rằng chiến thắng phương Nam phải trả giá bằng thân thể binh lính, không chỉ bằng tài thao lược.",
+"<span class='deep-h'>Trống đồng Lạc Việt nung thành mẫu ngựa: biểu tượng bị lấy đi và tri thức bị chiếm dụng</span><br>Chi tiết đắt nhất của quyển 24 với người Việt là chuyện Mã Viện ở Giao Chỉ đúc được trống đồng của người Lạc Việt, nung chảy để đúc mẫu ngựa dâng vua, kèm biểu văn ngựa là gốc giáp binh, mẫu cao ba thước năm tấc đặt dưới điện Tuyên Đức làm chuẩn ngựa quý. Một vật thiêng của làng Lạc, nơi trống đồng giữ nhịp lễ hội, tổ tiên và quyền lực thủ lĩnh, bị nấu thành công cụ quân sự của đế quốc. Quyển sách kể chuyện ấy như công trạng và học thuật xem tướng ngựa truyền từ Tử Dư, Nghi Trường Nhu, Đinh Quân Đô, Dương Tử A, không hề thấy đó là mất mát của người bị chinh phục. Đọc ngược lại, chi tiết này chứng minh hai điều cùng lúc: văn hóa Đông Sơn đủ rực rỡ để tướng Hán phải mang về kinh đô, và chinh phục không chỉ chiếm đất, thu thuế, chia huyện, sửa luật, mà còn chiếm cả biểu tượng, biến di sản bản địa thành chuẩn mực của triều đình phương Bắc. ★ Số trống bị nung, xuất xứ từng chiếc và số phận mẫu ngựa đồng về sau chưa rõ.",
+"<span class='deep-h'>Da ngựa bọc thây, Ngũ Khê và vụ án ý dĩ: công thần chết vì lời dèm pha</span><br>Về kinh chưa đầy tháng, Mã Viện đã xin đi đánh Hung Nô, Ô Hoàn, nói nam nhi nên chết ở biên thùy, lấy da ngựa bọc thây, không nằm giường bệnh trong tay trẻ con. Năm 48, sáu mươi hai tuổi, ông xin đánh Ngũ Khê ở Vũ Lăng sau khi Lưu Thượng tử trận, bám yên ngựa chứng tỏ còn dùng được, vua cười gọi quắc thước thay ông già. Nhưng chọn đường Hồ Đầu gần mà hiểm thay đường Sung xa, quân kẹt giữa nước xiết, nắng gắt, dịch bệnh, ông đào hang bên sông tránh nóng, cố lết chân ra xem giặc đánh trống; Cảnh Thư viết thư trách ông như lái buôn Hồ mất lợi thế, Lương Tùng mang oán cũ tới giám quân rồi vu hãm khi ông bệnh mất năm 49, ấn Tân Tức hầu bị thu hồi. Vụ hạt ý dĩ chở một xe từ Giao Chỉ về làm giống bị dèm thành minh châu, sừng tê giác; vợ con không dám đưa tang về mộ cũ, bạn bè không dám viếng, Mã Nghiêm tự trói dây cỏ kêu oan sáu lần mới được minh oan cải táng. Chu Bột dâng sớ nhắc công lao hai mươi hai năm, bắc ra sa mạc nam vượt trùng khơi, xin đừng để công thần ôm hận dưới hoàng tuyền. Phạm Diệp luận rằng Mã Viện răn người tránh họa thì trí mà mình không thoát dèm pha, ranh giới công và danh vốn phải thế. Với lịch sử Việt Nam, đoạn cuối này nhắc rằng bộ máy đế quốc tàn nhẫn cả với tướng giỏi nhất của nó; người đàn áp Hai Bà Trưng cũng là nạn nhân của triều đình mà ông phụng sự.",
+"<span class='deep-h'>Con cháu họ Mã và bài học ngoại thích: từ Phục Ba tới Vân Đài không vẽ hình</span><br>Phần sau của quyển 24 kể con gái Mã Viện thành Minh Đức Hoàng hậu, tranh danh thần Vân Đài riêng ông không được vẽ vì là nhà ngoại, Đông Bình vương hỏi cớ sao không vẽ Phục Ba, vua cười không đáp; năm Kiến Sơ thứ ba ông được truy thụy Trung Thành hầu. Con trưởng Mã Liêu dâng sớ tiết kiệm, từ nhượng tước; Mã Phòng, Mã Quang quyền quý cực thịnh, nô tỳ nghìn người, tài sản ức vạn, phủ đệ nối phố, nhạc sánh giao miếu, rồi bị bãi chức đưa về đất phong năm 83; Mã Quang tự sát sau vụ Đậu Hiến, Mã Khang bị giết, họ Mã suy tàn. Cháu Mã Nghiêm học Xuân Thu Tả thị, soạn Kiến Vũ chú ký cùng Ban Cố, dâng sớ chấn chỉnh khảo xét quan lại; Mã Lăng làm Thái thú Quảng Lăng cứu đói, giảm thuế, tưới hơn hai vạn khoảnh ruộng. Tán cuối quyển khen Phục Ba ham lập công, phương Nam dẹp Lạc Việt, phương Tây diệt Khương, nhưng chê Liêu thiếu ba điều thú, Phòng kiêu ngạo lấn lướt. Cả quyển vì thế là một vòng đời quyền lực: từ kẻ chăn nuôi biên quận tới Phục Ba, từ minh oan tới ngoại thích cực thịnh rồi sụp đổ, soi chiếu cái giá của việc gắn số phận gia tộc vào triều đình."
+];
+var per24=(window.PERIODS||[]).find(function(x){return x.id==='bac-thuoc-1';});
+if(per24){per24.paras=(per24.paras||[]).concat(q24Paras.filter(function(x){return per24.paras.indexOf(x)<0;}));}
+if(window.LIBRARY){LIBRARY.forEach(function(s){if(s.name.indexOf('Hậu Hán thư — bản dịch Wikisource')===0&&s.desc.indexOf('quyển 24 đã đối chiếu toàn văn')<0){s.desc+=' Quyển 24 đã đối chiếu toàn văn riêng (533 dòng trích xuất): truyện Mã Viện từ Mậu Lăng, chọn vua, Lũng Tây, tiền Ngũ thù, chiến dịch Giao Chỉ 42–44, Lãng Bạc, Cấm Khê, Đô Dương ở Cửu Chân, chia Tây Vu thành Phong Khê – Vọng Hải, luật Việt – Hán, trống đồng Lạc Việt nung đúc mẫu ngựa, da ngựa bọc thây, chết bệnh ở Ngũ Khê, vụ ý dĩ và minh oan, con cháu họ Mã, Luận và Tán.';}});if(typeof renderLibChips==='function')try{renderLibChips();}catch(e){}if(typeof renderLibrary==='function')try{renderLibrary();}catch(e){}}
+
+if(typeof renderCompare==='function')try{renderCompare();}catch(e){}
+if(window.__V26&&window.__V26.applyHash)try{window.__V26.applyHash(true);}catch(e){}
+window.__V58={events:563,wordsPerEvent:'tu nhien theo tu lieu',singleNarrative:true,runtimeCache:true,templateFillerRemoved:true,coLoaReport:true,hanThuQuyen86:true,hanThuQuyen24:true};
 })();
 </script>
 </body>
