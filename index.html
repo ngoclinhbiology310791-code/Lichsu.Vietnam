@@ -4686,5 +4686,109 @@ document.addEventListener("click",function(ev){
  window.__V49={periods:PERIODS.length,events:ALL_EV.length,battles:BATTLES.length,figures:FIGURES.length,sources:LIBRARY.length,stories:storyCount,rulers:rulersCount,quiz:QUIZ.length,deepSectionsMerged:deepSections,deepCharsMerged:deepChars,queuedRenders:window.__V48_QUEUE||{}};window.__V48=window.__V49;
 })();
 </script>
+
+<style id="v50-dual-map-css">
+/* v50: hai ban do xua-nay canh nhau, can giua can doi */
+#mapFrame{width:100%;max-width:1040px;margin:0 auto 12px;padding:12px;box-sizing:border-box}
+.dual-head{text-align:center;margin:2px 0 10px}
+.dual-head h3{margin:0;font-family:'Playfair Display',serif;font-size:clamp(1.15rem,2.4vw,1.55rem)}
+.dual-head p{margin:3px 0 0;color:var(--muted);font-size:.86rem}
+.dual-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin:0 auto 10px;max-width:720px}
+.dual-controls select{flex:1;min-width:0;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.dual-controls button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;font-weight:900;cursor:pointer}
+.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin:0 auto;align-items:stretch}
+.dual-card{position:relative;min-width:0;border-radius:20px;overflow:hidden;border:1px solid rgba(217,169,44,.65);background:linear-gradient(165deg,#082f49,#0c4a6e 42%,#155e63 78%,#134e4a);box-shadow:0 16px 36px rgba(36,18,3,.28),inset 0 0 0 1px rgba(255,243,196,.22)}
+.dual-card h4{position:absolute;z-index:6;top:10px;left:0;right:0;margin:0;text-align:center;color:#fff3c4;font-family:'Playfair Display',serif;font-size:clamp(.92rem,2vw,1.2rem);text-shadow:0 2px 8px rgba(0,0,0,.75);pointer-events:none}
+.dual-card h4 small{display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:.64rem;letter-spacing:.08em;color:#fde68a;margin-top:2px}
+.dual-card svg{display:block;width:100%;height:auto;aspect-ratio:300/560}
+.dual-pin{position:absolute;z-index:7;transform:translate(-50%,-50%);width:26px;height:26px;min-width:26px;min-height:26px;padding:0;border-radius:50%;border:2px solid rgba(255,248,220,.96);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.5),0 0 0 3px rgba(255,243,196,.16);cursor:pointer}
+.dual-pin:hover{transform:translate(-50%,-50%) scale(1.16)}
+.dual-pin.on{background:#f59e0b!important;color:#241a05;transform:translate(-50%,-50%) scale(1.32);z-index:8}
+.dual-label{margin:10px auto 0;width:100%;box-sizing:border-box;text-align:center;background:rgba(24,12,3,.9);color:#f7ecd4;border:1px solid var(--gold2);border-radius:16px;padding:11px 14px}
+.dual-label b{font-family:'Playfair Display',serif;font-size:1.05rem}
+.dual-label span{display:block;font-size:.84rem;line-height:1.45;color:#eadfc6;margin-top:2px}
+.dual-label button{margin-top:7px;background:var(--red);color:#fff;border:0;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer}
+.dual-note{text-align:center;color:var(--muted);font-size:.76rem;margin:7px auto 0;max-width:820px;line-height:1.45}
+@media(max-width:760px){#mapFrame{padding:8px}.dual-grid{gap:7px}.dual-card{border-radius:15px}.dual-pin{width:21px;height:21px;min-width:21px;min-height:21px;font-size:9px;border-width:1.5px}.dual-head p{font-size:.78rem}.dual-label{padding:9px}.dual-label span{font-size:.79rem}}
+@media(max-width:380px){.dual-pin{width:19px;height:19px;min-width:19px;min-height:19px;font-size:8px}.dual-card h4{font-size:.82rem}}
+</style>
+<script>
+/* v50: ban do ngay xua song song hanh chinh ngay nay, dung hinh chu S, can giua */
+(function(){
+"use strict";
+var frame=document.getElementById("mapFrame");if(!frame||typeof PERIODS==="undefined")return;
+var LAND="M78 42 L104 22 L142 20 L176 36 L202 62 L196 92 L172 112 L164 142 L178 176 L202 214 L216 258 L210 302 L192 340 L184 382 L192 424 L216 466 L202 508 L166 534 L132 522 L116 488 L104 452 L96 414 L102 374 L116 334 L126 292 L128 248 L116 208 L96 172 L76 138 L66 98 Z";
+var EXT=[.29,.34,.38,.38,.37,.43,.49,.55,.60,.69,.98,.98,.99,.99,.99,.99,.99,.99,.99];
+var SPLIT={10:.47,13:.43,16:.52};
+var CAP=[["Lưu vực sông Hồng",132,92],["Phong Châu",126,84],["Luy Lâu",140,96],["Long Biên",136,94],["Đại La",136,94],["Hoa Lư",132,112],["Thăng Long",136,94],["Thăng Long",136,94],["Tây Đô",126,132],["Thăng Long",136,94],["Thăng Long · Phú Xuân",150,190],["Phú Xuân",150,202],["Huế",150,202],["Hà Nội",136,94],["Hà Nội",136,94],["Việt Bắc",118,66],["Hà Nội · Sài Gòn",150,430],["Hà Nội",136,94],["Hà Nội",136,94]];
+var NOTE=["Cư dân Đông Sơn quanh sông Hồng, sông Mã, sông Cả; chưa có biên giới quốc gia.","Văn Lang – Âu Lạc ở Bắc Bộ và Bắc Trung Bộ; phía nam là các cộng đồng khác.","Giao Chỉ, Cửu Chân, Nhật Nam tới khoảng Quảng Bình; phía nam Champa hình thành.","Vạn Xuân và các thời Bắc thuộc sau: vùng đất tới Bắc Trung Bộ.","Khúc – Dương – Ngô tự chủ ở Bắc Bộ, giáp Champa ở phía nam.","Đại Cồ Việt thống nhất, phía nam tới Quảng Bình.","Nhà Lý mở tới Quảng Bình – Quảng Trị năm 1069.","Nhà Trần mở tới Thừa Thiên Huế, biên giới quanh đèo Hải Vân.","Nhà Hồ mở tới Quảng Nam, rồi thuộc Minh hai mươi năm.","Lê sơ mở đạo Quảng Nam tới Bình Định năm 1471.","Trịnh – Nguyễn chia cắt ở sông Gianh; Đàng Trong mở cõi tới Cửu Long.","Tây Sơn thống nhất thực tế Bắc – Nam, lãnh thổ gần chữ S ngày nay.","Nhà Nguyễn thống nhất, hoàn thiện tới Cà Mau, Hoàng Sa – Trường Sa.","Pháp chia Bắc – Trung – Nam kỳ trong Liên bang Đông Dương.","Việt Nam Dân chủ Cộng hòa tuyên bố độc lập trên toàn lãnh thổ chữ S.","Kháng chiến chống Pháp: vùng tự do và chiến khu xen kẽ, thế da báo.","Hai miền chia cắt ở vĩ tuyến 17, sông Bến Hải.","Thống nhất đất nước năm 1975, lãnh thổ chữ S liền một dải.","Biên giới phía Bắc, Vị Xuyên và Gạc Ma trong chuyên đề 1979–1989."];
+function esc50(t){return String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function islands(labelColor){
+ return '<g fill="#fef3c7" stroke="#92400e" stroke-width="1"><circle cx="258" cy="205" r="4"/><circle cx="270" cy="219" r="3"/><circle cx="262" cy="352" r="4"/><circle cx="248" cy="368" r="3"/></g>'+
+ '<g fill="'+labelColor+'" font-size="11" font-weight="800"><text x="238" y="192">Hoàng Sa</text><text x="232" y="340">Trường Sa</text></g>';
+}
+function sea(id){
+ return '<defs><linearGradient id="sea'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#082f49"/><stop offset=".55" stop-color="#0e5a6d"/><stop offset="1" stop-color="#134e4a"/></linearGradient>'+
+ '<linearGradient id="land'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc96"/><stop offset=".45" stop-color="#d9a92c"/><stop offset="1" stop-color="#b45309"/></linearGradient>'+
+ '<radialGradient id="sun'+id+'"><stop offset="0" stop-color="#fff7cc"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>'+
+ '<clipPath id="clip'+id+'"><path d="'+LAND+'"/></clipPath></defs>'+
+ '<rect width="300" height="560" fill="url(#sea'+id+')"/><circle cx="258" cy="58" r="48" fill="url(#sun'+id+')"/><circle cx="258" cy="58" r="17" fill="#fde68a"/>'+
+ '<g stroke="#bae6fd" stroke-width="2" fill="none" opacity=".32"><path d="M12 150 Q48 136 82 150"/><path d="M218 150 Q256 136 292 150"/><path d="M12 430 Q48 416 82 430"/><path d="M218 492 Q256 478 292 492"/></g>';
+}
+function oldSvg(i){
+ var cut=Math.round(560*EXT[i]),split=SPLIT[i]?Math.round(560*SPLIT[i]):0,cap=CAP[i];
+ var fill=split?'<rect width="300" height="'+split+'" fill="#b91c1c" opacity=".92"/><rect y="'+split+'" width="300" height="'+(cut-split)+'" fill="#1d4ed8" opacity=".92"/><line x1="45" y1="'+split+'" x2="245" y2="'+split+'" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 6"/>':'<rect width="300" height="'+cut+'" fill="url(#landOld)" opacity=".96"/>';
+ return '<svg viewBox="0 0 300 560" role="img" aria-label="Bản đồ lãnh thổ xưa '+esc50(PERIODS[i].name)+'">'+sea("Old")+
+ '<path d="'+LAND+'" fill="rgba(226,232,240,.34)" stroke="rgba(255,243,196,.55)" stroke-width="2" stroke-linejoin="round"/>'+
+ '<g clip-path="url(#clipOld)"><rect width="300" height="560" fill="rgba(148,163,184,.28)"/>'+fill+
+ '<g fill="#14532d" opacity=".5"><path d="M96 112 L116 82 L136 112 Z"/><path d="M126 205 L146 175 L166 205 Z"/><path d="M132 330 L152 300 L172 330 Z"/></g></g>'+
+ '<path d="'+LAND+'" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linejoin="round"/>'+islands("#fff3c4")+
+ '<g><circle cx="'+cap[1]+'" cy="'+cap[2]+'" r="6" fill="#fff7cc" stroke="#7c2d12" stroke-width="2.5"/><path d="M'+cap[1]+' '+(cap[2]-13)+' L'+(cap[1]+4)+' '+(cap[2]-3)+' L'+(cap[1]+14)+' '+(cap[2]-3)+' L'+(cap[1]+6)+' '+(cap[2]+3)+' L'+(cap[1]+9)+' '+(cap[2]+13)+' L'+cap[1]+' '+(cap[2]+7)+' L'+(cap[1]-9)+' '+(cap[2]+13)+' L'+(cap[1]-6)+' '+(cap[2]+3)+' L'+(cap[1]-14)+' '+(cap[2]-3)+' L'+(cap[1]-4)+' '+(cap[2]-3)+' Z" fill="#f59e0b" stroke="#7c2d12"/></g>'+
+ '<text x="18" y="540" fill="#e0f2fe" font-size="12" font-weight="700" opacity=".9">Biển Đông</text></svg>';
+}
+function modernSvg(i){
+ var cap=CAP[i];
+ return '<svg viewBox="0 0 300 560" role="img" aria-label="Bản đồ hành chính Việt Nam ngày nay">'+sea("Now")+
+ '<path d="'+LAND+'" fill="url(#landNow)" stroke="#fff3c4" stroke-width="3" stroke-linejoin="round"/>'+
+ '<g clip-path="url(#clipNow)" fill="none" stroke="rgba(124,45,18,.55)" stroke-width="1.4">'+
+ '<path d="M55 92 H215 M62 132 H205 M78 172 H225 M92 214 H238 M100 258 H244 M98 304 H238 M88 350 H224 M82 398 H220 M88 446 H232 M104 492 H226"/>'+
+ '<path d="M112 18 V150 M150 22 V190 M132 150 V330 M168 190 V410 M126 330 V535 M166 390 V530"/>'+
+ '<path d="M50 176 H245 M70 382 H240" stroke="#7c2d12" stroke-width="3" stroke-dasharray="8 6"/></g>'+
+ '<g fill="#14532d" opacity=".45"><path d="M96 112 L116 82 L136 112 Z"/><path d="M126 205 L146 175 L166 205 Z"/><path d="M132 330 L152 300 L172 330 Z"/></g>'+
+ islands("#fff3c4")+
+ '<g font-size="11" font-weight="900" fill="#451a03"><text x="92" y="72">BẮC BỘ</text><text x="112" y="282">TRUNG BỘ</text><text x="104" y="468">NAM BỘ</text></g>'+
+ '<g font-size="10.5" font-weight="800" fill="#3b1608"><circle cx="140" cy="94" r="4" fill="#b91c1c" stroke="#fff"/><text x="148" y="98">Hà Nội</text>'+
+ '<circle cx="166" cy="202" r="3.5" fill="#b91c1c" stroke="#fff"/><text x="174" y="198">Huế</text><text x="174" y="214">Đà Nẵng</text>'+
+ '<circle cx="158" cy="448" r="4" fill="#b91c1c" stroke="#fff"/><text x="166" y="452">TP. Hồ Chí Minh</text>'+
+ '<circle cx="140" cy="492" r="3.5" fill="#b91c1c" stroke="#fff"/><text x="96" y="510">Cần Thơ</text></g>'+
+ '<circle cx="'+cap[1]+'" cy="'+cap[2]+'" r="10" fill="none" stroke="#fff" stroke-width="3"/><circle cx="'+cap[1]+'" cy="'+cap[2]+'" r="10" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4 3"/>'+
+ '<text x="18" y="540" fill="#e0f2fe" font-size="12" font-weight="700" opacity=".9">Biển Đông</text></svg>';
+}
+var pos=PERIODS.map(function(p,i){var t=i/(PERIODS.length-1);return [46+7*Math.sin(t*Math.PI*2.35-.55),9+t*82];});
+frame.innerHTML='<div class="dual-head"><h3>🗺️ Xưa và nay trên cùng một dáng chữ S</h3><p>Bên trái là lãnh thổ theo thời kỳ, bên phải là hành chính ngày nay để đối chiếu vị trí.</p></div>'+
+'<div class="dual-controls"><button id="dualPrev" aria-label="Thời kỳ trước">‹</button><select id="dualSel" aria-label="Chọn thời kỳ">'+PERIODS.map(function(p,i){return '<option value="'+i+'">'+(i+1)+'. '+esc50(p.name)+'</option>'}).join("")+'</select><button id="dualNext" aria-label="Thời kỳ sau">›</button></div>'+
+'<div class="dual-grid"><div class="dual-card" id="dualOld"><h4>Bản đồ ngày xưa<small>CHẠM SỐ ĐỂ XEM THỜI KỲ</small></h4><div id="dualOldMap"></div>'+
+PERIODS.map(function(p,i){return '<button class="dual-pin" data-i="'+i+'" title="'+esc50(p.name)+'" aria-label="'+esc50(p.name)+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;background:'+(p.color||"#8c1d18")+'">'+(i+1)+'</button>'}).join("")+
+'</div><div class="dual-card"><h4>Hành chính ngày nay<small>BẮC BỘ · TRUNG BỘ · NAM BỘ</small></h4><div id="dualNowMap"></div></div></div>'+
+'<div class="dual-label" id="dualLabel"></div><div class="dual-note">Bản đồ sơ đồ minh họa để hình dung không gian, không phải bản đồ đo đạc biên giới. Vùng tô màu là phạm vi lãnh thổ/tự chủ tương đối; ranh giới cổ còn tranh luận sử liệu. Hoàng Sa và Trường Sa được ghi ở cả hai bản đồ.</div>';
+var cur=6,sel=document.getElementById("dualSel");
+function draw(i){
+ cur=(i+PERIODS.length)%PERIODS.length;sel.value=cur;var p=PERIODS[cur];
+ document.getElementById("dualOldMap").innerHTML=oldSvg(cur);
+ document.getElementById("dualNowMap").innerHTML=modernSvg(cur);
+ frame.querySelectorAll(".dual-pin").forEach(function(b){b.classList.toggle("on",+b.dataset.i===cur)});
+ document.getElementById("dualLabel").innerHTML="<b>"+(cur+1)+". "+esc50(p.name)+"</b><span>"+esc50(p.years)+" · Kinh đô/trung tâm: "+esc50(CAP[cur][0])+". "+esc50(NOTE[cur])+"</span><button id='dualOpen'>Đọc chi tiết →</button>";
+ document.getElementById("dualOpen").addEventListener("click",function(){if(typeof openPeriod==="function")openPeriod(cur)});
+}
+frame.querySelectorAll(".dual-pin").forEach(function(b){b.addEventListener("click",function(){draw(+b.dataset.i)})});
+sel.addEventListener("change",function(){draw(+sel.value)});
+document.getElementById("dualPrev").addEventListener("click",function(){draw(cur-1)});
+document.getElementById("dualNext").addEventListener("click",function(){draw(cur+1)});
+if(typeof openPeriod==="function"){var oldOpen=openPeriod;openPeriod=function(i){draw(i);return oldOpen(i)};}
+draw(cur);
+window.__V50={dualMap:true,periods:PERIODS.length,draw:draw};
+})();
+</script>
+
 </body>
 </html>
