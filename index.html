@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#8c1d18" />
-<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 563 sự kiện kể theo độ dài tự nhiên của tư liệu, Narrative History trung thực tư liệu, 208 nhân vật, 25 trận đánh, 36 truyện truyền kỳ dân gian, 36 hồ sơ vua chúa ảnh hưởng sâu sắc, thư viện đối chiếu đa chiều 126 nguồn và 179 câu đố." />
+<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 563 sự kiện kể theo độ dài tự nhiên của tư liệu, Narrative History trung thực tư liệu, 208 nhân vật, 25 trận đánh, 36 truyện truyền kỳ dân gian, 79 hồ sơ vua chúa 2.000–3.000+ chữ theo cấu trúc 6 phần (76 mục niên hiệu + Hùng Vương, Mai Thúc Loan, Phùng Hưng; 13 vua Nguyễn viết dài nhất), thư viện đối chiếu đa chiều 126 nguồn và 179 câu đố." />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="manifest" href="manifest.json" />
@@ -460,7 +460,7 @@ p.tts-on{background:color-mix(in srgb,var(--gold2) 26%,transparent);border-radiu
  </section>
 
  <section id="view-stories52" class="view"><div class="sec-head"><h2>Truyện truyền kỳ & dân gian</h2><p>36 truyện kể lại bằng lời gốc, có giọng đọc; phân biệt rõ truyền thuyết, dã sử và phần sử liệu kiểm chứng được.</p></div><div class="chips" id="story52Chips"></div><div id="story52List"><p>Chạm tab để nạp truyện…</p></div></section>
-<section id="view-rulers52" class="view"><div class="sec-head"><h2>Vua chúa ảnh hưởng sâu sắc</h2><p>36 hồ sơ riêng: lên ngôi, lựa chọn khó, chính sách, quân sự, hệ quả và tranh luận đánh giá từ nhiều phía.</p></div><div id="ruler52List"><p>Chạm tab để nạp hồ sơ…</p></div></section>
+<section id="view-rulers52" class="view"><div class="sec-head"><h2>Vua chúa — đủ 76 mục niên hiệu</h2><p>79 hồ sơ vua/chúa 2.000–3.000+ chữ, cấu trúc 6 phần: thông tin khái quát, bối cảnh lên ngôi, dấu ấn trị vì, chân dung, hạn chế đa chiều, di sản và giai thoại; 13 vua Nguyễn Gia Long→Bảo Đại viết dài nhất, dựa tư liệu đã nạp, thiếu đánh dấu ★.</p></div><div id="ruler52List"><p>Chạm tab để nạp hồ sơ…</p></div></section>
 <section id="view-library" class="view">
   <div class="sec-head"><h2>Thư viện sử liệu</h2>
   <p>App này tổng hợp và viết lại bằng lời gốc từ nhiều nguồn: quốc sử chính thống, sử tư nhân, hồi ký, sử liệu nước ngoài, truyền thuyết dân gian và khảo cổ học. Mỗi nguồn có điểm mạnh và thiên kiến riêng — hiểu nguồn thì mới đọc sử khách quan được.</p></div>
@@ -4570,7 +4570,7 @@ function esc51(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'
 function paras51(text){return String(text||'').split(/\n\s*\n/).map(function(x){return '<p>'+esc51(x.trim())+'</p>';}).join('');}
 function article51(p,e,idx){
  var key=p.id+'|'+e[1];
- var text=(window.__V58_EV||{})[key];
+ var text=(window.__V60_EV||{})[key];
  if(!text)return '<p>'+esc51(e[2])+'</p>';
  var words=text.split(/\s+/).length;
  var html='<h4>📖 Kể lại đầy đủ</h4>'+paras51(text);
@@ -4598,8 +4598,8 @@ function article51(p,e,idx){
   var evYear=(typeof e[0]==='number')?e[0]:null;
   BATTLES.forEach(function(b,i){
    var base=b.name.replace(/\s+\d{3,4}.*$/,'');
-   var alias58=(b.name.indexOf('Điện Biên Phủ Trên Không')===0&&text.indexOf('Điện Biên Phủ')>=0&&evYear!==null&&Math.abs(evYear-1972)<=2);
-   if(base.length<5||(text.indexOf(base)<0&&!alias58))return;
+   var alias59=(b.name.indexOf('Điện Biên Phủ Trên Không')===0&&text.indexOf('Điện Biên Phủ')>=0&&evYear!==null&&Math.abs(evYear-1972)<=2);
+   if(base.length<5||(text.indexOf(base)<0&&!alias59))return;
    var by=(typeof b.year==='number')?b.year:null;
    if(by===null)return;
    var inPeriod=(typeof p.start==='number'&&typeof p.end==='number')?(by>=p.start&&by<=p.end):false;
@@ -4610,26 +4610,27 @@ function article51(p,e,idx){
  }
  if(bats.length){
   html+='<h4>⚔️ Trận đánh liên quan</h4><p class="ev-links">'+bats.slice(0,4).map(function(x){
-   return '<button type="button" class="fig-chip" data-battle58="'+x[1]+'">'+esc51(x[0])+'</button>';}).join(' ')+'</p>';
+   return '<button type="button" class="fig-chip" data-battle59="'+x[1]+'">'+esc51(x[0])+'</button>';}).join(' ')+'</p>';
  }
  var ruls=[];
  var sr=window.__V52_SR;
- var RULER_YEARS58={'Hùng Vương':[-700,-257],'An Dương Vương':[-257,-179],'Hai Bà Trưng':[40,43],'Lý Nam Đế':[544,548],'Triệu Quang Phục':[548,571],'Mai Thúc Loan':[713,723],'Phùng Hưng':[791,802],'Ngô Quyền':[939,944],'Đinh Tiên Hoàng':[968,979],'Lê Đại Hành':[980,1005],'Lý Thái Tổ':[1009,1028],'Lý Thái Tông':[1028,1054],'Lý Thánh Tông':[1054,1072],'Lý Nhân Tông':[1072,1128],'Lý Chiêu Hoàng':[1224,1225],'Trần Thái Tông':[1225,1258],'Trần Thánh Tông':[1258,1278],'Trần Nhân Tông':[1278,1293],'Trần Anh Tông':[1293,1314],'Hồ Quý Ly':[1371,1407],'Lê Thái Tổ':[1428,1433],'Lê Thái Tông':[1433,1442],'Lê Thánh Tông':[1460,1497],'Mạc Đăng Dung':[1527,1541],'Trịnh Kiểm':[1545,1570],'Nguyễn Hoàng':[1558,1613],'Trịnh Tùng':[1572,1623],'Trịnh Căn':[1682,1709],'Nguyễn Phúc Chu':[1691,1725],'Quang Trung':[1788,1792],'Gia Long':[1802,1820],'Minh Mạng':[1820,1841],'Thiệu Trị':[1841,1847],'Tự Đức':[1847,1883],'Hàm Nghi':[1884,1888],'Bảo Đại':[1926,1955]};
  if(sr&&sr.rulers){
-  var evYear58=(typeof e[0]==='number')?e[0]:null;
+  var evYear59=(typeof e[0]==='number')?e[0]:null;
   sr.rulers.forEach(function(r,i){
-   var base=r.name.split(' (')[0];
-   if(base.length<4||text.indexOf(base)<0)return;
-   var ry=RULER_YEARS58[base];if(!ry)return;
-   var overlap=(typeof p.start==='number'&&typeof p.end==='number')?(ry[1]>=p.start&&ry[0]<=p.end):false;
-   if(!overlap)return;
-   if(evYear58!==null&&(evYear58<ry[0]-80||evYear58>ry[1]+80))return;
+   var aliases=r.aliases&&r.aliases.length?r.aliases:[r.name.split(' (')[0]];
+   var hit=aliases.some(function(a){return a.length>=4&&text.indexOf(a)>=0;});
+   if(!hit)return;
+   if(typeof r.start==='number'&&typeof r.end==='number'){
+    var overlap=(typeof p.start==='number'&&typeof p.end==='number')?(r.end>=p.start&&r.start<=p.end):false;
+    if(!overlap)return;
+    if(evYear59!==null&&(evYear59<r.start-80||evYear59>r.end+80))return;
+   }
    ruls.push([r.name,i]);
   });
  }
  if(ruls.length){
   html+='<h4>👑 Vua chúa liên quan</h4><p class="ev-links">'+ruls.slice(0,4).map(function(x){
-   return '<button type="button" class="fig-chip" data-ruler58="'+x[1]+'">'+esc51(x[0])+'</button>';}).join(' ')+'</p>';
+   return '<button type="button" class="fig-chip" data-ruler59="'+x[1]+'">'+esc51(x[0])+'</button>';}).join(' ')+'</p>';
  }
  return html;
 }
@@ -4644,7 +4645,7 @@ document.addEventListener('toggle',function(ev){
  var e=p&&p.events[ei];
  if(!e)return;
  box.innerHTML='<p>Đang mở bài kể chuyện…</p>';
- Promise.all([load51('data58-ev-'+pid+'.js'),load51('data52-stories-rulers.js')]).then(function(){
+ Promise.all([load51('data60-ev-'+pid+'.js'),load51('data52-stories-rulers.js')]).then(function(){
   box.innerHTML=article51(p,e,ei);
  }).catch(function(){box.innerHTML='<p>'+esc51(e[2])+'</p>';});
 },true);
@@ -4652,16 +4653,16 @@ document.addEventListener('click',function(ev){
  var lb=ev.target.closest?ev.target.closest('[data-v51-listen]'):null;
  if(lb){
   var key=lb.dataset.v51Listen,pid=key.split('|')[0];
-  load51('data58-ev-'+pid+'.js').then(function(){
-   var t=(window.__V58_EV||{})[key];
+  load51('data60-ev-'+pid+'.js').then(function(){
+   var t=(window.__V60_EV||{})[key];
    if(t&&typeof speakText==='function')speakText(key.split('|')[1]+'. '+t,key.split('|')[1]);
   });
   return;
  }
- var bb=ev.target.closest?ev.target.closest('[data-battle58]'):null;
- if(bb&&typeof openBattle==='function'){ev.stopPropagation();openBattle(+bb.dataset.battle58);return;}
- var rr=ev.target.closest?ev.target.closest('[data-ruler58]'):null;
- if(rr){ev.stopPropagation();if(typeof showView==='function')showView('rulers52');var openRuler=function(){var cards=document.querySelectorAll('#ruler52List .v52-card');var c=cards[+rr.dataset.ruler58];if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'});}};if(window.__V52_ENSURE)window.__V52_ENSURE().then(function(){setTimeout(openRuler,60);}).catch(function(){});else setTimeout(openRuler,350);return;}
+ var bb=ev.target.closest?ev.target.closest('[data-battle59]'):null;
+ if(bb&&typeof openBattle==='function'){ev.stopPropagation();openBattle(+bb.dataset.battle59);return;}
+ var rr=ev.target.closest?ev.target.closest('[data-ruler59]'):null;
+ if(rr){ev.stopPropagation();if(typeof showView==='function')showView('rulers52');var openRuler=function(){var cards=document.querySelectorAll('#ruler52List .v52-card');var c=cards[+rr.dataset.ruler59];if(c){c.open=true;c.scrollIntoView({behavior:'smooth',block:'start'});}};if(window.__V52_ENSURE)window.__V52_ENSURE().then(function(){setTimeout(openRuler,60);}).catch(function(){});else setTimeout(openRuler,350);return;}
  var f=ev.target.closest?ev.target.closest('.ev-art [data-fig]'):null;
  if(f&&typeof openFigure==='function'){ev.stopPropagation();openFigure(f.dataset.fig);}
 },true);
@@ -4724,7 +4725,7 @@ function ensure(){
 function card52(item,kind,i){
  var title=kind==='story'?item.title:item.name;
  var meta=kind==='story'?[item.period,item.type].filter(Boolean).join(' • '):[item.years,item.period].filter(Boolean).join(' • ');
- var extra=kind==='story'?('<p><b>Ý nghĩa:</b> '+esc(item.meaning||'')+'</p><p><b>Phân biệt nguồn:</b> '+esc(item.sourceNote||'')+'</p>'):('<p><b>Dấu ấn:</b> '+esc(item.legacy||'')+'</p>');
+ var extra=kind==='story'?('<p><b>Ý nghĩa:</b> '+esc(item.meaning||'')+'</p><p><b>Phân biệt nguồn:</b> '+esc(item.sourceNote||'')+'</p>'):('<p><b>Dấu ấn:</b> '+esc(item.legacy||'')+'</p>'+(item.sourceNote?'<p><b>Nguồn trong app:</b> '+esc(item.sourceNote)+'</p>':''));
  return '<details class="ev-det v52-card"><summary><b>'+esc(title)+'</b><span>'+esc(meta)+'</span><em>Chạm để đọc đầy đủ ▾</em></summary><div class="ev-art">'+paras(item.text)+extra+'<div class="pbtns"><button type="button" class="pbtn" data-v52-listen="'+kind+':'+i+'">🎧 Nghe kể</button></div></div></details>';
 }
 var storyFilter='Tất cả';
@@ -4836,7 +4837,7 @@ if(window.__V26&&window.__V26.applyHash)try{window.__V26.applyHash(true);}catch(
 </script>
 
 <script>
-/* v58: go doan mau dien ten, do dai tu nhien theo tu lieu, applyHash sau q24Paras, alias Dien Bien Phu Tren Khong. Chi GitHub, khong APK. */
+/* v59: go not doan mau su kien/vua chua/truyen ky, 76 ho so vua chua chi tiet net rieng. Chi GitHub, khong APK. */
 (function(){
 "use strict";
 var qHead=document.querySelector('#view-quiz .sec-head p');
@@ -4857,7 +4858,7 @@ if(window.LIBRARY){LIBRARY.forEach(function(s){if(s.name.indexOf('Hậu Hán th�
 
 if(typeof renderCompare==='function')try{renderCompare();}catch(e){}
 if(window.__V26&&window.__V26.applyHash)try{window.__V26.applyHash(true);}catch(e){}
-window.__V58={events:563,wordsPerEvent:'tu nhien theo tu lieu',singleNarrative:true,runtimeCache:true,templateFillerRemoved:true,coLoaReport:true,hanThuQuyen86:true,hanThuQuyen24:true};
+window.__V60={events:563,wordsPerEvent:'tu nhien theo tu lieu',singleNarrative:true,runtimeCache:true,templateFillerRemoved:true,rulers:79,coLoaReport:true,hanThuQuyen86:true,hanThuQuyen24:true};
 })();
 </script>
 </body>
