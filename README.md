@@ -1,13 +1,17 @@
-# Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989 (v61)
+# Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989 (v62)
 
 Ứng dụng web PWA đọc và nghe Lịch sử Việt Nam từ thời tiền sử, Văn Lang – Âu Lạc tới năm 1989, kèm chuyên đề biên giới/Gạc Ma và đối chiếu nguồn sau 1989 khi cần. Nội dung viết lại bằng lời gốc, đối chiếu sử liệu chính thống lẫn ngoài chính thống, hồi ký, khảo cổ và nghiên cứu nước ngoài. Chỉ bản GitHub web, không APK ở bản này.
 
+## v62
+- Viết lại hồ sơ 208 nhân vật theo cấu trúc 7 phần: bảng tóm tắt, xuất thân & bối cảnh, cuộc đời & sự nghiệp, chân dung cá nhân, mối quan hệ & góc nhìn đa chiều, di sản/đánh giá/giai thoại, tổng hợp nguồn & khoảng trống dữ liệu; sau mỗi hồ sơ có bảng niên biểu Năm | Sự kiện gồm 5–8 mốc.
+- Chỉ dùng dữ kiện trong tài liệu đã nạp trong app (126 nguồn, 563 sự kiện, 81 hồ sơ vua chúa, 36 truyền kỳ, 25 trận đánh); mục thiếu ghi [Tài liệu hiện có chưa đề cập], nhận định quan trọng kèm trích dẫn nguồn, mâu thuẫn chính sử/truyền thuyết/nghiên cứu hiện đại trình bày song song.
+- Độ dài khoảng 2.000 chữ mỗi nhân vật tùy tài liệu, nhân vật lớn dài hơn; giữ 81 hồ sơ vua chúa/13 vua Nguyễn tách riêng, rồng vàng thời Lý, chip, nạp lười + runtime cache, cache lich-su-viet-nam-v62, dữ liệu sự kiện data62-ev-*.js.
 ## v61
 - Tách riêng đủ 13 vua triều Nguyễn Gia Long→Bảo Đại thành 13 hồ sơ (Dục Đức, Hiệp Hòa, Kiến Phúc mỗi vị một hồ sơ), tab Vua chúa thành 81 hồ sơ; 13 vua Nguyễn trung bình 3352.3 chữ/hồ sơ, dài nhất trong app.
 - Lấp đúng phần 4 Chân dung, 5 Hạn chế và góc nhìn đa chiều, 6 Di sản và giai thoại cho mọi hồ sơ bằng chất liệu sẵn có trong phần 2–3, không để trống khi đã có chất liệu; giai thoại ghi rõ dân gian/truyền kỳ.
 - Gỡ khối độn sự kiện cùng thời ngoài triều khỏi hồ sơ vua mỏng và dọn cụm biên tập nội bộ khỏi bài đọc; chỗ thiếu chỉ giữ dấu ★ nhỏ.
 - Thêm rồng vàng thời Lý bay nhẹ trên màn hình (SVG nhẹ, thân uốn lượn mềm, đầu nhỏ, sừng, râu dài, vảy, mây lửa), không che chữ, không chặn chạm/đọc, nút 🐉 tắt/bật và nhớ lựa chọn, tôn trọng giảm chuyển động.
-- Mỗi hồ sơ vua/chúa 2028–3603 chữ, trung bình 2738.1 chữ, cấu trúc 6 phần + bảng tóm tắt; dữ liệu sự kiện data61-ev-*.js nạp lười, runtime cache, cache lich-su-viet-nam-v61.
+- Mỗi hồ sơ vua/chúa 2028–3603 chữ, trung bình 2738.1 chữ, cấu trúc 6 phần + bảng tóm tắt; dữ liệu sự kiện nạp lười, runtime cache.
 ## v60
 - Nâng 79 hồ sơ vua/chúa lên 2.000–3.000+ chữ (trung bình 2889.8 chữ, ngắn nhất 2320, dài nhất 3957), cấu trúc 6 phần bắt buộc: 1 Thông tin khái quát (bảng tóm tắt đầu bài), 2 Bối cảnh và con đường lên ngôi, 3 Dấu ấn trị vì (chính trị/pháp luật, quân sự/ngoại giao, kinh tế/văn hóa), 4 Chân dung con người và tính cách, 5 Hạn chế và góc nhìn đa chiều, 6 Di sản và giai thoại (giai thoại ghi rõ dân gian). Vua đời sau dài hơn vua sớm mỏng tư liệu.
 - 13 vua triều Nguyễn Gia Long→Bảo Đại (11 hồ sơ, Dục Đức/Hiệp Hòa/Kiến Phúc kể riêng từng vị trong một hồ sơ) viết cực kỳ chi tiết, dài nhất, trung bình 3642.9 chữ/hồ sơ.
@@ -25,8 +29,8 @@
 - Điểm tư liệu thiếu/tranh luận chỉ đánh dấu ★ trong app; danh sách tư liệu cần tìm ghi riêng ngoài app.
 
 ## Triển khai trên GitHub Pages
-1. Giải nén zip v61, ghi đè toàn bộ 31 tệp ở thư mục gốc repo Lichsu.Vietnam.
-2. Mở trang một lần, đóng hẳn tab rồi mở lại để nhận cache v61.
+1. Giải nén zip v62, ghi đè toàn bộ 31 tệp ở thư mục gốc repo Lichsu.Vietnam.
+2. Mở trang một lần, đóng hẳn tab rồi mở lại để nhận cache v62.
 3. Chạm vào bất kỳ sự kiện nào để mở bài kể đầy đủ theo tư liệu hiện có.
 
 ## Ghi chú

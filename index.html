@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#8c1d18" />
-<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 563 sự kiện kể theo độ dài tự nhiên của tư liệu, Narrative History trung thực tư liệu, 208 nhân vật, 25 trận đánh, 36 truyện truyền kỳ dân gian, 81 hồ sơ vua chúa 2.000–3.000+ chữ theo cấu trúc 6 phần (76 mục niên hiệu + Hùng Vương, Mai Thúc Loan, Phùng Hưng; 13 vua Nguyễn tách riêng từng vị, viết dài nhất), thư viện đối chiếu đa chiều 126 nguồn và 179 câu đố." />
+<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 563 sự kiện kể theo độ dài tự nhiên của tư liệu, Narrative History trung thực tư liệu, 208 nhân vật hồ sơ 7 phần kèm bảng niên biểu, 25 trận đánh, 36 truyện truyền kỳ dân gian, 81 hồ sơ vua chúa 2.000–3.000+ chữ theo cấu trúc 6 phần (76 mục niên hiệu + Hùng Vương, Mai Thúc Loan, Phùng Hưng; 13 vua Nguyễn tách riêng từng vị, viết dài nhất), thư viện đối chiếu đa chiều 126 nguồn và 179 câu đố." />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="manifest" href="manifest.json" />
@@ -4661,7 +4661,7 @@ document.addEventListener('toggle',function(ev){
  var e=p&&p.events[ei];
  if(!e)return;
  box.innerHTML='<p>Đang mở bài kể chuyện…</p>';
- Promise.all([load51('data61-ev-'+pid+'.js'),load51('data52-stories-rulers.js')]).then(function(){
+ Promise.all([load51('data62-ev-'+pid+'.js'),load51('data52-stories-rulers.js')]).then(function(){
   box.innerHTML=article51(p,e,ei);
  }).catch(function(){box.innerHTML='<p>'+esc51(e[2])+'</p>';});
 },true);
@@ -4669,7 +4669,7 @@ document.addEventListener('click',function(ev){
  var lb=ev.target.closest?ev.target.closest('[data-v51-listen]'):null;
  if(lb){
   var key=lb.dataset.v51Listen,pid=key.split('|')[0];
-  load51('data61-ev-'+pid+'.js').then(function(){
+  load51('data62-ev-'+pid+'.js').then(function(){
    var t=(window.__V61_EV||{})[key];
    if(t&&typeof speakText==='function')speakText(key.split('|')[1]+'. '+t,key.split('|')[1]);
   });
@@ -4914,6 +4914,33 @@ function apply(){d.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?
 b.addEventListener('click',function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply();});
 document.addEventListener('visibilitychange',function(){d.classList.toggle('paused',document.hidden);});
 apply();window.__V61_DRAGON={toggle:true,pointerEvents:'none',reducedMotion:!!reduced};})();
+</script>
+<script>
+/* v62: ho so nhan vat 7 phan + bang nien bieu, chi GitHub */
+(function(){
+var st=document.createElement('style');
+st.textContent='.fig-table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.92rem}.fig-table th,.fig-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.fig-table th{width:34%;background:var(--card)}.fig-bio h4{margin:14px 0 6px}.fig-bio p{line-height:1.75;margin:8px 0}.fig-bio ul{margin:6px 0 10px 18px;line-height:1.7}';
+document.head.appendChild(st);
+function strip62(h){var d=document.createElement('div');d.innerHTML=h||'';return d.textContent||'';}
+var prevRender=window.renderFigures;
+window.renderFigures=function(){
+ var html='',last=-1;
+ FIGURES.forEach(function(f,i){
+  if(f._p!==last){last=f._p;var per=PERIODS[last];html+="<div class='fig-era'><b>"+per.name+"</b><span>"+per.years+"</span></div>";}
+  html+="<article class='card fig-card' id='fig"+i+"'><div class='p-years'>"+f.years+"</div><h3>"+f.name+"</h3><div class='fig-period'>⏳ "+PERIODS[f._p].name+"</div><div class='role'>"+f.role+"</div><div class='fig-bio'>"+f.bio+"<div class='pbtns'><span class='pbtn' data-figlisten='"+i+"'>🎧 Nghe tiểu sử</span></div></div><div class='meta'>Chạm để mở hồ sơ 7 phần · bảng niên biểu</div></article>";
+ });
+ document.querySelector('#figureGrid').innerHTML=html;
+ document.querySelectorAll('.fig-card').forEach(function(c){
+  c.addEventListener('click',function(e){
+   var lb=e.target.closest('[data-figlisten]');
+   if(lb){e.stopPropagation();var f=FIGURES[+lb.dataset.figlisten];speakText(f.name+'. '+f.role+'. '+strip62(f.bio),f.name);return;}
+   if(e.target.closest('a,button,table'))return;
+   c.classList.toggle('open');
+  });
+ });
+};
+window.__V62={figures:208,sections:7,timeline:true};
+})();
 </script>
 </body>
 </html>
