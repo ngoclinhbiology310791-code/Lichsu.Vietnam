@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#8c1d18" />
-<meta name="description" content="Lịch sử Việt Nam từ thuở sơ khai đến năm 1989: 19 thời kỳ (gồm Đại Việt, Champa, Phù Nam), dòng thời gian kèm bảng vua chúa – niên hiệu – bối cảnh thế giới, sơ đồ trận đánh, nhân vật, 563 sự kiện đều có bài chi tiết bối cảnh–diễn biến–nhân vật/quân lính/chế độ–ý nghĩa–tranh luận nguồn, thư viện sử liệu đối chiếu và 174 câu đố." />
+<meta name="description" content="Lịch sử Việt Nam từ thuở sơ khai đến năm 1989: 19 thời kỳ (gồm Đại Việt, Champa, Phù Nam), dòng thời gian kèm bảng vua chúa – niên hiệu – bối cảnh thế giới, sơ đồ trận đánh, nhân vật, 563 sự kiện, 208 nhân vật, 25 trận đánh đều có bài kể chuyện Narrative History chi tiết, giàu bối cảnh, tâm lý và lựa chọn nhân vật, thư viện sử liệu đối chiếu và 174 câu đố." />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="manifest" href="manifest.json" />
@@ -4790,5 +4790,119 @@ window.__V50={dualMap:true,periods:PERIODS.length,draw:draw};
 })();
 </script>
 
+<script>
+/* v51: Narrative History - ke chuyen sau tung su kien/nhan vat/tran, du lieu chia file nap luoi */
+(function(){
+"use strict";
+var LOADED={},LOADING={};
+function load51(file){
+ if(LOADED[file])return Promise.resolve();
+ if(LOADING[file])return LOADING[file];
+ LOADING[file]=new Promise(function(res,rej){
+  var s=document.createElement('script');s.src=file;s.async=true;
+  s.onload=function(){LOADED[file]=1;res();};
+  s.onerror=function(){delete LOADING[file];rej(new Error(file));};
+  document.head.appendChild(s);
+ });
+ return LOADING[file];
+}
+function esc51(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function paras51(text){return String(text||'').split(/\n\s*\n/).map(function(x){return '<p>'+esc51(x.trim())+'</p>';}).join('');}
+/* tat bo sinh bai khung mau v45 */
+window.__V45_BUILD=function(){return[];};
+function article51(p,e,idx){
+ var key=p.id+'|'+e[1];
+ var text=(window.__V51_EV||{})[key];
+ if(!text)return '<p>'+esc51(e[2])+'</p>';
+ var html='<h4>📖 Kể lại đầy đủ</h4>'+paras51(text);
+ html+='<div class="pbtns"><button type="button" class="pbtn" data-v51-listen="'+esc51(key)+'">🎧 Nghe kể sự kiện này</button></div>';
+ var prev=p.events[idx-1],next=p.events[idx+1];
+ if(prev||next){
+  html+='<h4>🧭 Mạch nối trước – sau</h4>';
+  if(prev)html+='<p><b>Trước đó — '+esc51(prev[1])+'.</b> '+esc51(prev[2])+'</p>';
+  if(next)html+='<p><b>Tiếp theo — '+esc51(next[1])+'.</b> '+esc51(next[2])+'</p>';
+ }
+ var figs=[];
+ if(typeof FIGURES!=='undefined'){
+  FIGURES.forEach(function(f){
+   var base=f.name.split(' (')[0];
+   if(base.length>=4&&text.indexOf(base)>=0&&figs.indexOf(base)<0)figs.push(base);
+  });
+ }
+ if(figs.length){
+  html+='<h4>👤 Nhân vật trong câu chuyện</h4><p class="ev-links">'+figs.slice(0,6).map(function(n){
+   return '<button type="button" class="fig-chip" data-fig="'+esc51(n)+'">'+esc51(n)+'</button>';}).join(' ')+'</p>';
+ }
+ return html;
+}
+document.addEventListener('toggle',function(ev){
+ var d=ev.target;
+ if(!d||!d.open||!d.classList||!d.classList.contains('ev-det'))return;
+ var box=d.querySelector('.ev-art[data-lazy-ev]');
+ if(!box||box.dataset.v51)return;
+ box.dataset.v51='1';
+ var parts=box.dataset.lazyEv.split('|'),pid=parts[0],ei=+parts[1];
+ var p=PERIODS.find(function(x){return x.id===pid});
+ var e=p&&p.events[ei];
+ if(!e)return;
+ box.innerHTML='<p>Đang mở bài kể chuyện…</p>';
+ load51('data51-ev-'+pid+'.js').then(function(){
+  box.innerHTML=article51(p,e,ei);
+ }).catch(function(){box.innerHTML='<p>'+esc51(e[2])+'</p>';});
+},true);
+document.addEventListener('click',function(ev){
+ var lb=ev.target.closest?ev.target.closest('[data-v51-listen]'):null;
+ if(lb){
+  var key=lb.dataset.v51Listen,pid=key.split('|')[0];
+  load51('data51-ev-'+pid+'.js').then(function(){
+   var t=(window.__V51_EV||{})[key];
+   if(t&&typeof speakText==='function')speakText(key.split('|')[1]+'. '+t,key.split('|')[1]);
+  });
+  return;
+ }
+ var f=ev.target.closest?ev.target.closest('.ev-art [data-fig]'):null;
+ if(f&&typeof openFigure==='function'){ev.stopPropagation();openFigure(f.dataset.fig);}
+},true);
+/* nhan vat: nap luoi khi mo tab Nhan vat (hoac luc ranh) */
+var figDone=false;
+function loadFigures51(){
+ if(figDone)return;figDone=true;
+ load51('data51-fig.js').then(function(){
+  var m=window.__V51_FIG||{};
+  FIGURES.forEach(function(f){if(m[f.name])f.bio=m[f.name];});
+  if(typeof renderFigures==='function')try{renderFigures();}catch(e){}
+ }).catch(function(){figDone=false;});
+}
+document.addEventListener('click',function(ev){
+ var t=ev.target.closest?ev.target.closest('[data-view="figures"]'):null;
+ if(t)loadFigures51();
+});
+if(window.requestIdleCallback)requestIdleCallback(loadFigures51,{timeout:4000});
+else setTimeout(loadFigures51,2500);
+/* tran danh: muc ke chuyen bo sung, nap luoi khi mo tran */
+if(typeof openBattle==='function'){
+ var prevOpen51=openBattle;
+ openBattle=function(i){
+  prevOpen51(i);
+  var b=BATTLES[i];if(!b)return;
+  load51('data51-bat.js').then(function(){
+   var text=(window.__V51_BAT||{})[b.name];if(!text)return;
+   var reader=document.querySelector('#battleReader');if(!reader)return;
+   if(reader.querySelector('.battle-v51'))return;
+   var sec=document.createElement('section');
+   sec.className='battle-deep battle-v51';
+   sec.innerHTML='<div class="battle-deep-head"><h3>🎬 Kể lại trận đánh</h3><span>Con người, lựa chọn và khoảnh khắc quyết định</span></div>'+paras51(text);
+   var facts=reader.querySelector('.facts');
+   if(facts)facts.parentNode.insertBefore(sec,facts);
+   else{var body=reader.querySelector('.reader-body');if(body)body.appendChild(sec);}
+  }).catch(function(){});
+ };
+}
+var st=document.createElement('style');
+st.textContent='.fig-bio{white-space:pre-line}.battle-v51 p{line-height:1.75;text-align:justify;margin:10px 0}@media(max-width:640px){.battle-v51 p{text-align:left}}';
+document.head.appendChild(st);
+window.__V51={lazyData:true,periodFiles:19};
+})();
+</script>
 </body>
 </html>
