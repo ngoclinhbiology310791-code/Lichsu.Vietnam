@@ -1,4 +1,4 @@
-const CACHE = "lich-su-viet-nam-v27-fixed";
+const CACHE = "lich-su-viet-nam-v28";
 const CORE_FILES = ["./", "index.html", "manifest.json"];
 const OPTIONAL_ASSETS = ["hero.webp", "icon-192.png", "icon-512.png", "icon-180.png", "icon-maskable-512.png"];
 
