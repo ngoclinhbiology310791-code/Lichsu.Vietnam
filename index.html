@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#8c1d18" />
-<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 563 sự kiện kể theo độ dài tự nhiên của tư liệu, Narrative History trung thực tư liệu, 208 nhân vật, 25 trận đánh, 36 truyện truyền kỳ dân gian, 79 hồ sơ vua chúa 2.000–3.000+ chữ theo cấu trúc 6 phần (76 mục niên hiệu + Hùng Vương, Mai Thúc Loan, Phùng Hưng; 13 vua Nguyễn viết dài nhất), thư viện đối chiếu đa chiều 126 nguồn và 179 câu đố." />
+<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 563 sự kiện kể theo độ dài tự nhiên của tư liệu, Narrative History trung thực tư liệu, 208 nhân vật, 25 trận đánh, 36 truyện truyền kỳ dân gian, 81 hồ sơ vua chúa 2.000–3.000+ chữ theo cấu trúc 6 phần (76 mục niên hiệu + Hùng Vương, Mai Thúc Loan, Phùng Hưng; 13 vua Nguyễn tách riêng từng vị, viết dài nhất), thư viện đối chiếu đa chiều 126 nguồn và 179 câu đố." />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="manifest" href="manifest.json" />
@@ -385,6 +385,21 @@ p.tts-on{background:color-mix(in srgb,var(--gold2) 26%,transparent);border-radiu
 
 </style>
 <style>.ev-art h4{margin:14px 0 4px;color:var(--red);font-size:1.02em}.ev-art h4:first-child{margin-top:2px}.ev-art p{margin:6px 0}.ev-links .fig-chip{margin:2px 4px 2px 0}</style>
+
+<style id="dragon61-style">
+/* v61: rong vang thoi Ly bay nhe - SVG nhe, khong che chu, khong chan cham */
+#dragon61{position:fixed;left:0;top:16vh;width:clamp(140px,24vw,270px);z-index:30;pointer-events:none;opacity:.58;will-change:transform;animation:dragon61-fly 58s linear infinite;filter:drop-shadow(0 3px 8px rgba(140,90,0,.35))}
+#dragon61 svg{display:block;width:100%;height:auto;overflow:visible}
+#dragon61 .d-body{animation:dragon61-sway 5.2s ease-in-out infinite;transform-origin:50% 50%}
+#dragon61 .d-whisker{animation:dragon61-whisker 3.6s ease-in-out infinite;transform-origin:82% 34%}
+#dragon61.off{display:none}
+#dragon61.paused,#dragon61.paused .d-body,#dragon61.paused .d-whisker{animation-play-state:paused}
+@keyframes dragon61-fly{0%{transform:translate3d(-32vw,0,0)}18%{transform:translate3d(8vw,-2.2vh,0)}38%{transform:translate3d(38vw,1.6vh,0)}58%{transform:translate3d(66vw,-1.8vh,0)}80%{transform:translate3d(92vw,1.2vh,0)}100%{transform:translate3d(118vw,-1vh,0)}}
+@keyframes dragon61-sway{0%,100%{transform:translateY(0) rotate(-1.1deg)}50%{transform:translateY(-5px) rotate(1.1deg)}}
+@keyframes dragon61-whisker{0%,100%{transform:rotate(0deg)}50%{transform:rotate(2.4deg)}}
+@media(max-width:640px){#dragon61{top:13vh;width:138px;opacity:.5}}
+@media (prefers-reduced-motion: reduce){#dragon61,#dragon61 .d-body,#dragon61 .d-whisker{animation:none!important}#dragon61{transform:translate3d(72vw,0,0);opacity:.42}}
+</style>
 </head>
 <body>
 
@@ -403,6 +418,7 @@ p.tts-on{background:color-mix(in srgb,var(--gold2) 26%,transparent);border-radiu
   <label class="search">🔎<input id="searchInput" type="search" placeholder="Tìm: Bạch Đằng, 1979, Nguyễn Trãi…" aria-label="Tìm kiếm trong app" /></label>
   <button class="tool-btn" id="fontBtn" title="Cỡ chữ">A+</button>
   <button class="tool-btn" id="themeBtn" title="Sáng / tối">🌙</button>
+  <button class="tool-btn" id="dragonBtn" title="Bật/tắt rồng vàng thời Lý" aria-pressed="true">🐉</button>
   <button class="tool-btn hidden" id="installBtn">⬇ Cài app</button>
  </div>
  <nav class="tabs" id="tabs" aria-label="Mục chính">
@@ -460,7 +476,7 @@ p.tts-on{background:color-mix(in srgb,var(--gold2) 26%,transparent);border-radiu
  </section>
 
  <section id="view-stories52" class="view"><div class="sec-head"><h2>Truyện truyền kỳ & dân gian</h2><p>36 truyện kể lại bằng lời gốc, có giọng đọc; phân biệt rõ truyền thuyết, dã sử và phần sử liệu kiểm chứng được.</p></div><div class="chips" id="story52Chips"></div><div id="story52List"><p>Chạm tab để nạp truyện…</p></div></section>
-<section id="view-rulers52" class="view"><div class="sec-head"><h2>Vua chúa — đủ 76 mục niên hiệu</h2><p>79 hồ sơ vua/chúa 2.000–3.000+ chữ, cấu trúc 6 phần: thông tin khái quát, bối cảnh lên ngôi, dấu ấn trị vì, chân dung, hạn chế đa chiều, di sản và giai thoại; 13 vua Nguyễn Gia Long→Bảo Đại viết dài nhất, dựa tư liệu đã nạp, thiếu đánh dấu ★.</p></div><div id="ruler52List"><p>Chạm tab để nạp hồ sơ…</p></div></section>
+<section id="view-rulers52" class="view"><div class="sec-head"><h2>Vua chúa — đủ 76 mục niên hiệu, 81 hồ sơ</h2><p>81 hồ sơ vua/chúa 2.000–3.000+ chữ, cấu trúc 6 phần: thông tin khái quát, bối cảnh lên ngôi, dấu ấn trị vì, chân dung, hạn chế đa chiều, di sản và giai thoại; 13 vua Nguyễn Gia Long→Bảo Đại tách riêng từng vị và viết dài nhất, thiếu đánh dấu ★. Có rồng vàng thời Lý bay nhẹ, bấm nút 🐉 để tắt/bật.</p></div><div id="ruler52List"><p>Chạm tab để nạp hồ sơ…</p></div></section>
 <section id="view-library" class="view">
   <div class="sec-head"><h2>Thư viện sử liệu</h2>
   <p>App này tổng hợp và viết lại bằng lời gốc từ nhiều nguồn: quốc sử chính thống, sử tư nhân, hồi ký, sử liệu nước ngoài, truyền thuyết dân gian và khảo cổ học. Mỗi nguồn có điểm mạnh và thiên kiến riêng — hiểu nguồn thì mới đọc sử khách quan được.</p></div>
@@ -4570,7 +4586,7 @@ function esc51(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'
 function paras51(text){return String(text||'').split(/\n\s*\n/).map(function(x){return '<p>'+esc51(x.trim())+'</p>';}).join('');}
 function article51(p,e,idx){
  var key=p.id+'|'+e[1];
- var text=(window.__V60_EV||{})[key];
+ var text=(window.__V61_EV||{})[key];
  if(!text)return '<p>'+esc51(e[2])+'</p>';
  var words=text.split(/\s+/).length;
  var html='<h4>📖 Kể lại đầy đủ</h4>'+paras51(text);
@@ -4645,7 +4661,7 @@ document.addEventListener('toggle',function(ev){
  var e=p&&p.events[ei];
  if(!e)return;
  box.innerHTML='<p>Đang mở bài kể chuyện…</p>';
- Promise.all([load51('data60-ev-'+pid+'.js'),load51('data52-stories-rulers.js')]).then(function(){
+ Promise.all([load51('data61-ev-'+pid+'.js'),load51('data52-stories-rulers.js')]).then(function(){
   box.innerHTML=article51(p,e,ei);
  }).catch(function(){box.innerHTML='<p>'+esc51(e[2])+'</p>';});
 },true);
@@ -4653,8 +4669,8 @@ document.addEventListener('click',function(ev){
  var lb=ev.target.closest?ev.target.closest('[data-v51-listen]'):null;
  if(lb){
   var key=lb.dataset.v51Listen,pid=key.split('|')[0];
-  load51('data60-ev-'+pid+'.js').then(function(){
-   var t=(window.__V60_EV||{})[key];
+  load51('data61-ev-'+pid+'.js').then(function(){
+   var t=(window.__V61_EV||{})[key];
    if(t&&typeof speakText==='function')speakText(key.split('|')[1]+'. '+t,key.split('|')[1]);
   });
   return;
@@ -4858,8 +4874,46 @@ if(window.LIBRARY){LIBRARY.forEach(function(s){if(s.name.indexOf('Hậu Hán th�
 
 if(typeof renderCompare==='function')try{renderCompare();}catch(e){}
 if(window.__V26&&window.__V26.applyHash)try{window.__V26.applyHash(true);}catch(e){}
-window.__V60={events:563,wordsPerEvent:'tu nhien theo tu lieu',singleNarrative:true,runtimeCache:true,templateFillerRemoved:true,rulers:79,coLoaReport:true,hanThuQuyen86:true,hanThuQuyen24:true};
+window.__V61={events:563,wordsPerEvent:'tu nhien theo tu lieu',singleNarrative:true,runtimeCache:true,rulers:81,nguyen13Separate:true,dragonLy:true,coLoaReport:true,hanThuQuyen86:true,hanThuQuyen24:true};
 })();
+</script>
+
+<div id="dragon61" aria-hidden="true"><svg viewBox="0 0 360 170" role="img" aria-label="Rồng vàng thời Lý">
+<defs><linearGradient id="d61gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d873"/><stop offset=".55" stop-color="#d9a92c"/><stop offset="1" stop-color="#a86f08"/></linearGradient></defs>
+<g class="d-body" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- mây lửa -->
+<g stroke="#c98a12" stroke-width="3" opacity=".75"><path d="M38 128c14-16 34-8 34 4 16-10 30 2 22 14-18 8-42 2-56-18Z"/><path d="M252 132c12-14 30-8 31 3 14-8 26 2 19 12-16 7-37 1-50-15Z"/><path d="M150 24c10-12 27-7 28 3 12-7 23 2 17 11-14 6-33 1-45-14Z"/></g>
+<!-- thân uốn lượn mềm kiểu Lý -->
+<path d="M28 108 C70 58,112 132,154 88 C190 50,224 104,262 72 C282 55,300 58,318 46" stroke="url(#d61gold)" stroke-width="17"/>
+<path d="M28 108 C70 58,112 132,154 88 C190 50,224 104,262 72 C282 55,300 58,318 46" stroke="#8a5a06" stroke-width="2.4" opacity=".55"/>
+<!-- vảy -->
+<g stroke="#8a5a06" stroke-width="2" opacity=".65"><path d="M58 86q8 10 18 6M82 96q9 9 19 4M112 104q10 7 19 1M142 92q10 6 18-1M172 72q10 5 18-2M202 76q10 6 18 0M232 88q10 4 17-3M262 70q9 3 16-4"/></g>
+<!-- vây lưng mềm -->
+<g stroke="#b8860b" stroke-width="3"><path d="M66 72q-4-16 8-24M104 96q0-17 13-24M146 78q3-16 16-20M188 62q6-14 18-16M228 78q8-12 20-13"/></g>
+<!-- chân + vuốt -->
+<g stroke="url(#d61gold)" stroke-width="7"><path d="M96 112q-8 20-24 26M196 84q2 22-12 34"/></g>
+<g stroke="#8a5a06" stroke-width="2.6"><path d="M72 138l-12 4M74 142l-9 9M184 118l-13 2M186 122l-10 8"/></g>
+<!-- đầu nhỏ -->
+<g><path d="M306 54q22-20 42-8 8 14-8 24-20 10-38-2-6-8 4-14Z" fill="url(#d61gold)" stroke="#8a5a06" stroke-width="2.4"/>
+<path d="M318 38q-8-20-26-26M330 34q-2-20-16-30" stroke="#8a5a06" stroke-width="3.4"/><!-- sừng -->
+<circle cx="332" cy="52" r="3.4" fill="#5c3a04"/>
+<path d="M344 62q10 4 16 0" stroke="#8a5a06" stroke-width="2.6"/>
+<g class="d-whisker" stroke="#a86f08" stroke-width="2.8"><path d="M348 66q22 10 12 30M342 72q14 16 2 32"/></g><!-- râu dài -->
+<path d="M312 42q-14-12-28-8M316 36q-10-16-24-18" stroke="#c98a12" stroke-width="3"/><!-- bờm -->
+</g>
+<!-- đuôi lửa -->
+<path d="M30 108q-24-4-24-24 14 4 20 14-2-16 8-26 6 16 2 30" fill="#e9b93c" opacity=".85"/>
+</g></svg></div>
+<script>
+/* v61 dragon toggle */
+(function(){"use strict";var d=document.getElementById('dragon61'),b=document.getElementById('dragonBtn');if(!d||!b)return;
+var KEY='ls-v61-dragon';var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var on=saved===null?!reduced:saved==='1';
+function apply(){d.classList.toggle('off',!on);b.setAttribute('aria-pressed',on?'true':'false');b.style.opacity=on?'1':'.45';b.title=on?'Tắt rồng vàng thời Lý':'Bật rồng vàng thời Lý';}
+b.addEventListener('click',function(){on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(e){}apply();});
+document.addEventListener('visibilitychange',function(){d.classList.toggle('paused',document.hidden);});
+apply();window.__V61_DRAGON={toggle:true,pointerEvents:'none',reducedMotion:!!reduced};})();
 </script>
 </body>
 </html>
