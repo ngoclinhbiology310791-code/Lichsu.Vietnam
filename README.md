@@ -1,6 +1,17 @@
-# Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989 (v70)
+# Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989 (v73)
 
 Ứng dụng web PWA đọc và nghe Lịch sử Việt Nam từ thời tiền sử, Văn Lang – Âu Lạc tới năm 1989, kèm chuyên đề biên giới/Gạc Ma và đối chiếu nguồn sau 1989 khi cần. Nội dung viết lại bằng lời gốc, đối chiếu sử liệu chính thống lẫn ngoài chính thống, hồi ký, khảo cổ và nghiên cứu nước ngoài. Chỉ bản GitHub web, không APK ở bản này.
+
+## v73
+- Giao diện lưới 2–3 cột toàn app: máy tính/máy tính bảng rộng 3 cột, máy tính bảng hẹp và điện thoại 2 cột, màn rất hẹp 1 cột. Áp dụng thời kỳ, dòng thời gian, trận đánh, nhân vật, Truyền kỳ, Vua chúa, sử liệu, tìm kiếm và playlist nghe kể; thẻ mở chi tiết chiếm toàn hàng.
+- Chip lọc xuống hàng không cắt, mục lục/bộ lọc/thống kê phụ vẫn ẩn sau nút ☰, nội dung chính hiện trước, hero gọn, nav không bóp chữ, không tràn ngang.
+- Giữ nguyên nội dung v72: 19 thời kỳ, 566 sự kiện, 28 trận, 211 nhân vật, 81 vua/chúa, 40 truyện, 144 nguồn, 179 câu đố dễ, hai bản đồ, icon Linh giữ chữ cổ áo, không rồng. Tổng 39 tệp phẳng, cache lich-su-viet-nam-v73. Chỉ GitHub, chưa test điện thoại, chưa gọi bản chốt.
+
+## v72
+- Rà soát độc lập bản phê bình v70: sửa CSS nav 641–900px, hero điện thoại 92px, khung cuộn truyện/vua chúa, thẻ Truyền kỳ lưới gọn, chip lọc xuống hàng không cắt, mục lục/bộ lọc/thống kê phụ mặc định ẩn sau nút mở.
+- Chuẩn hóa tag nguồn, chip lọc thư viện theo tagName thật, khử trùng sự kiện/nguồn lúc chạy; runtime giữ 563 sự kiện, 144 nguồn, 208 nhân vật, 81 vua/chúa, 36 truyện, 179 câu đố dễ.
+- Vạn Xuân thống nhất 602–603; mốc 1428 sửa nền móng Quốc triều hình luật thời Lê Thái Tổ; Ngọc Hồi – Đống Đa viết hoa đầu câu.
+- Hiệu năng: tách data71-stories.js/data71-rulers.js; hồ sơ nhân vật tách mục lục nhẹ + 6 nhóm data71-fig-*.js, bỏ nạp trước lúc ranh; nén icon. Tổng 38 tệp phẳng, cache lich-su-viet-nam-v72. Chỉ GitHub, chưa test điện thoại, chưa gọi bản chốt.
 
 ## v70
 - Bổ sung quyết định Bắc Kinh 1979 qua hai nghiên cứu: King C. Chen, China's War with Vietnam, 1979: Issues, Decisions, and Implications, Hoover Institution Press 1987, Scribd 248 trang, đọc chọn lọc chương 4–7 trang sách 67–88, 96–114, 118, 150; Xiaoming Zhang, bài Journal of Cold War Studies 12(3) 2010 tr.3–29, bản dịch Vũ Minh Hải, Nghiên cứu Quốc tế #122 19/02/2014, PDF 30 trang đọc kỹ toàn bài. Bài Zhang 2010 không phải sách Deng Xiaoping's Long War nguyên bản còn thiếu ★.
@@ -42,7 +53,7 @@
 ## v60
 - Nâng 79 hồ sơ vua/chúa lên 2.000–3.000+ chữ (trung bình 2889.8 chữ, ngắn nhất 2320, dài nhất 3957), cấu trúc 6 phần bắt buộc: 1 Thông tin khái quát (bảng tóm tắt đầu bài), 2 Bối cảnh và con đường lên ngôi, 3 Dấu ấn trị vì (chính trị/pháp luật, quân sự/ngoại giao, kinh tế/văn hóa), 4 Chân dung con người và tính cách, 5 Hạn chế và góc nhìn đa chiều, 6 Di sản và giai thoại (giai thoại ghi rõ dân gian). Vua đời sau dài hơn vua sớm mỏng tư liệu.
 - 13 vua triều Nguyễn Gia Long→Bảo Đại (11 hồ sơ, Dục Đức/Hiệp Hòa/Kiến Phúc kể riêng từng vị trong một hồ sơ) viết cực kỳ chi tiết, dài nhất, trung bình 3642.9 chữ/hồ sơ.
-- Dựa hoàn toàn tư liệu đã nạp trong app (128 nguồn, 563 sự kiện, 208 nhân vật, trận đánh, truyền kỳ), tuyệt đối không bịa; tên húy/miếu hiệu/niên hiệu/sinh-mất thiếu ghi ★, không độn câu mẫu. Hồ sơ vua chúa nằm trong data52-stories-rulers.js nạp lười khi mở tab/chip.
+- Dựa hoàn toàn tư liệu đã nạp trong app (128 nguồn, 563 sự kiện, 208 nhân vật, trận đánh, truyền kỳ), tuyệt đối không bịa; tên húy/miếu hiệu/niên hiệu/sinh-mất thiếu ghi ★, không độn câu mẫu. Hồ sơ vua chúa nằm trong data71-stories.js + data71-rulers.js nạp lười khi mở tab/chip.
 - Dữ liệu sự kiện đổi tên data60-ev-*.js nạp lười, runtime cache, cache lich-su-viet-nam-v60.
 ## v59
 - Gỡ nốt đoạn mẫu điền tên sự kiện theo rà soát v58 (228 đoạn ở 99/563 bài; gỡ 417 câu mẫu, độ dài tự nhiên trung bình 1,768 chữ, ngắn nhất 458, dài nhất 2080), gỡ khung/kết mẫu ở 36 hồ sơ vua chúa cũ (324 câu) và 36 truyện truyền kỳ (280 câu), viết chi tiết đủ 76 mục vua/chúa–niên hiệu nét riêng (công, tội/giới hạn, việc đã làm, câu chuyện, truyền kỳ, giá trị) dựa hoàn toàn tư liệu đã nạp trong app, điểm thiếu ★; cộng Hùng Vương, Mai Thúc Loan, Phùng Hưng thành 79 hồ sơ (trung bình 465 chữ/hồ sơ). Chip vua chúa khớp theo tên gọi khác + năm trị vì từng hồ sơ.
@@ -56,8 +67,8 @@
 - Điểm tư liệu thiếu/tranh luận chỉ đánh dấu ★ trong app; danh sách tư liệu cần tìm ghi riêng ngoài app.
 
 ## Triển khai trên GitHub Pages
-1. Giải nén zip v65, ghi đè toàn bộ 31 tệp ở thư mục gốc repo Lichsu.Vietnam.
-2. Mở trang một lần, đóng hẳn tab rồi mở lại để nhận cache v65.
+1. Giải nén zip v73, ghi đè toàn bộ 39 tệp ở thư mục gốc repo Lichsu.Vietnam.
+2. Mở trang một lần, đóng hẳn tab rồi mở lại để nhận cache lich-su-viet-nam-v73.
 3. Chạm vào bất kỳ sự kiện nào để mở bài kể đầy đủ theo tư liệu hiện có.
 
 ## Ghi chú
