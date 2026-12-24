@@ -1,11 +1,68 @@
-# Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989 (v73)
+# Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989 (v83)
+
+## v83
+
+- Rà soát 19 thời kỳ: mỗi thời kỳ thêm đoạn “Đọc trọn vẹn v83” tổng hợp chính trị, kinh tế, xã hội, văn hóa, quân sự, di sản và giới hạn sử liệu từ dữ liệu đã có trong app; không thêm số liệu bịa, chỗ thiếu ghi ★.
+- Sửa cụm lặp “thịnh trị thịnh trị” và câu lặp nền tự chủ.
+- Giữ 19 thời kỳ, 566 sự kiện, 28 trận, 211 nhân vật, 81 vua/chúa, 46 truyện, 152 nguồn, 179 câu đố dễ, lưới 2–3 cột, mục lục ẩn ☰, hai bản đồ, không rồng.
+- Tổng 41 tệp phẳng, cache `lich-su-viet-nam-v83`. Chỉ GitHub. Chưa test điện thoại, chưa gọi bản chốt.
+
+## v82
+
+- Bổ sung từ *Lịch Triều Hiến Chương Loại Chí* tập 2 (Phan Huy Chú) bản Scribd 730 trang Linh gửi. Mức đọc: mục lục cuối sách, Khoa mục chí trang in 5–6, 14–15, 28, 37–38, 48–49, 60, Quốc dụng chí trang in 85–87, Cách dùng tiền tệ trang in 111–113, 116–119 — chưa đọc trọn ★.
+- Chuyên đề khoa cử thêm đoạn “Đọc sâu v82: Khoa mục chí”: khoa cử là đường tuyển người cho nhà nước, sàng lọc Hương–Hội–Đình, chi thi Hương khoảng 1.007 quan; số đỗ từng khoa chưa thống kê ★.
+- Chuyên đề tiền tệ thêm đoạn “Đọc sâu v82: Quốc dụng chí”: tiền tệ là một trong tám môn quốc dụng, tiền giấy nhà Hồ mất tín nhiệm, nhà Lê đúc tiền cấm tiền xấu và giám sát đúc; số liệu tiền đúc/thuế cảng chưa có ★.
+- Cập nhật mô tả nguồn Lịch Triều Hiến Chương Loại Chí trong thư viện (vẫn 152 nguồn, không thêm nguồn trùng), viết lại lời gốc, không chép nguyên văn.
+- Tổng 41 tệp phẳng, cache `lich-su-viet-nam-v82`. Chỉ bản GitHub web. Chưa test điện thoại, chưa gọi bản chốt.
+
+## v81
+
+- **Tối ưu hiệu năng mạnh:** Tách toàn bộ khối script nội tuyến (~1,28 MB) khỏi `index.html` sang `data81-app.js`, giảm dung lượng `index.html` từ 1,62 MB xuống ~59 KB (~96%) giúp tải và dựng trang lần đầu nhanh hơn hẳn trên điện thoại; thêm `fetchpriority="high"` cho ảnh bìa `hero.webp`, rút gọn weight Google Fonts và thêm `debounce` 200ms cho ô tìm kiếm tiếng Việt.
+- **Sửa lỗi kỹ thuật & giao diện:** Gỡ kẹt cuộn lồng nhau (`max-height`/`overflow-y:auto`) ở các lưới `#periodGrid`, `#battleGrid`, `#figureGrid`, `#libraryGrid`, `#searchResults`; xóa bản ghi trùng *Trần Thủ Độ* trong `HEAVY.figures`; cập nhật đúng dòng mô tả tab Đố vui (179 câu đố + xếp niên đại + đoán nhân vật) và đồng bộ thông số metadata.
+- **Nâng cấp hiển thị 3D tối ưu GPU (`v81-upgrade.js` + `#v81-3d-css`):**
+  - Thêm nút bật/tắt **🧊 3D / ◻ 2D** trên thanh công cụ (lưu lựa chọn, tự tôn trọng `prefers-reduced-motion`).
+  - Thẻ, tab, chip và nút bấm nổi khối 3D (Tactile 3D UI) có viền sáng cạnh trên, gờ đáy nổi và hiệu ứng lún mượt khi bấm; hỗ trợ nghiêng 3D nhẹ theo chuột trên máy tính.
+  - Nâng cấp 28 trận đánh thành **Sa bàn 2.5D Isometric** có độ sâu địa hình, bóng đổ quân ta/địch và nút chuyển nhanh **Sa bàn 3D / Bản đồ 2D** ngay trong bài trận đánh.
+  - Tăng chiều sâu nổi khối cho bản đồ lịch sử và ghim mốc thời kỳ.
+- **Bổ sung nội dung & tương tác mới:**
+  - Thêm 2 chuyên đề đối chiếu viết lại lời gốc: *Khoa cử và giáo dục Đại Việt (1070–1919)* và *Tiền tệ và mạng lưới thương cảng Việt Nam qua các triều đại*.
+  - Thêm chế độ chơi mới trong tab Đố vui: **🕵️ Đoán nhân vật qua 3 gợi ý** (tính điểm theo số gợi ý đã mở, liên kết thẳng tới hồ sơ 211 nhân vật).
+- Tổng 41 tệp phẳng, cache `lich-su-viet-nam-v81`. Chỉ bản GitHub web.
+
+## v80
+
+- Rà soát v79: 19 thời kỳ, 566 sự kiện, 28 trận, 211 nhân vật, 81 vua/chúa, 46 truyện truyền kỳ (34.884 chữ), 152 nguồn, 179 câu đố dễ; không rồng, lưới 2–3 cột, mục lục ẩn ☰, hai bản đồ, icon Linh giữ chữ cổ áo, chỉ GitHub.
+- Bổ sung đoạn “Đọc sâu từ hồ sơ hiện có” cho ba hồ sơ nhân vật mỏng nhất — Võ Thị Sáu, Đoàn Văn Khâm, Nguyễn Chí Thanh — chỉ tổng hợp từ chính mục 2–3 của từng hồ sơ, phần chưa có văn bản gốc giữ dấu ★, không thêm tình tiết bịa.
+- Tổng 39 tệp phẳng, cache lich-su-viet-nam-v80. Chưa test điện thoại, chưa gọi bản chốt.
 
 Ứng dụng web PWA đọc và nghe Lịch sử Việt Nam từ thời tiền sử, Văn Lang – Âu Lạc tới năm 1989, kèm chuyên đề biên giới/Gạc Ma và đối chiếu nguồn sau 1989 khi cần. Nội dung viết lại bằng lời gốc, đối chiếu sử liệu chính thống lẫn ngoài chính thống, hồi ký, khảo cổ và nghiên cứu nước ngoài. Chỉ bản GitHub web, không APK ở bản này.
 
-## v73
+## v79
+- Rà soát tiếp v78: bổ sung lớp phân tích và nguồn cho 6 truyện Truyền Kỳ Mạn Lục mỏng nhất (Hạng Vương, Nghĩa phụ Khoái Châu, Đào Thị, Xương Giang, Chùa hoang Đông Triều, Lệ Nương) từ chính cốt truyện chương 1, 2, 7, 13, 15, 18 trong hai PDF Linh đã gửi, viết lại lời gốc, không thêm tình tiết bịa, tách lớp truyền kỳ/chính sử/quan điểm tác giả. Tổng chữ truyện 33551 → 34884.
+- Sửa mô tả manifest còn ghi 25 trận thành đúng 28 trận, bổ sung đủ 566 sự kiện, 211 nhân vật, 81 vua/chúa, 46 truyện, 152 nguồn, 179 câu đố dễ. Giữ 19 thời kỳ, lưới 2–3 cột, mục lục ẩn ☰, quiz dễ, hai bản đồ, icon Linh giữ chữ cổ áo, không rồng, chỉ GitHub. Tổng 39 tệp phẳng, cache lich-su-viet-nam-v79. Chưa test điện thoại, chưa gọi bản chốt.
+
+## v78
+- Viết lại truyện Thánh Mẫu Liễu Hạnh thật hay, có hồn, từ sách kinh giáng bút Scribd 46 trang không rõ tác giả/năm: Bửu cáo, Tam thế thực lục văn vần trang Scribd 15–18, sự tích cuối sách trang 36–46 bị cắt cụt chỉ lần giáng thứ nhất 1434–1473 ở Trần Xá, Đại An, Nghĩa Hưng, Nam Định; cha Phạm Đức Chánh hiệu Huyền Viên, mẹ Thuần Nhứt, sinh giờ Dần ngày 6 tháng 3 năm Giáp Dần Thiệu Bình nguyên niên đời Lê Thái Tông, tên Tiên Nga, hương huệ, hiếu thảo, rời trần năm 1473 tuổi 40.
+- Tách rõ lớp truyền thuyết/hạt nhân thật; dị bản dân gian, Phủ Dầy, Phủ Tây Hồ, Đền Sòng, hầu đồng ghi theo tư liệu app đã có, không gán cho file sách kinh. Thiếu ★ lần giáng thứ hai, thứ ba, thần tích gốc từng đền, lễ hội, tác giả/năm in sách kinh.
+- Truyện Liễu Hạnh 716 → 1310 chữ; giữ 46 truyện, tổng khoảng 33,551 chữ truyện. Nguồn 151 → 152. Giữ 19 thời kỳ, 566 sự kiện, 28 trận, 211 nhân vật, 81 vua/chúa, 179 câu đố dễ, lưới 2–3 cột, mục lục ẩn ☰, hai bản đồ, icon Linh giữ chữ cổ áo, không rồng. Tổng 39 tệp phẳng, cache lich-su-viet-nam-v78. Chỉ GitHub, chưa test điện thoại, chưa gọi bản chốt.
+
+## v77
+- Đối chiếu Truyền Kỳ Mạn Lục hai PDF cùng bản dịch: bản 205 trang và bản thuviensach 166 trang, lời tựa Nguyễn Dữ Đỗ Tùng Thanh Miện, in 1768, Nguyễn Bỉnh Khiêm phủ chính, Nguyễn Thế Nghi dịch Nôm, 20 truyện. Không dị cốt, chỉ khác dàn trang/tiêu đề lặp, không trùng nguồn.
+- Sửa đúng cốt gốc Cây Gạo chương 3, Dạ Xoa chương 20, Phạm Tử Hư chương 10; bổ sung Từ Thức chương 9, Nam Xương chương 12, Tản Viên chương 8. Thêm 6 truyện mới: Hạng Vương, Nghĩa phụ Khoái Châu, Đào Thị, Xương Giang, Chùa hoang Đông Triều, Lệ Nương. Truyện 40 → 46, tổng khoảng 32.957 chữ.
+- Bổ sung Bà Chúa Xứ núi Sam từ Hồ Thị Đào, Nguyễn Quốc Bình, Tạp chí Khoa học ĐH Đồng Tháp 10(2) 2021 trang 37–46: Shiva/Uma/Kali, miếu 1820, tượng Vishnu/Malleret, lễ Vía Bà 22–27 tháng tư âm lịch, giá trị văn hóa; niên đại tượng ★.
+- Bổ sung Thiên Y A Na từ Bá Minh Truyền 2025 trang 71–80, bài Khánh Hòa trang in 108–111 và Scribd Tháp Bà Ponaga 12 trang không rõ tác giả nguồn thứ cấp: Po Ina Nagar mẫu hệ Chăm, Katê/Cambur, đền Hữu Đức/Bỉnh Nghĩa/Vụ Bổn, dung hội Việt Chăm, Am Chúa, lễ tháng ba; số đo/niên đại tháp tượng Scribd ★ cần khảo cổ độc lập.
+- Nguồn 146 → 151. Giữ 19 thời kỳ, 566 sự kiện, 28 trận, 211 nhân vật, 81 vua/chúa, 179 câu đố dễ, lưới 2–3 cột, mục lục ẩn ☰, hai bản đồ, icon Linh giữ chữ cổ áo, không rồng. Tổng 39 tệp phẳng, cache lich-su-viet-nam-v77. Chỉ GitHub, chưa test điện thoại, chưa gọi bản chốt.
+
+## v75
+- Bổ sung Lịch sử Việt Nam tập II, Phan Huy Lê chủ biên cùng Nguyễn Quang Ngọc, Dương Văn Huân, Nguyễn Đức Nhuệ, Trương Hữu Quýnh, Phạm Xanh, Nguyễn Đình Lễ, Trần Bá Đệ, NXB Giáo dục; Scribd 833 trang quét, sách in 7–826, mục lục 828–835, đọc mục lục gần toàn bộ và mẫu rải khắp, không hết 833 trang, OCR lỗi dấu.
+- Narrative lời gốc gắn Hồ–Minh, Lê sơ, Mạc/phân tranh, Tây Sơn, Nguyễn, trích trang in 7, 8, 48, 64, 120, 154, 203, 281, 335, 344, 426, 471, 494, 644, 794; số liệu kiểm chứng trang gốc ★.
+- Đối chiếu Việt Điện U Linh Tập, Lý Tế Xuyên, Lê Hữu Mục dịch, PDF 110 trang: Bố Cái 27–29, Triệu Việt Vương–Lý Nam Đế 30–34, Nhị Trưng 36–37, Lý Ông Trọng 44–45, Tô Lịch 49–50, Đồng Cổ 73–74, Long Độ 75–76, Tản Viên Sơn Tinh 81–82; bổ sung dị bản vào truyện Sơn Tinh–Thủy Tinh, Lý Ông Trọng và đoạn thời kỳ liên quan, không chép nguyên văn dài.
+- Nguồn 144 → 145, cập nhật mức đọc Việt Điện U Linh không trùng. Giữ 19 thời kỳ, 566 sự kiện, 28 trận, 211 nhân vật, 81 vua/chúa, 40 truyện, 179 câu đố dễ, lưới 2–3 cột, mục lục ẩn ☰, hai bản đồ, icon Linh giữ chữ cổ áo, không rồng. Tổng 39 tệp phẳng, cache lich-su-viet-nam-v76. Chỉ GitHub, chưa test điện thoại, chưa gọi bản chốt.
+
+## v74
 - Giao diện lưới 2–3 cột toàn app: máy tính/máy tính bảng rộng 3 cột, máy tính bảng hẹp và điện thoại 2 cột, màn rất hẹp 1 cột. Áp dụng thời kỳ, dòng thời gian, trận đánh, nhân vật, Truyền kỳ, Vua chúa, sử liệu, tìm kiếm và playlist nghe kể; thẻ mở chi tiết chiếm toàn hàng.
 - Chip lọc xuống hàng không cắt, mục lục/bộ lọc/thống kê phụ vẫn ẩn sau nút ☰, nội dung chính hiện trước, hero gọn, nav không bóp chữ, không tràn ngang.
-- Giữ nguyên nội dung v72: 19 thời kỳ, 566 sự kiện, 28 trận, 211 nhân vật, 81 vua/chúa, 40 truyện, 144 nguồn, 179 câu đố dễ, hai bản đồ, icon Linh giữ chữ cổ áo, không rồng. Tổng 39 tệp phẳng, cache lich-su-viet-nam-v73. Chỉ GitHub, chưa test điện thoại, chưa gọi bản chốt.
+- Giữ nguyên nội dung v72: 19 thời kỳ, 566 sự kiện, 28 trận, 211 nhân vật, 81 vua/chúa, 40 truyện, 144 nguồn, 179 câu đố dễ, hai bản đồ, icon Linh giữ chữ cổ áo, không rồng. Tổng 39 tệp phẳng, cache lich-su-viet-nam-v74. Chỉ GitHub, chưa test điện thoại, chưa gọi bản chốt.
 
 ## v72
 - Rà soát độc lập bản phê bình v70: sửa CSS nav 641–900px, hero điện thoại 92px, khung cuộn truyện/vua chúa, thẻ Truyền kỳ lưới gọn, chip lọc xuống hàng không cắt, mục lục/bộ lọc/thống kê phụ mặc định ẩn sau nút mở.
@@ -67,8 +124,8 @@
 - Điểm tư liệu thiếu/tranh luận chỉ đánh dấu ★ trong app; danh sách tư liệu cần tìm ghi riêng ngoài app.
 
 ## Triển khai trên GitHub Pages
-1. Giải nén zip v73, ghi đè toàn bộ 39 tệp ở thư mục gốc repo Lichsu.Vietnam.
-2. Mở trang một lần, đóng hẳn tab rồi mở lại để nhận cache lich-su-viet-nam-v73.
+1. Giải nén zip v82, ghi đè toàn bộ 41 tệp ở thư mục gốc repo Lichsu.Vietnam.
+2. Mở trang một lần, đóng hẳn tab rồi mở lại để nhận cache lich-su-viet-nam-v82.
 3. Chạm vào bất kỳ sự kiện nào để mở bài kể đầy đủ theo tư liệu hiện có.
 
 ## Ghi chú

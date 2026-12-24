@@ -391,7 +391,7 @@ var LIBRARY = [
 {tag:"uno",tagName:"Sử tư nhân",name:"Việt Nam Sử Lược",meta:"Trần Trọng Kim, 1919",
  desc:"Cuốn sử Việt đầu tiên viết bằng chữ quốc ngữ theo lối hiện đại, dễ đọc, hệ thống mạch lạc. Trần Trọng Kim có quan điểm riêng (từng làm Thủ tướng chính phủ Trần Trọng Kim năm 1945) nên một số đánh giá còn tranh luận, nhưng giá trị phổ cập lịch sử của sách rất lớn."},
 {tag:"uno",tagName:"Sử tư nhân",name:"Lịch Triều Hiến Chương Loại Chí",meta:"Phan Huy Chú, thế kỷ XIX",
- desc:"Bách khoa thư về chế độ các triều đại: địa lý, nhân vật, quan chức, lễ nghi, binh chế, hình luật, văn tịch. Nguồn tra cứu vô giá về thể chế Đại Việt, viết khách quan, cẩn trọng."},
+ desc:"Bách khoa thư về chế độ các triều đại: địa lý, nhân vật, quan chức, lễ nghi, binh chế, hình luật, văn tịch. Nguồn tra cứu vô giá về thể chế Đại Việt, viết khách quan, cẩn trọng. Mức đọc v82: tập 2 bản Scribd 730 trang Linh gửi, đã đọc mục lục cuối sách, Khoa mục chí trang in 5–6, 14–15, 28, 37–38, 48–49, 60, Quốc dụng chí trang in 85–87, Cách dùng tiền tệ trang in 111–113, 116–119; chưa đọc trọn ★. Bổ sung vào chuyên đề khoa cử (thi Hương khoảng 1.007 quan, sàng lọc Hương–Hội–Đình) và tiền tệ (một trong tám môn quốc dụng, tiền giấy Hồ mất tín nhiệm, Lê đúc tiền cấm tiền xấu, giám sát đúc)."},
 {tag:"uno",tagName:"Sử tư nhân",name:"Hoàng Lê Nhất Thống Chí",meta:"Ngô gia văn phái, cuối thế kỷ XVIII – đầu XIX",
  desc:"Tiểu thuyết chương hồi lịch sử về thời Lê mạt – Tây Sơn, viết gần với sự kiện, nhiều chi tiết sinh động về Quang Trung, vua Lê, chúa Trịnh. Là văn học lịch sử nên cần đối chiếu với chính sử khi dùng làm tư liệu."},
 {tag:"uno",tagName:"Tư liệu gốc",name:"Bình Ngô Đại Cáo – Hịch Tướng Sĩ – Chiếu Dời Đô",meta:"Nguyễn Trãi, Trần Hưng Đạo, Lý Thái Tổ",

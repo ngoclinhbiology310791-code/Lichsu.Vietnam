@@ -1,5 +1,5 @@
-const CACHE = "lich-su-viet-nam-v73";
-const CORE_FILES = ["./", "index.html", "data72-core.js", "manifest.json", "hero.webp", "icon-192.png", "icon-512.png", "icon-180.png", "icon-maskable-512.png"];
+const CACHE = "lich-su-viet-nam-v83";
+const CORE_FILES = ["./", "index.html", "data72-core.js", "data81-app.js", "v83-upgrade.js", "manifest.json", "hero.webp", "icon-192.png", "icon-512.png", "icon-180.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE_FILES)).then(() => self.skipWaiting()));
 });
