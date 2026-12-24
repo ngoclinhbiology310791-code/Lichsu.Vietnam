@@ -202,7 +202,7 @@ function mountGuessFigureGame(){
   function render(opts){
     var c1 = "<b>Gợi ý 1 (Niên đại / Thời kỳ):</b> " + esc(current.years || "Lịch sử Việt Nam");
     var c2 = "<b>Gợi ý 2 (Vai trò):</b> " + esc(maskName(current.role, current.name));
-    var bioSnippet = maskName(current.bio, current.name);
+    var bioSnippet = maskName(String(current.bio||"").replace(/<[^>]+>/g," ").replace(/\s+/g," "), current.name);
     if(bioSnippet.length > 190) bioSnippet = bioSnippet.slice(0, 187).replace(/\s+\S*$/, "") + "…";
     var c3 = "<b>Gợi ý 3 (Dấu ấn):</b> " + esc(bioSnippet);
 
@@ -246,7 +246,7 @@ function mountGuessFigureGame(){
         var res = document.getElementById("v81Res");
         res.innerHTML =
           "<div class='note-box'><h4>" + (ok ? ("✓ Chính xác! +" + pts + " điểm") : ("Chưa đúng — Đáp án: " + esc(current.name))) + "</h4>" +
-          "<p><b>" + esc(current.name) + "</b> (" + esc(current.years) + ") — " + esc(current.role) + ". " + esc(current.bio.slice(0, 220)) + (current.bio.length > 220 ? "…" : "") + "</p></div>" +
+          "<p><b>" + esc(current.name) + "</b> (" + esc(current.years) + ") — " + esc(current.role) + ". " + esc(String(current.bio||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0, 220)) + (current.bio.length > 220 ? "…" : "") + "</p></div>" +
           "<div class='v26-row' style='margin-top:8px'>" +
             "<button class='big-btn' id='v81Next'>Câu tiếp theo →</button>" +
             "<button class='v26-btn' id='v81OpenFig'>👤 Mở hồ sơ nhân vật</button>" +

@@ -1,5 +1,5 @@
-const CACHE = "lich-su-viet-nam-v83";
-const CORE_FILES = ["./", "index.html", "data72-core.js", "data81-app.js", "v83-upgrade.js", "manifest.json", "hero.webp", "icon-192.png", "icon-512.png", "icon-180.png", "icon-maskable-512.png"];
+const CACHE = "lich-su-viet-nam-v112";
+const CORE_FILES = ["./", "index.html", "style.css?v=112", "data72-core.js?v=112", "data81-app.js?v=112", "data81-supp.js?v=112", "v83-upgrade.js?v=112", "v112-upgrade.js?v=112", "manifest.json", "hero.webp", "icon-192.png", "icon-512.png", "icon-180.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE_FILES)).then(() => self.skipWaiting()));
 });
@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
     }).catch(() => caches.match(req).then(hit => hit || caches.match("index.html"))));
     return;
   }
-  /* Runtime cache: data72-core/data63/data71-fig/data71-stories/data71-rulers chi tai va luu offline khi nguoi dung mo dung phan do (nap luoi that). */
+  /* Runtime cache: du lieu nap luoi (data63/data71-fig/stories/rulers-1..3/data51) chi tai va luu offline khi mo dung phan do. */
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
     if (res && res.ok && (res.type === "basic" || res.type === "cors")) {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
