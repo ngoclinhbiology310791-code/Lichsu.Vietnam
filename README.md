@@ -5,8 +5,8 @@
 ## Nội dung
 
 - 19 thời kỳ, 571 sự kiện có bài kể chi tiết, ảnh bản đồ chính lớn rõ chạm phóng to (Hoàng Sa – Trường Sa đầy đủ, sơ đồ minh họa, một số chữ nhỏ có thể sai) + hai bản đồ tương tác xưa – nay phụ.
-- 202 nhân vật, trong đó 199 hồ sơ sâu 7 phần kèm niên biểu; 199/199 hồ sơ đạt 3.000+ chữ sau bổ sung mục Đọc sâu riêng cho 45 hồ sơ từng dưới chuẩn (chỉ tổng hợp dữ kiện sẵn có trong hồ sơ, điểm thiếu vẫn ghi ★ cần tài liệu gốc).
-- 81 hồ sơ vua/chúa cấu trúc 6 phần, 13 vua Nguyễn tách riêng từng vị.
+- 186 nhân vật, trong đó 183 hồ sơ sâu 7 phần kèm niên biểu (v131 gộp 3 cặp trùng Bà Triệu/Triệu Thị Trinh, Đinh Tiên Hoàng/Đinh Bộ Lĩnh, Huyền Trân 3 hồ sơ thành 1); khoảng 133/183 hồ sơ đạt 5.000+ từ (chuẩn 5.000–6.000 từ nếu đủ tài liệu, nhiều tài liệu hơn 10.000 cũng được; còn khoảng 50 hồ sơ dưới chuẩn ghi ★ thiếu tài liệu chuyên sâu, không độn).
+- 118 hồ sơ vua/chúa tách riêng cấu trúc 6 phần: 91 vua/hoàng đế + 21 chúa chính thức + Trịnh Cối, Nguyễn Phúc Dương + 4 vị tự chủ Khúc Thừa Dụ, Khúc Hạo, Khúc Thừa Mỹ, Dương Đình Nghệ; 33 hồ sơ đạt 6.000+ chữ, 107 hồ sơ đạt 5.000+ chữ, 11 hồ sơ dưới 5.000 ghi rõ thiếu tài liệu ★ không độn (sau bổ sung v129).
 - 35 trận đánh, 46 truyện truyền kỳ (tách lớp truyền thuyết và hạt nhân thật), 172 câu đố vui.
 - V117 bổ sung từ Lịch Sử Việt Nam tập 1 PDF full 673 trang (Vũ Duy Mền chủ biên, tái bản 2017): 23 bài sự kiện mỏng thời Văn Lang – Âu Lạc – Bắc thuộc – Champa – Phù Nam – tự chủ và 6 hồ sơ nhân vật, viết lại lời gốc ghi trang, tranh cãi giữ ★.
 - V118 bổ sung từ Lịch Sử Việt Nam tập 2 DOCX full (Trần Thị Vinh chủ biên, 2013): 8 bài sự kiện Lý–Trần mỏng nhất và 8 hồ sơ nhân vật Lý–Trần còn yếu, viết lại lời gốc ghi chương/trang, tranh cãi giữ ★.
@@ -16,7 +16,11 @@
 - V122 bổ sung từ Lịch Sử Việt Nam tập 12, 13, 14, 15 DOCX full Linh gửi (cập nhật tại chỗ nguồn tập 12, 13, 15 cũ đọc mục lục/đọc dở, thêm mới tập 14, tổng nguồn 230 → 231; tập 15 chỉ dùng chương I phần tới 1989): 25 bài sự kiện, 11 trận và 12 hồ sơ nhân vật giai đoạn 1954–1989, viết lại lời gốc ghi chương/trang, số liệu tranh cãi giữ ★. Bộ 15 tập khi ấy còn thiếu tập 7 (1897–1918), đã bổ sung ở v123.
 - V123 bổ sung từ Lịch Sử Việt Nam tập 7 DOCX full Linh gửi (Tạ Thị Thúy chủ biên, 2017, 663 trang, ISBN 978-604-944-930-7), tập cuối cùng còn thiếu, nay đủ bộ 15 tập, tổng nguồn 231 → 232: 12 bài sự kiện và 9 hồ sơ nhân vật giai đoạn 1897–1918, viết lại lời gốc ghi chương/trang, số liệu toàn Đông Dương ghi rõ phạm vi, mâu thuẫn nội bộ của sách giữ ★.
 - V124 sửa audit v123 và tối ưu máy tính: chuẩn hoá tagName thư viện chạy ở cuối sau mọi khối v117–v123 (nguồn Lịch Sử Việt Nam 15 tập gom đúng nhóm Quốc sử chính thống), xoá sự kiện trùng 1989 Rút quân khỏi Campuchia trong data72-core, MutationObserver gom bằng requestAnimationFrame, giao diện rộng lưới 4–5 cột/bài đọc thoải mái, giữ precache bản đồ vì chỉ dùng máy tính/GitHub, không APK.
-- Thư viện 232 nguồn đối chiếu: quốc sử chính thống, sử tư nhân, hồi ký, nghiên cứu nước ngoài, khảo cổ và truyền thuyết dân gian. Mỗi nguồn ghi mức đọc thật; nguồn mới đọc mục lục hoặc chưa đọc nguyên bản đều ghi ★.
+- V125 sửa lỗi cuộn đọc chi tiết: trước đây ấn “Đọc chi tiết”/thẻ thời kỳ, trang quay về đầu trang/bản đồ vì bài đọc nằm dưới bản đồ chính; nay mở bài là cuộn thẳng tới đầu bài (trừ thanh công cụ dính), đóng bài trả về đúng vị trí thẻ đã bấm, mở từ tìm kiếm/dòng thời gian thì đóng xong về thẻ của thời kỳ/trận đó. Áp dụng cho cả bài thời kỳ và bài trận đánh. Chuẩn độ dài nhân vật mới: tối thiểu 5.000–6.000 từ nếu đủ tài liệu, nhân vật nhiều tài liệu chi tiết hơn 10.000 từ cũng được, không độn; cập nhật dần theo đợt từ đủ bộ 15 tập. Đợt v125 bổ sung 18 hồ sơ yếu nhất chưa có mục bổ sung v117–v123 (Phạm Tu, Phạm Sư Man, Jaya Harivarman I, Khuông Việt đại sư, Phạm Cự Lượng, Lê Lai, Lương Thế Vinh, Trà Toàn, Mạc Mậu Hợp, Hải Thượng Lãn Ông, Nguyễn Du, Hoàng Diệu, Nguyễn Thiện Thuật, Nguyễn Bình, Đặng Văn Việt, Phạm Ngọc Thạch, Nguyễn Hữu An, Đoàn Duy Thành), mỗi hồ sơ thêm mục Đọc sâu bổ sung v125 khoảng 540–2.350 chữ viết lại lời gốc từ đúng tập liên quan, ghi chương/trang, sách nhắc ít thì ghi ★ chưa đủ đạt chuẩn cần tài liệu chuyên sâu riêng. Kèm kiểm tra niên đại theo Lịch Sử Việt Nam tập 1: răng người tối cổ Thẩm Khuyên/Thẩm Hai định tuổi ESR khoảng 401±51 đến 534±87 nghìn năm trước (tr.29) nên ghi khoảng 400.000–530.000 năm trước ★ thay vì mốc cứng 500.000, công cụ Núi Đọ khoảng 30 vạn năm còn tranh cãi ★ (tr.25–27); văn hóa Phùng Nguyên cuối thiên niên kỷ III đến nửa đầu thiên niên kỷ II TCN, ghi gọn khoảng 2000–1500 TCN ★ (tr.90–91).
+- V126 rà soát riêng tab nhân vật: viết bổ sung toàn bộ 199/187 hồ sơ sâu, tổng 339.783 từ mới, mỗi hồ sơ một mục Đọc sâu bổ sung v126 riêng trước mục 7, tổng hợp/phân tích từ hồ sơ hiện có và nội dung thật bộ Lịch Sử Việt Nam 15 tập (dữ kiện mới ghi tập), không bịa, thiếu/tranh cãi ghi ★. Sau đợt này 132/187 hồ sơ đạt 5.000+ từ, 7 hồ sơ đạt 6.000+ (cao nhất Nguyễn Thiện Thuật ~7.480, Mạc Mậu Hợp ~6.859, Nguyễn Huệ ~6.434 từ trong tệp hồ sơ), median ~5.076 từ; 67 hồ sơ còn dưới 5.000 chủ yếu là nhân vật đại diện/truyền thuyết hoặc thông sử 15 tập nhắc ít, cần tài liệu chuyên sâu riêng mới viết tiếp được.
+- V128: rà soát theo danh sách vua chúa Linh gửi (112 chính thức + 2 mở rộng), tách 7 mục gộp thành hồ sơ riêng, bổ sung 44 hồ sơ vua/chúa còn thiếu (27 vua + 17 chúa), tổng 118 mục; bổ sung Chủ tịch Hồ Chí Minh giai đoạn 1954–1969 trên 20.000 chữ từ tập 12–13, thiếu/tranh cãi ghi ★.
+- V127 xoá hẳn 12 nhân vật Linh chốt không cần khỏi tab nhân vật (Hồ Xuân Hương, Hoàng Minh Thảo, Trương Hữu Quýnh, Huỳnh Tấn Phát, Trần Huy Liệu, Kiến Phúc, Lê Phụng Hiểu, Trương Phụ, Lê Cung Hoàng, Nguyễn Thị Lộ, Phan Thanh Giản, Lê Đức Thọ; tên vẫn còn trong bài sự kiện/hồ sơ người khác như một phần diễn biến, Kiến Phúc vẫn giữ hồ sơ vua/chúa); bổ sung Khải Định, Lê Chiêu Thống, Nguyễn Văn Thiệu, Chế Mân, Đinh Liễn từ bộ 15 tập kèm danh sách tài liệu cần tìm thêm từng người; rà soát vua/chúa đủ thời kỳ, viết bổ sung 81/81 hồ sơ đạt 5.000+ từ, kiểm tra thiếu/thừa/trùng ghi trong báo cáo v127.
+- Thư viện 254 nguồn đối chiếu: quốc sử chính thống, sử tư nhân, hồi ký, nghiên cứu nước ngoài, khảo cổ và truyền thuyết dân gian. Mỗi nguồn ghi mức đọc thật; nguồn mới đọc mục lục hoặc chưa đọc nguyên bản đều ghi ★.
 
 ## Cách đọc
 
@@ -26,4 +30,21 @@
 
 ## Triển khai
 
-Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, đóng hẳn rồi mở lại để nhận cache `lich-su-viet-nam-v124`. App cài được lên màn hình chính (PWA), đọc offline sau lần tải đầu; dữ liệu hồ sơ nhân vật, vua chúa, truyện và bài sự kiện nạp lười khi mở đúng mục.
+Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, đóng hẳn rồi mở lại để nhận cache `lich-su-viet-nam-v131`. App cài được lên màn hình chính (PWA), đọc offline sau lần tải đầu; dữ liệu hồ sơ nhân vật, vua chúa, truyện và bài sự kiện nạp lười khi mở đúng mục.
+
+## v129
+- Bổ sung 44 hồ sơ vua/chúa chưa đạt chuẩn bằng nội dung thật Đại Việt Sử Ký Toàn Thư, Khâm Định Cương Mục, Việt Sử Toàn Thư Phạm Văn Sơn, Đại Nam Thực Lục đủ 10 tập và kho tài liệu Linh gửi 25/12/2026; thư viện 254 nguồn.
+- Chuẩn Linh chốt: tối thiểu 6.000 chữ nếu đủ tài liệu, tối đa dưới 25.000, không bịa/lặp; mục dưới 6.000 ghi rõ thiếu tài liệu nào. Nhân vật hiện đại thiếu tướng/đại tá/tình báo nhỏ bỏ qua, không cố 6.000.
+- Cache lich-su-viet-nam-v129, chỉ GitHub/máy tính, không APK.
+
+## v130
+- Audit 5 loại trên v129 rồi bổ sung Đọc sâu v130 cho toàn bộ 35 trận đánh và 46 truyện truyền kỳ từ Toàn Thư, bộ Lịch Sử Việt Nam 15 tập, Lam Sơn thực lục, Lĩnh Nam Chích Quái, Việt Điện U Linh, Truyền Kỳ Mạn Lục, Bình Định An Nam chiến đồ, Chiến trường Tống–Lý (diễn giải, ghi rõ), ebook Các trận đánh quan trọng (nguồn yếu, chỉ đối chiếu điểm khớp chính sử ★), Nam Hải dị nhân scan 0 chữ chưa lôi ★.
+- Chuẩn Linh chốt tối thiểu 6.000 chữ nếu đủ tài liệu, dưới 25.000, không bịa/lặp: đợt này chưa trận/truyện nào đạt 6.000 (trận 1.269–3.205, truyện 1.490–2.572 chữ phần text), cuối mỗi mục ghi rõ vì sao/thiếu tài liệu gì, chấp nhận ngắn không độn. Sự kiện/nhân vật/vua chúa xếp hàng đợt sau.
+- Cache lich-su-viet-nam-v131, 66 tệp phẳng, chỉ GitHub/máy tính, không APK.
+
+
+## v131
+- Audit mã nguồn/dữ liệu Linh gửi: renderLibrary chỉ render 1 lần ở cuối khối upgrade (các lần gọi v97–v130 bị hoãn), renderFigures + cập nhật stats sau khi xoá 12 nhân vật và gộp trùng, chuẩn hoá tagName lần cuối sau v129/v130 kèm dựng lại chip lọc và đối chiếu nguồn, MutationObserver v116 thu gọn chỉ quan sát container có chip/mục lục và bỏ qua lưới thư viện/nhân vật/trận/thời kỳ.
+- Gộp 3 cặp nhân vật trùng thành hồ sơ chuẩn duy nhất, tên còn lại giữ làm alias trong tên để tìm kiếm: Bà Triệu (Triệu Thị Trinh), Đinh Tiên Hoàng (Đinh Bộ Lĩnh), Công chúa Huyền Trân (gộp cả 3 hồ sơ Huyền Trân); giữ hồ sơ dài nhất làm chuẩn, không nối đoạn trùng nội dung. FIG_EXTRA mồ côi Đặng Thuỳ Trâm/Trần Văn Giàu đã xoá, không tạo thẻ vì Linh đã chốt không đưa tác giả/học gia vào tab nhân vật.
+- Sửa lỗi ấn thời kỳ quay lại bản đồ: khi đọc bài thời kỳ thì ẩn bản đồ chính/phụ và tiêu đề mục, cuộn thẳng tới đầu bài (không tranh smooth-scroll về đầu trang), đóng bài hiện lại bản đồ và trả về thẻ đã bấm.
+- Đọc bài dài: thanh tiến độ đọc, nút ↑ lên đầu bài, mục lục nổi bên phải trên màn hình rộng cho bài dài có từ 3 mục trở lên.

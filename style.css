@@ -697,3 +697,19 @@ body.map-lb-open{overflow:hidden}
  #periodGrid,#battleGrid,#figureGrid,#libraryGrid,#searchResults,#story52List,#ruler52List{grid-template-columns:repeat(5,minmax(0,1fr))!important}
  .reader{max-width:1080px}
 }
+
+/* v125: dau bai doc/muc chi tiet khong bi thanh cong cu sticky che khi cuon toi */
+#periodReader,#battleReader,.ev-det,.v52-card,.reader-body h3,.deep-h{scroll-margin-top:128px}
+@media(max-width:640px){#periodReader,#battleReader,.ev-det,.v52-card,.reader-body h3,.deep-h{scroll-margin-top:112px}}
+
+/* v131: thanh tien do doc, nut len dau, TOC noi */
+#v131Progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:9998;background:transparent;opacity:0;transition:opacity .25s;pointer-events:none}
+#v131Progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8860b,#8c1d18)}
+#v131Top{position:fixed;right:16px;bottom:18px;z-index:9998;width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.18);background:#8c1d18;color:#fff;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s}
+#v131Top.show{opacity:1;pointer-events:auto}
+#v131Toc{display:none;position:fixed;right:14px;top:118px;z-index:900;width:218px;max-height:62vh;overflow:auto;padding:10px 12px;border-radius:12px;background:var(--card,#fff8ea);color:var(--ink,#2a1c10);border:1px solid var(--line,rgba(0,0,0,.14));box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:.84rem}
+#v131Toc.show{display:block}
+#v131Toc b{display:block;margin-bottom:6px}
+#v131Toc a{display:block;padding:4px 6px;border-radius:7px;color:inherit;text-decoration:none;line-height:1.35}
+#v131Toc a.on{background:rgba(140,29,24,.13);font-weight:700}
+@media(max-width:1240px){#v131Toc{display:none!important}}

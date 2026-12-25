@@ -1,7 +1,7 @@
 {
   "name": "Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989",
   "short_name": "Sử Việt",
-  "description": "Hành trình lịch sử Việt Nam từ thuở sơ khai đến năm 1989: 19 thời kỳ, 571 sự kiện, 35 trận đánh, 202 nhân vật (199 hồ sơ sâu, 199 hồ sơ nhân vật 3.000+ chữ), 81 vua/chúa 3.000+ chữ, 46 truyện truyền kỳ, 232 nguồn đối chiếu, 172 câu đố dễ & đoán nhân vật, ảnh bản đồ chính lớn rõ chạm phóng to + hai bản đồ tương tác xưa–nay phụ, mục lục/bộ lọc ẩn sau nút ☰ chip ngắn; v124 tối ưu máy tính/GitHub: khung rộng 1440px, lưới 4–5 cột, bài đọc thoải mái, không APK.",
+  "description": "Hành trình lịch sử Việt Nam từ thuở sơ khai đến năm 1989: 19 thời kỳ, 571 sự kiện, 35 trận đánh, 186 nhân vật (183 hồ sơ sâu sau gộp trùng v131), 118 vua/chúa tách riêng sau rà soát v128, bổ sung v129–v131 (v130: 35 trận + 46 truyện Đọc sâu, chưa mục nào đạt 6.000 ghi rõ thiếu gì) từ Toàn thư/Cương mục/Thực Lục đủ 10 tập và kho tài liệu Linh gửi 25/12 (91 vua + 21 chúa + 2 mở rộng + 4 tự chủ), Hồ Chí Minh bổ sung 1954–1969 trên 20.000 chữ, 46 truyện truyền kỳ, 254 nguồn đối chiếu, 172 câu đố dễ, ảnh bản đồ chính lớn rõ chạm phóng to + hai bản đồ tương tác xưa–nay phụ, mục lục/bộ lọc ẩn sau nút ☰; tối ưu máy tính/GitHub, không APK.",
   "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",
