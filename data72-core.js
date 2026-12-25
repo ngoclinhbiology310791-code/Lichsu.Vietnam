@@ -370,7 +370,6 @@ var PERIODS = [
  [1984,"Mặt trận Vị Xuyên","Chiến đấu ác liệt giữ điểm cao Hà Giang tới 1989."],
  [1986,"Đại hội VI — Đổi Mới","Chuyển sang kinh tế thị trường định hướng xã hội chủ nghĩa."],
  [1988,"Gạc Ma","64 chiến sĩ hải quân hy sinh giữ Trường Sa."],
- [1989,"Rút quân khỏi Campuchia","Xung đột biên giới lắng xuống, mở đường bình thường hóa."],
  [1985,"Đổi tiền và tổng điều chỉnh giá – lương","Cải cách giá – lương – tiền thất bại, lạm phát phi mã, thúc đẩy quyết tâm Đổi Mới năm sau."],
  [1989,"Rút quân khỏi Campuchia","Việt Nam hoàn thành rút quân tình nguyện khỏi Campuchia, mở đường bình thường hóa quan hệ quốc tế."]],
  figures:["Lê Duẩn","Trường Chinh","Nguyễn Văn Linh","Phạm Văn Đồng"],
