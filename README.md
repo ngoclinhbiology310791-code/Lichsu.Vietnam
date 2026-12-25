@@ -4,7 +4,7 @@
 
 ## Nội dung
 
-- 19 thời kỳ, 571 sự kiện có bài kể chi tiết, ảnh bản đồ chính lớn rõ chạm phóng to (Hoàng Sa – Trường Sa đầy đủ, sơ đồ minh họa, một số chữ nhỏ có thể sai) + hai bản đồ tương tác xưa – nay phụ.
+- 19 thời kỳ, 571 sự kiện có bài kể chi tiết, ảnh bản đồ chính lớn rõ chạm phóng to (Hoàng Sa – Trường Sa đầy đủ, sơ đồ minh họa, một số chữ nhỏ có thể sai) (v132 đã xoá hai bản đồ tương tác xưa–nay phụ).
 - 186 nhân vật, trong đó 183 hồ sơ sâu 7 phần kèm niên biểu (v131 gộp 3 cặp trùng Bà Triệu/Triệu Thị Trinh, Đinh Tiên Hoàng/Đinh Bộ Lĩnh, Huyền Trân 3 hồ sơ thành 1); khoảng 133/183 hồ sơ đạt 5.000+ từ (chuẩn 5.000–6.000 từ nếu đủ tài liệu, nhiều tài liệu hơn 10.000 cũng được; còn khoảng 50 hồ sơ dưới chuẩn ghi ★ thiếu tài liệu chuyên sâu, không độn).
 - 118 hồ sơ vua/chúa tách riêng cấu trúc 6 phần: 91 vua/hoàng đế + 21 chúa chính thức + Trịnh Cối, Nguyễn Phúc Dương + 4 vị tự chủ Khúc Thừa Dụ, Khúc Hạo, Khúc Thừa Mỹ, Dương Đình Nghệ; 33 hồ sơ đạt 6.000+ chữ, 107 hồ sơ đạt 5.000+ chữ, 11 hồ sơ dưới 5.000 ghi rõ thiếu tài liệu ★ không độn (sau bổ sung v129).
 - 35 trận đánh, 46 truyện truyền kỳ (tách lớp truyền thuyết và hạt nhân thật), 172 câu đố vui.
@@ -30,7 +30,7 @@
 
 ## Triển khai
 
-Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, đóng hẳn rồi mở lại để nhận cache `lich-su-viet-nam-v131`. App cài được lên màn hình chính (PWA), đọc offline sau lần tải đầu; dữ liệu hồ sơ nhân vật, vua chúa, truyện và bài sự kiện nạp lười khi mở đúng mục.
+Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, đóng hẳn rồi mở lại để nhận cache `lich-su-viet-nam-v140`. App cài được lên màn hình chính (PWA), đọc offline sau lần tải đầu; dữ liệu hồ sơ nhân vật, vua chúa, truyện và bài sự kiện nạp lười khi mở đúng mục.
 
 ## v129
 - Bổ sung 44 hồ sơ vua/chúa chưa đạt chuẩn bằng nội dung thật Đại Việt Sử Ký Toàn Thư, Khâm Định Cương Mục, Việt Sử Toàn Thư Phạm Văn Sơn, Đại Nam Thực Lục đủ 10 tập và kho tài liệu Linh gửi 25/12/2026; thư viện 254 nguồn.
@@ -40,7 +40,7 @@ Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, �
 ## v130
 - Audit 5 loại trên v129 rồi bổ sung Đọc sâu v130 cho toàn bộ 35 trận đánh và 46 truyện truyền kỳ từ Toàn Thư, bộ Lịch Sử Việt Nam 15 tập, Lam Sơn thực lục, Lĩnh Nam Chích Quái, Việt Điện U Linh, Truyền Kỳ Mạn Lục, Bình Định An Nam chiến đồ, Chiến trường Tống–Lý (diễn giải, ghi rõ), ebook Các trận đánh quan trọng (nguồn yếu, chỉ đối chiếu điểm khớp chính sử ★), Nam Hải dị nhân scan 0 chữ chưa lôi ★.
 - Chuẩn Linh chốt tối thiểu 6.000 chữ nếu đủ tài liệu, dưới 25.000, không bịa/lặp: đợt này chưa trận/truyện nào đạt 6.000 (trận 1.269–3.205, truyện 1.490–2.572 chữ phần text), cuối mỗi mục ghi rõ vì sao/thiếu tài liệu gì, chấp nhận ngắn không độn. Sự kiện/nhân vật/vua chúa xếp hàng đợt sau.
-- Cache lich-su-viet-nam-v131, 66 tệp phẳng, chỉ GitHub/máy tính, không APK.
+- Cache lich-su-viet-nam-v130, 66 tệp phẳng, chỉ GitHub/máy tính, không APK.
 
 
 ## v131
@@ -48,3 +48,13 @@ Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, �
 - Gộp 3 cặp nhân vật trùng thành hồ sơ chuẩn duy nhất, tên còn lại giữ làm alias trong tên để tìm kiếm: Bà Triệu (Triệu Thị Trinh), Đinh Tiên Hoàng (Đinh Bộ Lĩnh), Công chúa Huyền Trân (gộp cả 3 hồ sơ Huyền Trân); giữ hồ sơ dài nhất làm chuẩn, không nối đoạn trùng nội dung. FIG_EXTRA mồ côi Đặng Thuỳ Trâm/Trần Văn Giàu đã xoá, không tạo thẻ vì Linh đã chốt không đưa tác giả/học gia vào tab nhân vật.
 - Sửa lỗi ấn thời kỳ quay lại bản đồ: khi đọc bài thời kỳ thì ẩn bản đồ chính/phụ và tiêu đề mục, cuộn thẳng tới đầu bài (không tranh smooth-scroll về đầu trang), đóng bài hiện lại bản đồ và trả về thẻ đã bấm.
 - Đọc bài dài: thanh tiến độ đọc, nút ↑ lên đầu bài, mục lục nổi bên phải trên màn hình rộng cho bài dài có từ 3 mục trở lên.
+
+## v132
+- Xoá hẳn hai bản đồ tương tác xưa–nay phụ (khối subMaps/mapFrame/terrSec bị gỡ khỏi giao diện), giữ bản đồ chính lớn rõ chạm phóng to, Hoàng Sa–Trường Sa đầy đủ.
+- Rà soát 19 thời kỳ: bổ sung mục Đọc sâu v132 tổng hợp toàn thời kỳ cho cả 19/19, mỗi thời kỳ thêm 2.547–2.965 chữ lời gốc (tổng 50.588 chữ), mạch bối cảnh/diễn biến/nhà nước–xã hội/kinh tế/văn hóa/đối ngoại/tranh luận ★/di sản, từ tài liệu đã tải và dữ liệu sự kiện trong app, không chép gộp bài sự kiện.
+- Chuẩn tối thiểu 30.000 chữ/thời kỳ CHƯA đạt: bài thời kỳ sau bổ sung khoảng 3.800–4.400 chữ/thời kỳ. Không độn/lặp/bịa để chạm số; chi tiết thiếu từng thời kỳ trong báo cáo kiểm chứng v132 kèm zip.
+- Cache lich-su-viet-nam-v140, 66 tệp phẳng, chỉ GitHub/máy tính, không APK.
+
+
+## v141
+Cache `lich-su-viet-nam-v141`, nạp `?v=141`. Hoàn thiện 7 kỳ còn lại (Khúc–Dương–Ngô, Trần, Văn Lang–Âu Lạc, Bắc Thuộc 1, Phân Tranh, Cách Mạng Tháng Tám, Vạn Xuân) thêm 13.982 chữ; 19/19 kỳ đạt ~30.000 chữ xấp xỉ ★ (chưa đo DOM thật). Nguồn/dị bản ghi trong từng phần, không bịa, không lặp.

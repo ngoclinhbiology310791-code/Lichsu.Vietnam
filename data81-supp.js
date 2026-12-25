@@ -762,7 +762,7 @@ function load51(file){
  if(LOADED[file])return Promise.resolve();
  if(LOADING[file])return LOADING[file];
  LOADING[file]=new Promise(function(res,rej){
-  var s=document.createElement('script');s.src=file+'?v=129';s.async=true;
+  var s=document.createElement('script');s.src=file+'?v=132';s.async=true;
   s.onload=function(){LOADED[file]=1;if(window.__V96_CLEAN)try{window.__V96_CLEAN()}catch(e){}res();};
   s.onerror=function(){delete LOADING[file];rej(new Error(file));};
   document.head.appendChild(s);
@@ -980,7 +980,7 @@ function ensure(){
  if(!d.stories||!d.stories.length)need.push('data71-stories.js');
  if(!d.rulers||!d.rulers.length)need.push('data71-rulers-1.js','data71-rulers-2.js','data71-rulers-3.js');
  if(!need.length){loaded=true;render();return Promise.resolve();}
- loading=Promise.all(need.map(function(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src+'?v=129';s.onload=res;s.onerror=rej;document.head.appendChild(s);});})).then(function(){loaded=true;loading=null;if(window.__V96_CLEAN)try{window.__V96_CLEAN()}catch(e){}render();}).catch(function(e){loading=null;throw e;});
+ loading=Promise.all(need.map(function(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src+'?v=132';s.onload=res;s.onerror=rej;document.head.appendChild(s);});})).then(function(){loaded=true;loading=null;if(window.__V96_CLEAN)try{window.__V96_CLEAN()}catch(e){}render();}).catch(function(e){loading=null;throw e;});
  return loading;
 }
 function card52(item,kind,i){
