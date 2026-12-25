@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#8c1d18" />
-<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 571 sự kiện kể theo độ dài tự nhiên của tư liệu, Narrative History trung thực tư liệu, 203 nhân vật, 199 hồ sơ sâu 7 phần (đã gộp 3 hồ sơ Ỷ Lan trùng thành một) kèm bảng niên biểu, 35 trận đánh, 46 truyện truyền kỳ dân gian, 81 hồ sơ vua chúa 3.000+ chữ theo cấu trúc 6 phần (76 mục niên hiệu + Hùng Vương, Mai Thúc Loan, Phùng Hưng; 13 vua Nguyễn tách riêng từng vị, viết dài nhất), thư viện đối chiếu đa chiều 228 nguồn 179 câu đố &amp; chế độ đoán nhân vật, giao diện nổi 3D tối ưu." />
+<meta name="description" content="Lịch sử Việt Nam từ sơ khai đến 1989: 19 thời kỳ, 571 sự kiện, 202 nhân vật, 81 vua chúa, 35 trận đánh, 232 nguồn đối chiếu." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989" />
+<meta property="og:description" content="19 thời kỳ, 571 sự kiện, 202 nhân vật, 35 trận đánh — viết lại bằng lời gốc, đối chiếu sử liệu, điểm tranh luận ghi ★." />
+<meta property="og:image" content="hero.webp" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="icon-192.png" />
 <link rel="apple-touch-icon" href="icon-180.png" />
 <link rel="manifest" href="manifest.json" />
-<link rel="stylesheet" href="style.css?v=112" />
+<link rel="stylesheet" href="style.css?v=123" />
 <style>/* CSS toi han v97: tranh nhap nhay truoc khi style.css tai */body{margin:0;background:#f6efe1;color:#2a1c10;font-family:"Be Vietnam Pro",system-ui,sans-serif}.hidden{display:none!important}</style>
 
 <title>Lịch Sử Việt Nam — Từ Sơ Khai Đến 1989</title>
@@ -45,7 +50,7 @@
   <button class="tab on" data-view="periods"><span class="ic">🏯</span>Thời kỳ</button>
   <button class="tab" data-view="timeline"><span class="ic">🕰️</span>Dòng thời gian</button>
   <button class="tab" data-view="battles"><span class="ic">⚔️</span>Trận đánh</button>
-  <button class="tab" data-view="figures"><span class="ic">👑</span>Nhân vật</button>
+  <button class="tab" data-view="figures"><span class="ic">🧑</span>Nhân vật</button>
   <button class="tab" data-view="stories52"><span class="ic">🏮</span>Truyền kỳ</button>
    <button class="tab" data-view="rulers52"><span class="ic">👑</span>Vua chúa</button>
    <button class="tab" data-view="library"><span class="ic">📜</span>Sử liệu</button>
@@ -63,7 +68,18 @@
  <section id="view-periods" class="view on">
   <div class="sec-head"><h2>19 thời kỳ — đọc chi tiết từng chặng</h2>
   <p>Chạm vào một thời kỳ để đọc bài dài: bối cảnh, diễn biến, sự kiện theo năm tháng, nhân vật tiêu biểu, và mục <b>“Sử liệu nói gì — chỗ nào còn tranh luận”</b> để nhìn khách quan từ nhiều phía.</p></div>
-  <div class="map3d" id="map3d"></div><div class="chips" id="eraChips"></div>
+  <figure class="main-map" id="mainMap">
+   <button type="button" class="main-map-btn" id="mainMapBtn" aria-label="Chạm để phóng to bản đồ lịch sử Việt Nam">
+    <img src="ban-do-lich-su.webp" width="1070" height="1427" decoding="async" alt="Bản đồ lịch sử Việt Nam qua các thời kỳ, từ sơ khai đến 1989, có quần đảo Hoàng Sa và Trường Sa" />
+    <span class="main-map-zoom">🔍 Chạm để phóng to</span>
+   </button>
+   <figcaption><b>Bản đồ chính — Lịch sử Việt Nam qua các thời kỳ.</b> Ảnh sơ đồ minh họa để dễ hình dung, không phải bản đồ đo đạc biên giới; một số chữ nhỏ/nhãn trên ảnh có thể sai, đọc kèm bài viết và hai bản đồ tương tác phụ bên dưới. Hoàng Sa – Trường Sa hiện đầy đủ, không cắt.</figcaption>
+  </figure>
+  <details class="sub-maps" id="subMaps">
+   <summary>🗺️ Hai bản đồ tương tác xưa – nay (phụ)</summary>
+   <div class="map3d" id="map3d"></div>
+  </details>
+  <div class="chips" id="eraChips"></div>
   <div class="grid" id="periodGrid"></div>
   <div id="periodReader" class="hidden"></div>
  </section>
@@ -95,8 +111,8 @@
   <div class="grid cols3" id="figureGrid"></div>
  </section>
 
- <section id="view-stories52" class="view"><div class="sec-head"><h2>Truyện truyền kỳ & dân gian</h2><p>46 truyện kể lại đầy đủ bằng lời gốc, có giọng đọc; phân biệt rõ truyền thuyết, dã sử và phần sử liệu kiểm chứng được.</p></div><div class="chips" id="story52Chips"></div><div id="story52List"><p>Chạm tab để nạp truyện…</p></div></section>
-<section id="view-rulers52" class="view"><div class="sec-head"><h2>Vua chúa — đủ 76 mục niên hiệu, 81 hồ sơ</h2><p>81 hồ sơ vua/chúa 3.000+ chữ, cấu trúc 6 phần: thông tin khái quát, bối cảnh lên ngôi, dấu ấn trị vì, chân dung, hạn chế đa chiều, di sản và giai thoại; 13 vua Nguyễn Gia Long→Bảo Đại tách riêng từng vị và viết dài nhất, thiếu đánh dấu ★. </p></div><div id="ruler52List"><p>Chạm tab để nạp hồ sơ…</p></div></section>
+  <section id="view-stories52" class="view"><div class="sec-head"><h2>Truyện truyền kỳ & dân gian</h2><p>46 truyện kể lại đầy đủ bằng lời gốc, có giọng đọc; phân biệt rõ truyền thuyết, dã sử và phần sử liệu kiểm chứng được.</p></div><div class="chips" id="story52Chips"></div><div id="story52List"><p>Chạm tab để nạp truyện…</p></div></section>
+<section id="view-rulers52" class="view"><div class="sec-head"><h2>Vua chúa — đủ 76 mục niên hiệu, 81 hồ sơ</h2><p>81 hồ sơ vua/chúa 3.000+ chữ, cấu trúc 6 phần: thông tin khái quát, bối cảnh lên ngôi, dấu ấn trị vì, chân dung, hạn chế đa chiều, di sản và giai thoại; 13 vua Nguyễn Gia Long→Bảo Đại tách riêng từng vị và viết dài nhất, thiếu đánh dấu ★.</p></div><div id="ruler52List"><p>Chạm tab để nạp hồ sơ…</p></div></section>
 <section id="view-library" class="view">
   <div class="sec-head"><h2>Thư viện sử liệu</h2>
   <p>App này tổng hợp và viết lại bằng lời gốc từ nhiều nguồn: quốc sử chính thống, sử tư nhân, hồi ký, sử liệu nước ngoài, truyền thuyết dân gian và khảo cổ học. Mỗi nguồn có điểm mạnh và thiên kiến riêng — hiểu nguồn thì mới đọc sử khách quan được.</p></div>
@@ -127,7 +143,7 @@
  </section>
 
  <section id="view-quiz" class="view">
-  <div class="sec-head"><h2>Thử thách sử gia</h2><p>179 câu hỏi trắc nghiệm dễ, xếp niên đại &amp; đoán nhân vật qua 3 gợi ý từ khắp các thời kỳ.</p></div>
+  <div class="sec-head"><h2>Thử thách sử gia</h2><p>172 câu hỏi trắc nghiệm dễ, xếp niên đại &amp; đoán nhân vật qua 3 gợi ý từ khắp các thời kỳ.</p></div>
   <div id="quizBox"></div>
  </section>
 
@@ -135,10 +151,14 @@
   <b>Cách đọc app này:</b> niên đại trước Công nguyên và thời Hùng Vương dựa nhiều vào truyền thuyết, được ghi rõ là “theo truyền thuyết” khi chưa có chứng cứ khảo cổ chắc chắn. Số quân, số thương vong trong các trận cổ thường do sử quan ghi theo lối ước lệ, mỗi nguồn một khác — app ghi khoảng dao động khi các nguồn không thống nhất. Nội dung viết lại bằng lời gốc, tổng hợp từ <i>Đại Việt Sử Ký Toàn Thư</i>, <i>Khâm Định Việt Sử Thông Giám Cương Mục</i>, <i>Việt Nam Sử Lược</i>, <i>Đại Nam Thực Lục</i>, hồi ký và nghiên cứu hiện đại; không chép nguyên văn dài của bất kỳ sách nào.
  </footer>
 </main>
-<script src="data72-core.js?v=112"></script>
-<script src="data81-app.js?v=112"></script>
-<script defer src="data81-supp.js?v=112"></script>
-<script defer src="v83-upgrade.js?v=112"></script>
-<script defer src="v112-upgrade.js?v=112"></script>
+<div class="map-lightbox hidden" id="mapLightbox" role="dialog" aria-modal="true" aria-label="Bản đồ lịch sử phóng to">
+ <div class="map-lb-bar"><span>Bản đồ lịch sử — chạm ảnh để phóng/thu, kéo để xem</span><button type="button" id="mapLbClose" aria-label="Đóng bản đồ phóng to">✕ Đóng</button></div>
+ <div class="map-lb-scroll" id="mapLbScroll"><img id="mapLbImg" src="ban-do-lich-su.webp" width="1070" height="1427" alt="Bản đồ lịch sử Việt Nam qua các thời kỳ phóng to, có Hoàng Sa và Trường Sa" /></div>
+</div>
+<script defer src="data72-core.js?v=123"></script>
+<script defer src="data81-app.js?v=123"></script>
+<script defer src="data81-supp.js?v=123"></script>
+<script defer src="v83-upgrade.js?v=123"></script>
+<script defer src="v123-upgrade.js?v=123"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-const CACHE = "lich-su-viet-nam-v112";
-const CORE_FILES = ["./", "index.html", "style.css?v=112", "data72-core.js?v=112", "data81-app.js?v=112", "data81-supp.js?v=112", "v83-upgrade.js?v=112", "v112-upgrade.js?v=112", "manifest.json", "hero.webp", "icon-192.png", "icon-512.png", "icon-180.png", "icon-maskable-512.png"];
+const CACHE = "lich-su-viet-nam-v123";
+const CORE_FILES = ["./", "index.html", "style.css?v=123", "data72-core.js?v=123", "data81-app.js?v=123", "data81-supp.js?v=123", "v83-upgrade.js?v=123", "v123-upgrade.js?v=123", "manifest.json", "hero.webp", "ban-do-lich-su.webp", "icon-192.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE_FILES)).then(() => self.skipWaiting()));
 });
@@ -17,11 +17,12 @@ self.addEventListener("fetch", e => {
     }).catch(() => caches.match(req).then(hit => hit || caches.match("index.html"))));
     return;
   }
-  /* Runtime cache: du lieu nap luoi (data63/data71-fig/stories/rulers-1..3/data51) chi tai va luu offline khi mo dung phan do. */
+  /* Runtime cache: du lieu nap luoi chi tai va luu offline khi mo dung phan do.
+     Offline + chua tung tai: tra 504 sach de UI bao can mang, khong unhandled rejection. */
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
     if (res && res.ok && (res.type === "basic" || res.type === "cors")) {
       const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
     }
     return res;
-  })));
+  }).catch(() => new Response("Offline: muc nay chua duoc tai, can ket noi mang lan dau.", {status: 504, headers: {"Content-Type": "text/plain; charset=utf-8"}}))));
 });

@@ -635,3 +635,29 @@ html[data-3d="on"] .map-pin.on{
     transition:none!important;
   }
 }
+
+/* v116: anh ban do chinh lon ro + muc luc/chip thu gon sau nut mo */
+.main-map{margin:0 auto 12px;max-width:760px}
+.main-map-btn{position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#f3e8cf;cursor:zoom-in;box-shadow:var(--shadow)}
+.main-map-btn img{display:block;width:100%;height:auto;object-fit:contain}
+.main-map-zoom{position:absolute;right:10px;bottom:10px;background:rgba(24,12,3,.88);color:#fff3c4;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:800}
+.main-map figcaption{font-size:.82rem;line-height:1.5;color:var(--muted);margin-top:7px;text-align:center}
+.sub-maps{max-width:1040px;margin:0 auto 10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:8px 10px}
+.sub-maps>summary{cursor:pointer;font-weight:800;color:var(--red);padding:6px 4px;list-style:none}
+.sub-maps>summary::-webkit-details-marker{display:none}
+.sub-maps>summary::after{content:" ▾";color:var(--gold)}
+.sub-maps[open]>summary::after{content:" ▴"}
+.map-lightbox{position:fixed;inset:0;z-index:9998;background:rgba(10,6,2,.96);display:flex;flex-direction:column}
+.map-lightbox.hidden{display:none!important}
+.map-lb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#fff3c4;font-weight:700;font-size:.88rem}
+.map-lb-bar button{border:0;border-radius:999px;background:#8c1d18;color:#fff;padding:8px 14px;font-weight:800;cursor:pointer;flex:0 0 auto}
+.map-lb-scroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;text-align:center}
+.map-lb-scroll img{width:min(100%,760px);height:auto;object-fit:contain;cursor:zoom-in}
+.map-lb-scroll.zoomed img{width:220%;max-width:none;cursor:zoom-out}
+body.map-lb-open{overflow:hidden}
+/* Chip/muc loc: mac dinh an sau nut ☰, mo ra thi gon 1-2 hang cuon ngang, nhan ngan */
+.chips.v116-hidden,#story52Chips.v116-hidden,#eraChips.v116-hidden,#tlFilter.v116-hidden,#libChips.v116-hidden,#searchChips.v116-hidden,.fig-chips.v116-hidden,.rel-chips.v116-hidden,.toc.v116-hidden{display:none!important}
+.chips:not(.v116-hidden),#story52Chips:not(.v116-hidden),#eraChips:not(.v116-hidden),#tlFilter:not(.v116-hidden),#libChips:not(.v116-hidden),#searchChips:not(.v116-hidden){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:6px;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+.chips::-webkit-scrollbar,#story52Chips::-webkit-scrollbar,#eraChips::-webkit-scrollbar,#tlFilter::-webkit-scrollbar,#libChips::-webkit-scrollbar,#searchChips::-webkit-scrollbar{display:none}
+.chips .chip,#story52Chips .chip{flex:0 0 auto!important;white-space:nowrap!important;max-width:none!important;padding:5px 11px!important;font-size:.82rem!important;min-height:32px}
+.v116-toggle{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.85rem;margin:6px 0;cursor:pointer}
