@@ -56,5 +56,8 @@ Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, �
 - Cache lich-su-viet-nam-v140, 66 tệp phẳng, chỉ GitHub/máy tính, không APK.
 
 
+## v142
+Cache `lich-su-viet-nam-v142`, nạp `?v=142`. Sửa lỗi không thấy thời kỳ để chọn: lưới 19 thẻ thời kỳ hiện ngay dưới bản đồ chính (trước các thẻ tiến độ/hôm nay/sơ đồ/đã lưu), có tiêu đề chọn thời kỳ, hàng lọc hiện sẵn, bản đồ thu gọn chiều cao, chạm thẻ mở bài như cũ.
+
 ## v141
-Cache `lich-su-viet-nam-v141`, nạp `?v=141`. Hoàn thiện 7 kỳ còn lại (Khúc–Dương–Ngô, Trần, Văn Lang–Âu Lạc, Bắc Thuộc 1, Phân Tranh, Cách Mạng Tháng Tám, Vạn Xuân) thêm 13.982 chữ; 19/19 kỳ đạt ~30.000 chữ xấp xỉ ★ (chưa đo DOM thật). Nguồn/dị bản ghi trong từng phần, không bịa, không lặp.
+Cache `lich-su-viet-nam-v142`, nạp `?v=142`. Hoàn thiện 7 kỳ còn lại (Khúc–Dương–Ngô, Trần, Văn Lang–Âu Lạc, Bắc Thuộc 1, Phân Tranh, Cách Mạng Tháng Tám, Vạn Xuân) thêm 13.982 chữ; 19/19 kỳ đạt ~30.000 chữ xấp xỉ ★ (chưa đo DOM thật). Nguồn/dị bản ghi trong từng phần, không bịa, không lặp.

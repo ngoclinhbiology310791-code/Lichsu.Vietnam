@@ -713,3 +713,11 @@ body.map-lb-open{overflow:hidden}
 #v131Toc a{display:block;padding:4px 6px;border-radius:7px;color:inherit;text-decoration:none;line-height:1.35}
 #v131Toc a.on{background:rgba(140,29,24,.13);font-weight:700}
 @media(max-width:1240px){#v131Toc{display:none!important}}
+
+/* v142: luoi 19 thoi ky ngay duoi ban do, thay ro de chon */
+#view-periods .main-map{max-width:600px}
+#periodPickHead{margin:14px 0 8px;font-size:1.25rem;line-height:1.3}
+#periodPickHead small{display:block;font-size:.88rem;font-weight:600;color:var(--muted);margin-top:2px}
+#view-periods #eraChips{margin:0 0 10px}
+#view-periods #periodGrid{margin-bottom:18px}
+@media(max-width:640px){#view-periods .main-map{max-width:100%}#periodPickHead{font-size:1.1rem}}
