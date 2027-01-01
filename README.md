@@ -6,7 +6,7 @@
 
 - 19 thời kỳ, 571 sự kiện có bài kể chi tiết, ảnh bản đồ chính lớn rõ chạm phóng to (Hoàng Sa – Trường Sa đầy đủ, sơ đồ minh họa, một số chữ nhỏ có thể sai) (v132 đã xoá hai bản đồ tương tác xưa–nay phụ).
 - 186 nhân vật, trong đó 183 hồ sơ sâu 7 phần kèm niên biểu (v131 gộp 3 cặp trùng Bà Triệu/Triệu Thị Trinh, Đinh Tiên Hoàng/Đinh Bộ Lĩnh, Huyền Trân 3 hồ sơ thành 1); khoảng 133/183 hồ sơ đạt 5.000+ từ (chuẩn 5.000–6.000 từ nếu đủ tài liệu, nhiều tài liệu hơn 10.000 cũng được; còn khoảng 50 hồ sơ dưới chuẩn ghi ★ thiếu tài liệu chuyên sâu, không độn).
-- 118 hồ sơ vua/chúa tách riêng cấu trúc 6 phần: 91 vua/hoàng đế + 21 chúa chính thức + Trịnh Cối, Nguyễn Phúc Dương + 4 vị tự chủ Khúc Thừa Dụ, Khúc Hạo, Khúc Thừa Mỹ, Dương Đình Nghệ; 33 hồ sơ đạt 6.000+ chữ, 107 hồ sơ đạt 5.000+ chữ, 11 hồ sơ dưới 5.000 ghi rõ thiếu tài liệu ★ không độn (sau bổ sung v129).
+- 118 hồ sơ vua/chúa tách riêng cấu trúc 6 phần: 91 vua/hoàng đế + 21 chúa chính thức + Trịnh Cối, Nguyễn Phúc Dương + 4 vị tự chủ Khúc Thừa Dụ, Khúc Hạo, Khúc Thừa Mỹ, Dương Đình Nghệ; 116/118 hồ sơ đạt 6.000+ chữ sau đợt nâng v143, còn Chúa Trịnh Bồng (~4.212 chữ) và Tân Chính Vương Nguyễn Phúc Dương (~4.724 chữ) dưới chuẩn ghi rõ thiếu tài liệu ★ không độn.
 - 35 trận đánh, 46 truyện truyền kỳ (tách lớp truyền thuyết và hạt nhân thật), 172 câu đố vui.
 - V117 bổ sung từ Lịch Sử Việt Nam tập 1 PDF full 673 trang (Vũ Duy Mền chủ biên, tái bản 2017): 23 bài sự kiện mỏng thời Văn Lang – Âu Lạc – Bắc thuộc – Champa – Phù Nam – tự chủ và 6 hồ sơ nhân vật, viết lại lời gốc ghi trang, tranh cãi giữ ★.
 - V118 bổ sung từ Lịch Sử Việt Nam tập 2 DOCX full (Trần Thị Vinh chủ biên, 2013): 8 bài sự kiện Lý–Trần mỏng nhất và 8 hồ sơ nhân vật Lý–Trần còn yếu, viết lại lời gốc ghi chương/trang, tranh cãi giữ ★.
@@ -30,7 +30,7 @@
 
 ## Triển khai
 
-Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, đóng hẳn rồi mở lại để nhận cache `lich-su-viet-nam-v140`. App cài được lên màn hình chính (PWA), đọc offline sau lần tải đầu; dữ liệu hồ sơ nhân vật, vua chúa, truyện và bài sự kiện nạp lười khi mở đúng mục.
+Giải nén zip, ghi đè toàn bộ 66 tệp lên repo, mở app một lần, đóng hẳn rồi mở lại để nhận cache `lich-su-viet-nam-v143`. App cài được lên màn hình chính (PWA), đọc offline sau lần tải đầu; dữ liệu hồ sơ nhân vật, vua chúa, truyện và bài sự kiện nạp lười khi mở đúng mục.
 
 ## v129
 - Bổ sung 44 hồ sơ vua/chúa chưa đạt chuẩn bằng nội dung thật Đại Việt Sử Ký Toàn Thư, Khâm Định Cương Mục, Việt Sử Toàn Thư Phạm Văn Sơn, Đại Nam Thực Lục đủ 10 tập và kho tài liệu Linh gửi 25/12/2026; thư viện 254 nguồn.
@@ -61,3 +61,6 @@ Cache `lich-su-viet-nam-v142`, nạp `?v=142`. Sửa lỗi không thấy thời 
 
 ## v141
 Cache `lich-su-viet-nam-v142`, nạp `?v=142`. Hoàn thiện 7 kỳ còn lại (Khúc–Dương–Ngô, Trần, Văn Lang–Âu Lạc, Bắc Thuộc 1, Phân Tranh, Cách Mạng Tháng Tám, Vạn Xuân) thêm 13.982 chữ; 19/19 kỳ đạt ~30.000 chữ xấp xỉ ★ (chưa đo DOM thật). Nguồn/dị bản ghi trong từng phần, không bịa, không lặp.
+
+## v143
+Cache `lich-su-viet-nam-v143`, nạp `?v=143`. Nâng vua/chúa lên chuẩn 6.000 chữ: bổ sung 88 hồ sơ (85 hồ sơ dưới 6.000 ở v142 + 3 hồ sơ tụt chuẩn sau khi xoá ghi chú tổng số chữ cũ đã sai), tổng khoảng 98.700 chữ lời gốc đào từ nội dung thật bộ Lịch Sử Việt Nam 15 tập, Toàn Thư, Cương Mục, Thực Lục, Lam Sơn thực lục, Đại Việt thông sử, Đỗ Bang Quang Trung và kho tài liệu Linh gửi 25/12, ghi nguồn từng hồ sơ, dị bản song song ★, không bịa/lặp (kiểm trùng câu bổ sung giữa các hồ sơ: 0). Kết quả đo trên dữ liệu cuối: 116/118 hồ sơ đạt 6.000+ chữ (cao nhất Chúa Trịnh Kiểm ~7.452, dưới trần 25.000); còn Chúa Trịnh Bồng ~4.212 và Tân Chính Vương Nguyễn Phúc Dương ~4.724 chữ dưới chuẩn vì cầm quyền mấy tháng, tư liệu gốc mất dấu — ghi rõ thiếu gì trong hồ sơ và danh sách thiếu, không độn. Xoá các ghi chú "tổng hồ sơ/chưa đạt chuẩn" cũ đã sai sau bổ sung.
