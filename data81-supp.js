@@ -738,12 +738,14 @@ PERIODS.map(function(p,i){return '<button class="dual-pin" data-i="'+i+'" title=
 '<div class="dual-label" id="dualLabel"></div><div class="dual-note">Dáng đất vẽ theo đường bờ/biên giới thực tế rút gọn để dễ hình dung, vẫn là sơ đồ minh họa, không phải bản đồ đo đạc biên giới. Vùng tô màu là phạm vi lãnh thổ/tự chủ tương đối; ranh giới cổ còn tranh luận sử liệu. Hoàng Sa và Trường Sa được ghi ở cả hai bản đồ.</div>';
 var cur=6,sel=document.getElementById("dualSel");
 function draw(i){
- cur=(i+PERIODS.length)%PERIODS.length;sel.value=cur;var p=PERIODS[cur];
- document.getElementById("dualOldMap").innerHTML=oldSvg(cur);
- document.getElementById("dualNowMap").innerHTML=modernSvg(cur);
+ cur=(i+PERIODS.length)%PERIODS.length;if(sel)sel.value=cur;var p=PERIODS[cur];
+ var oldM=document.getElementById("dualOldMap"),nowM=document.getElementById("dualNowMap"),lbl=document.getElementById("dualLabel");
+ if(!oldM||!nowM||!lbl)return;
+ oldM.innerHTML=oldSvg(cur);
+ nowM.innerHTML=modernSvg(cur);
  frame.querySelectorAll(".dual-pin").forEach(function(b){b.classList.toggle("on",+b.dataset.i===cur)});
- document.getElementById("dualLabel").innerHTML="<b>"+(cur+1)+". "+esc50(p.name)+"</b><span>"+esc50(p.years)+" · Kinh đô/trung tâm: "+esc50(CAP[cur][0])+". "+esc50(NOTE[cur])+"</span><button id='dualOpen'>Đọc chi tiết →</button>";
- document.getElementById("dualOpen").addEventListener("click",function(){if(typeof openPeriod==="function")openPeriod(cur)});
+ lbl.innerHTML="<b>"+(cur+1)+". "+esc50(p.name)+"</b><span>"+esc50(p.years)+" · Kinh đô/trung tâm: "+esc50(CAP[cur][0])+". "+esc50(NOTE[cur])+"</span><button id='dualOpen'>Đọc chi tiết →</button>";
+ var openB=document.getElementById("dualOpen");if(openB)openB.addEventListener("click",function(){if(typeof openPeriod==="function")openPeriod(cur)});
 }
 frame.querySelectorAll(".dual-pin").forEach(function(b){b.addEventListener("click",function(){draw(+b.dataset.i)})});
 sel.addEventListener("change",function(){draw(+sel.value)});
@@ -762,7 +764,7 @@ function load51(file){
  if(LOADED[file])return Promise.resolve();
  if(LOADING[file])return LOADING[file];
  LOADING[file]=new Promise(function(res,rej){
-  var s=document.createElement('script');s.src=file+'?v=143';s.async=true;
+  var s=document.createElement('script');s.src=file+'?v=132';s.async=true;
   s.onload=function(){LOADED[file]=1;if(window.__V96_CLEAN)try{window.__V96_CLEAN()}catch(e){}res();};
   s.onerror=function(){delete LOADING[file];rej(new Error(file));};
   document.head.appendChild(s);
@@ -980,7 +982,7 @@ function ensure(){
  if(!d.stories||!d.stories.length)need.push('data71-stories.js');
  if(!d.rulers||!d.rulers.length)need.push('data71-rulers-1.js','data71-rulers-2.js','data71-rulers-3.js');
  if(!need.length){loaded=true;render();return Promise.resolve();}
- loading=Promise.all(need.map(function(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src+'?v=143';s.onload=res;s.onerror=rej;document.head.appendChild(s);});})).then(function(){loaded=true;loading=null;if(window.__V96_CLEAN)try{window.__V96_CLEAN()}catch(e){}render();}).catch(function(e){loading=null;throw e;});
+ loading=Promise.all(need.map(function(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src+'?v=132';s.onload=res;s.onerror=rej;document.head.appendChild(s);});})).then(function(){loaded=true;loading=null;if(window.__V96_CLEAN)try{window.__V96_CLEAN()}catch(e){}render();}).catch(function(e){loading=null;throw e;});
  return loading;
 }
 function card52(item,kind,i){

@@ -1223,7 +1223,8 @@ sec.innerHTML='<div class="terr-head"><h3>🗺️ Bản đồ lãnh thổ qua t�
  '<div class="terr-stories" id="terrStories"></div></div></div>'+
  '<div style="font-size:.78rem;color:var(--muted,#7a6a4d);margin-top:6px">Bản đồ sơ đồ minh hoạ theo giai đoạn, không phải bản đồ đo đạc biên giới; ranh giới cổ còn nhiều tranh luận sử liệu. Chạm từng truyện để đọc, bấm loa để nghe.</div>';
 var map3d=document.getElementById("map3d");
-if(map3d&&map3d.parentNode)map3d.parentNode.insertBefore(sec,map3d.nextSibling);
+if(!map3d||!map3d.parentNode)return;
+map3d.parentNode.insertBefore(sec,map3d.nextSibling);
 var sel=document.getElementById("terrSel");
 sel.innerHTML=PERIODS.map(function(p,i){return '<option value="'+i+'">'+p.name+'</option>'}).join("");
 var cur=6;
